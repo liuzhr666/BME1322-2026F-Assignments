@@ -1,0 +1,147 @@
+[
+  {
+    "argv": [
+      "arena.py",
+      "gomoku_ai.py",
+      "random_ai.py",
+      "--board",
+      "15",
+      "--win",
+      "5",
+      "--time",
+      "5.0",
+      "--games",
+      "2",
+      "--quiet"
+    ],
+    "random_seed": 20260928,
+    "returncode": 0,
+    "total_elapsed_s": 28.37674789999437,
+    "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearch (X) vs random_ai (O) -> WindowSearch wins [5-in-a-row], 11 moves\nGame 2: random_ai (X) vs WindowSearch (O) -> WindowSearch wins [5-in-a-row], 14 moves\nMatch score: WindowSearch 2.0 : 0.0 random_ai\n",
+    "stderr": "",
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "mcts_ai.py": "539d393eb8f1e2afb6e704cf7a4561844d5f81353bcb4d6cf8da7d86753c9db6",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "benchmark_judge.py": "02053081218b3713e5349cb75d1230ae16c57f7c61fdb39ffd549f102f79f57b"
+    }
+  },
+  {
+    "argv": [
+      "arena.py",
+      "gomoku_ai.py",
+      "random_ai.py",
+      "--board",
+      "9",
+      "--win",
+      "4",
+      "--time",
+      "0.05",
+      "--games",
+      "2",
+      "--quiet"
+    ],
+    "random_seed": 20260928,
+    "returncode": 0,
+    "total_elapsed_s": 0.22593730001244694,
+    "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearch (X) vs random_ai (O) -> WindowSearch wins [4-in-a-row], 7 moves\nGame 2: random_ai (X) vs WindowSearch (O) -> WindowSearch wins [4-in-a-row], 8 moves\nMatch score: WindowSearch 2.0 : 0.0 random_ai\n",
+    "stderr": "",
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "mcts_ai.py": "539d393eb8f1e2afb6e704cf7a4561844d5f81353bcb4d6cf8da7d86753c9db6",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "benchmark_judge.py": "02053081218b3713e5349cb75d1230ae16c57f7c61fdb39ffd549f102f79f57b"
+    }
+  },
+  {
+    "argv": [
+      "arena.py",
+      "gomoku_ai.py",
+      "random_ai.py",
+      "--board",
+      "15",
+      "--win",
+      "15",
+      "--time",
+      "0.05",
+      "--games",
+      "2",
+      "--quiet"
+    ],
+    "random_seed": 20260928,
+    "returncode": 0,
+    "total_elapsed_s": 2.6646080000064103,
+    "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearch (X) vs random_ai (O) -> WindowSearch wins [15-in-a-row], 71 moves\nGame 2: random_ai (X) vs WindowSearch (O) -> WindowSearch wins [15-in-a-row], 98 moves\nMatch score: WindowSearch 2.0 : 0.0 random_ai\n",
+    "stderr": "",
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "mcts_ai.py": "539d393eb8f1e2afb6e704cf7a4561844d5f81353bcb4d6cf8da7d86753c9db6",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "benchmark_judge.py": "02053081218b3713e5349cb75d1230ae16c57f7c61fdb39ffd549f102f79f57b"
+    }
+  },
+  {
+    "argv": [
+      "arena.py",
+      "mcts_ai.py",
+      "random_ai.py",
+      "--board",
+      "9",
+      "--win",
+      "4",
+      "--time",
+      "0.1",
+      "--games",
+      "2",
+      "--quiet"
+    ],
+    "random_seed": 20260928,
+    "returncode": 0,
+    "total_elapsed_s": 0.4752723999990849,
+    "stdout": "\n======================== 比赛结果 ========================\nGame 1: UCTSearch (X) vs random_ai (O) -> UCTSearch wins [4-in-a-row], 7 moves\nGame 2: random_ai (X) vs UCTSearch (O) -> UCTSearch wins [4-in-a-row], 8 moves\nMatch score: UCTSearch 2.0 : 0.0 random_ai\n",
+    "stderr": "",
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "mcts_ai.py": "539d393eb8f1e2afb6e704cf7a4561844d5f81353bcb4d6cf8da7d86753c9db6",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "benchmark_judge.py": "02053081218b3713e5349cb75d1230ae16c57f7c61fdb39ffd549f102f79f57b"
+    }
+  },
+  {
+    "argv": [
+      "arena.py",
+      "gomoku_ai.py",
+      "defensive_ai.py",
+      "--board",
+      "15",
+      "--win",
+      "5",
+      "--time",
+      "0.1",
+      "--games",
+      "2",
+      "--quiet"
+    ],
+    "random_seed": 20260928,
+    "returncode": 0,
+    "total_elapsed_s": 1.7589214000036009,
+    "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearch (X) vs ThreatGreedy (O) -> WindowSearch wins [5-in-a-row], 17 moves\nGame 2: ThreatGreedy (X) vs WindowSearch (O) -> WindowSearch wins [5-in-a-row], 40 moves\nMatch score: WindowSearch 2.0 : 0.0 ThreatGreedy\n",
+    "stderr": "",
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "mcts_ai.py": "539d393eb8f1e2afb6e704cf7a4561844d5f81353bcb4d6cf8da7d86753c9db6",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "benchmark_judge.py": "02053081218b3713e5349cb75d1230ae16c57f7c61fdb39ffd549f102f79f57b"
+    }
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-09-29T09:21:35.556176+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "seed": 20261011,
+    "command": [
+      "benchmark_quality.py"
+    ],
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "baselines/previous_ai.py": "472f1f7181dbd9095546988370f149f6ca4d084be7d1eac72d1e60c7a8bb1ccf",
+      "baselines/development_openings.json": "bed74a6ec1d9b2b9d6e14224cd4e336d46393cb593a7c7b904b36b531e6600d2",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "benchmark.py": "3f55555e7d22a91a8dac8ab1e2948be478cdca0597fef29e435fa237c5105aed",
+      "benchmark_quality.py": "e57a03f5366a2a7fe122bfab8c952021e3824939c2c1c4aef639fa381a7644c0",
+      "benchmark_optimizations.py": "7a417ab9491ad8c1c5e15a63dc153d460ef94f77351e0ee96c9483a894799ad2"
+    },
+    "notes": "A is the current AI. For each seed/opening and time limit, swap A/B colors. Openings exclude development boards and exact duplicates, independent of outcomes. All accepted presets, including losses/draws, are retained. Timing runs are sequential."
+  },
+  "summary": [
+    {
+      "kind": "current_vs_defensive_0.1s",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.95,
+      "paired_bootstrap_95": [
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "kind": "current_vs_defensive_0.1s",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.95,
+      "paired_bootstrap_95": [
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "kind": "current_vs_defensive_0.3s",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.3,
+      "opening_pairs": 10,
+      "score_rate": 0.95,
+      "paired_bootstrap_95": [
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "kind": "current_vs_defensive_0.3s",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.3,
+      "opening_pairs": 10,
+      "score_rate": 0.95,
+      "paired_bootstrap_95": [
+        0.85,
+        1.0
+      ]
+    },
+    {
+      "kind": "current_vs_previous_0.1s",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.45,
+      "paired_bootstrap_95": [
+        0.35,
+        0.5
+      ]
+    },
+    {
+      "kind": "current_vs_previous_0.1s",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.45,
+      "paired_bootstrap_95": [
+        0.3,
+        0.6
+      ]
+    },
+    {
+      "kind": "current_vs_previous_0.3s",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.3,
+      "opening_pairs": 10,
+      "score_rate": 0.5,
+      "paired_bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "current_vs_previous_0.3s",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.3,
+      "opening_pairs": 10,
+      "score_rate": 0.7,
+      "paired_bootstrap_95": [
+        0.55,
+        0.85
+      ]
+    }
+  ],
+  "notes": "Score = (wins + 0.5*draws)/games. Resample color-swapped opening pairs 5000 times; intervals describe this small opening sample, not all Gomoku positions."
+}

@@ -1,0 +1,2 @@
+# Python >= 3.10 (int.bit_count). Standard library only; no pip packages required.
+# GUI requires tkinter/Tk (included in the Windows Python distribution).
