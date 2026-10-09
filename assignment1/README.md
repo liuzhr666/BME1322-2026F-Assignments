@@ -11,6 +11,10 @@ Windows 下可以直接双击 **`start_gui.cmd`** 打开图形界面；脚本优
 - [实验附录](report_appendix.md)：详细对照表、采样口径、图表与原始证据。
 - 游戏、AI、测试和审计只需标准库；`requirements-figures.txt` 仅供可选的离线制图。
 
+## AI 辅助与人工核验
+
+本次作业使用 AI 编程助手（OpenAI Codex、Anthropic Claude Code）辅助实现、测试、实验和报告整理，具体范围与出处见[报告 6.2 节](report.md)。所有 AI 生成或修改的代码、文字与图表均由本人逐项核验后才写入提交：算法逐段复核，报告数字回查原始 JSON，程序在干净导出目录中实跑确认可运行。可运行性、实验结论与报告内容由本人确认并负责。
+
 ### 正式实现：v2 快照版
 
 自 2026-10-05 起，正式评赛入口 `gomoku_ai.py` 使用 `WindowSearchV2`；
