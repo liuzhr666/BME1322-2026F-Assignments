@@ -1,0 +1,20 @@
+{
+  "decision_date": "2026-10-05",
+  "source_sha256": {
+    "gomoku_ai.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_v2.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_large_k.py": "a613b9c716aeab3550d0e07c6b507a82566a8a9244c9d69de56b4a1943d3899e",
+    "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+    "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0"
+  },
+  "course_zip_supplied_for_byte_check": true,
+  "not_needed_in_submission": true,
+  "course_files": {
+    "arena.py": true,
+    "random_ai.py": true
+  },
+  "old_tag_commit": "a1e0baa41c556845615c83fb1dc81cb2f7524a3c",
+  "old_tag_unchanged": true,
+  "new_tag_created": false,
+  "pushed": false
+}

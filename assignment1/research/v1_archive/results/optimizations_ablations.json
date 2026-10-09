@@ -1,0 +1,2919 @@
+{
+  "positions": [
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        2,
+        6
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        4,
+        5
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        2,
+        4
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        6,
+        6
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        3,
+        4
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        2,
+        3
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        6,
+        3
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        4,
+        6
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        6,
+        4
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        4,
+        5
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        5,
+        6
+      ]
+    },
+    {
+      "board": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "player": 1,
+      "last_move": [
+        6,
+        3
+      ]
+    }
+  ],
+  "variants": {
+    "full": {},
+    "without_tt": {
+      "use_transposition": false
+    },
+    "without_threat_extension": {
+      "use_threat_search": false
+    },
+    "window_evaluation_only": {
+      "use_pattern_eval": false
+    },
+    "coordinate_order": {
+      "use_move_ordering": false
+    },
+    "without_iterative_deepening": {
+      "iterative_deepening": false
+    }
+  },
+  "records": [
+    {
+      "variant": "full",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.0008369999995920807,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0003954000130761415
+      }
+    },
+    {
+      "variant": "full",
+      "case": 1,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.033779799996409565,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 452,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.03331059998890851
+      }
+    },
+    {
+      "variant": "full",
+      "case": 2,
+      "move": [
+        5,
+        4
+      ],
+      "elapsed_s": 0.0007377000001724809,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004917999904137105
+      }
+    },
+    {
+      "variant": "full",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.009864699997706339,
+      "error": null,
+      "stats": {
+        "depth": 2,
+        "nodes": 11,
+        "cutoffs": 1,
+        "q_nodes": 227,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 2,
+        "reason": "search",
+        "elapsed": 0.009665399993536994
+      }
+    },
+    {
+      "variant": "full",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.001956299995072186,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 9,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0013756999978795648
+      }
+    },
+    {
+      "variant": "full",
+      "case": 5,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.0009277000062866136,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005210999952396378
+      }
+    },
+    {
+      "variant": "full",
+      "case": 6,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.0008312999998452142,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.000504899988300167
+      }
+    },
+    {
+      "variant": "full",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0007985999982338399,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004937000048812479
+      }
+    },
+    {
+      "variant": "full",
+      "case": 8,
+      "move": [
+        4,
+        6
+      ],
+      "elapsed_s": 0.000890600000275299,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0006579000037163496
+      }
+    },
+    {
+      "variant": "full",
+      "case": 9,
+      "move": [
+        3,
+        4
+      ],
+      "elapsed_s": 0.002545100011047907,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 31,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0023434999893652275
+      }
+    },
+    {
+      "variant": "full",
+      "case": 10,
+      "move": [
+        6,
+        1
+      ],
+      "elapsed_s": 0.02033649999066256,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 375,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.01996250000956934
+      }
+    },
+    {
+      "variant": "full",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.0014144000015221536,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0009179999906336889
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.0013286999892443419,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0008967999892774969
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 1,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.03249800000048708,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 452,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.032068500004243106
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 2,
+      "move": [
+        5,
+        4
+      ],
+      "elapsed_s": 0.0014678000006824732,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0009522000036668032
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.014493800001218915,
+      "error": null,
+      "stats": {
+        "depth": 2,
+        "nodes": 11,
+        "cutoffs": 1,
+        "q_nodes": 227,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.014171400005579926
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.002018799990764819,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 9,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.001596999994944781
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 5,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.0007202999986475334,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005017000075895339
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 6,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.0008834000036586076,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005739999905927107
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0010919999913312495,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0007347000064328313
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 8,
+      "move": [
+        4,
+        6
+      ],
+      "elapsed_s": 0.0013824999914504588,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0009766000002855435
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 9,
+      "move": [
+        3,
+        4
+      ],
+      "elapsed_s": 0.0018610999977681786,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 31,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0015860999992582947
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 10,
+      "move": [
+        6,
+        1
+      ],
+      "elapsed_s": 0.018398800006252714,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 375,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.018158999999286607
+      }
+    },
+    {
+      "variant": "without_tt",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.0008117000106722116,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00046300000394694507
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.0007174999918788671,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004368999943835661
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 1,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.025397299992619082,
+      "error": null,
+      "stats": {
+        "depth": 3,
+        "nodes": 434,
+        "cutoffs": 78,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 82,
+        "reason": "search",
+        "elapsed": 0.025101599996560253
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 2,
+      "move": [
+        5,
+        4
+      ],
+      "elapsed_s": 0.0011593000090215355,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0007508999988203868
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.010768100008135661,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 240,
+        "cutoffs": 70,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 52,
+        "reason": "search",
+        "elapsed": 0.010293200000887737
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.009048500010976568,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 130,
+        "cutoffs": 38,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 37,
+        "reason": "search",
+        "elapsed": 0.00873989998945035
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 5,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.0007294999959412962,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004971000016666949
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 6,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.0007081000076141208,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00048809999134391546
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0007293000089703128,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005087999888928607
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 8,
+      "move": [
+        4,
+        6
+      ],
+      "elapsed_s": 0.000808100012363866,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005853999900864437
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 9,
+      "move": [
+        4,
+        4
+      ],
+      "elapsed_s": 0.006130299996584654,
+      "error": null,
+      "stats": {
+        "depth": 2,
+        "nodes": 94,
+        "cutoffs": 30,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 31,
+        "reason": "search",
+        "elapsed": 0.005902499993680976
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 10,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.02608860000327695,
+      "error": null,
+      "stats": {
+        "depth": 3,
+        "nodes": 449,
+        "cutoffs": 78,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 81,
+        "reason": "search",
+        "elapsed": 0.025742600002558902
+      }
+    },
+    {
+      "variant": "without_threat_extension",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.0010718999983510002,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005999999993946403
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.0005581999866990373,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00032110000029206276
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 1,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.03247859999828506,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 450,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.032293800002662465
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 2,
+      "move": [
+        5,
+        4
+      ],
+      "elapsed_s": 0.0006029000069247559,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.000371000001905486
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.01643089999561198,
+      "error": null,
+      "stats": {
+        "depth": 2,
+        "nodes": 11,
+        "cutoffs": 1,
+        "q_nodes": 227,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 2,
+        "reason": "search",
+        "elapsed": 0.016272199995000847
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.0009165999945253134,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 9,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0007119000074453652
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 5,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.0005027000006521121,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00033519999124109745
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 6,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.0005243000050541013,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0003620000061346218
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0008266999939223751,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0003761999978451058
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 8,
+      "move": [
+        4,
+        6
+      ],
+      "elapsed_s": 0.000578399994992651,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004048999981023371
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 9,
+      "move": [
+        3,
+        4
+      ],
+      "elapsed_s": 0.001881500007584691,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 31,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0017069000023184344
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 10,
+      "move": [
+        6,
+        1
+      ],
+      "elapsed_s": 0.01659519999520853,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 375,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.016390899996622466
+      }
+    },
+    {
+      "variant": "window_evaluation_only",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.0007254000083776191,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00030899999546818435
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.0006713000038871542,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00031600000511389226
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 1,
+      "move": [
+        2,
+        4
+      ],
+      "elapsed_s": 0.028093700006138533,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 474,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.027837699992232956
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 2,
+      "move": [
+        3,
+        1
+      ],
+      "elapsed_s": 0.0015153999993344769,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0009969999955501407
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.012108900002203882,
+      "error": null,
+      "stats": {
+        "depth": 2,
+        "nodes": 12,
+        "cutoffs": 0,
+        "q_nodes": 172,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 2,
+        "reason": "search",
+        "elapsed": 0.01173959999869112
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.0014021999959368259,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 9,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0010932000004686415
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 5,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.000520500005222857,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0003496999997878447
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 6,
+      "move": [
+        2,
+        3
+      ],
+      "elapsed_s": 0.0005410000012489036,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00034509999386500567
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0007173999911174178,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.000460899987956509
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 8,
+      "move": [
+        2,
+        3
+      ],
+      "elapsed_s": 0.0006602999928873032,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0004430999979376793
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 9,
+      "move": [
+        1,
+        2
+      ],
+      "elapsed_s": 0.0024370999890379608,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 31,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0022529999987455085
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 10,
+      "move": [
+        4,
+        4
+      ],
+      "elapsed_s": 0.026192200006335042,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 31,
+        "cutoffs": 0,
+        "q_nodes": 530,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.025912199998856522
+      }
+    },
+    {
+      "variant": "coordinate_order",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.0008070000039879233,
+      "error": null,
+      "stats": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00035850000858772546
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 0,
+      "move": [
+        5,
+        1
+      ],
+      "elapsed_s": 0.000552500001504086,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00031740000122226775
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 1,
+      "move": [
+        4,
+        3
+      ],
+      "elapsed_s": 0.07060419999470469,
+      "error": null,
+      "stats": {
+        "depth": 0,
+        "nodes": 199,
+        "cutoffs": 79,
+        "q_nodes": 1017,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 92,
+        "reason": "fallback",
+        "elapsed": 0.07031690000439994
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 2,
+      "move": [
+        5,
+        4
+      ],
+      "elapsed_s": 0.0009828000038396567,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0006183000077726319
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 3,
+      "move": [
+        6,
+        5
+      ],
+      "elapsed_s": 0.07058200000028592,
+      "error": null,
+      "stats": {
+        "depth": 0,
+        "nodes": 164,
+        "cutoffs": 63,
+        "q_nodes": 1086,
+        "tt_hits": 1,
+        "tt_cutoffs": 1,
+        "tt_entries": 88,
+        "reason": "fallback",
+        "elapsed": 0.0701753000030294
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 4,
+      "move": [
+        6,
+        4
+      ],
+      "elapsed_s": 0.009191499993903562,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 68,
+        "cutoffs": 30,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 37,
+        "reason": "search",
+        "elapsed": 0.008740100005525164
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 5,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.0012391000054776669,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0007790000090608373
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 6,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.0011977999965893105,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0007399000023724511
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 7,
+      "move": [
+        5,
+        3
+      ],
+      "elapsed_s": 0.0008476000075461343,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005536999960895628
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 8,
+      "move": [
+        4,
+        6
+      ],
+      "elapsed_s": 0.0008786999969743192,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 3,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0006332000048132613
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 9,
+      "move": [
+        3,
+        4
+      ],
+      "elapsed_s": 0.004485700002987869,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 62,
+        "cutoffs": 30,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 31,
+        "reason": "search",
+        "elapsed": 0.004275699990103021
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 10,
+      "move": [
+        4,
+        3
+      ],
+      "elapsed_s": 0.07051199999114033,
+      "error": null,
+      "stats": {
+        "depth": 0,
+        "nodes": 186,
+        "cutoffs": 83,
+        "q_nodes": 982,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 95,
+        "reason": "fallback",
+        "elapsed": 0.07028309999441262
+      }
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "case": 11,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.001070300000719726,
+      "error": null,
+      "stats": {
+        "depth": 6,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0005219000013312325
+      }
+    }
+  ],
+  "summary": [
+    {
+      "variant": "full",
+      "positions": 12,
+      "mean_step_s": 0.006243308333068853,
+      "mean_completed_depth": 1.0833333333333333,
+      "completed_at_least_one_depth": 12,
+      "mean_nodes": 9.916666666666666,
+      "mean_q_nodes": 91.16666666666667,
+      "mean_tt_hits": 0,
+      "protocol_failures": 0
+    },
+    {
+      "variant": "without_tt",
+      "positions": 12,
+      "mean_step_s": 0.006413074998514882,
+      "mean_completed_depth": 1.0833333333333333,
+      "completed_at_least_one_depth": 12,
+      "mean_nodes": 9.916666666666666,
+      "mean_q_nodes": 91.16666666666667,
+      "mean_tt_hits": 0,
+      "protocol_failures": 0
+    },
+    {
+      "variant": "without_threat_extension",
+      "positions": 12,
+      "mean_step_s": 0.006946375002977827,
+      "mean_completed_depth": 2.25,
+      "completed_at_least_one_depth": 12,
+      "mean_nodes": 113.33333333333333,
+      "mean_q_nodes": 0,
+      "mean_tt_hits": 0,
+      "protocol_failures": 0
+    },
+    {
+      "variant": "window_evaluation_only",
+      "positions": 12,
+      "mean_step_s": 0.006051783332319853,
+      "mean_completed_depth": 1.0833333333333333,
+      "completed_at_least_one_depth": 12,
+      "mean_nodes": 9.916666666666666,
+      "mean_q_nodes": 91,
+      "mean_tt_hits": 0,
+      "protocol_failures": 0
+    },
+    {
+      "variant": "coordinate_order",
+      "positions": 12,
+      "mean_step_s": 0.006305583333111524,
+      "mean_completed_depth": 1.0833333333333333,
+      "completed_at_least_one_depth": 12,
+      "mean_nodes": 10,
+      "mean_q_nodes": 101.33333333333333,
+      "mean_tt_hits": 0,
+      "protocol_failures": 0
+    },
+    {
+      "variant": "without_iterative_deepening",
+      "positions": 12,
+      "mean_step_s": 0.01934534999963944,
+      "mean_completed_depth": 4.5,
+      "completed_at_least_one_depth": 9,
+      "mean_nodes": 57.666666666666664,
+      "mean_q_nodes": 257.0833333333333,
+      "mean_tt_hits": 0.08333333333333333,
+      "protocol_failures": 0
+    }
+  ],
+  "metadata": {
+    "timestamp_utc": "2026-09-29T09:13:38.115164+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time_limit_s": 0.1,
+    "seed": 20260928,
+    "command": [
+      "benchmark_optimizations.py"
+    ],
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "benchmark.py": "3f55555e7d22a91a8dac8ab1e2948be478cdca0597fef29e435fa237c5105aed",
+      "benchmark_optimizations.py": "7a417ab9491ad8c1c5e15a63dc153d460ef94f77351e0ee96c9483a894799ad2"
+    },
+    "notes": "Every two games use the same legal two-stone opening and swap A/B colors. Ablations share 12 positions by default and the same wall-clock budget; deeper is not automatically stronger."
+  }
+}

@@ -1,0 +1,49 @@
+Running random: (5, 3), depth 6, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.00052s; faults 0
+Running random: (9, 4), depth 6, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.02345s; faults 0
+Running random: (15, 5), depth 6, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.03613s; faults 0
+Running random: (15, 7), depth 6, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.04832s; faults 0
+Running self: (5, 3), depth 6, 8 games
+  8/8 finished
+  W/D/L 4/0/4; mean step 0.00067s; faults 0
+Running self: (9, 4), depth 6, 8 games
+  8/8 finished
+  W/D/L 4/0/4; mean step 0.01497s; faults 0
+Running self: (15, 5), depth 6, 8 games
+  8/8 finished
+  W/D/L 4/0/4; mean step 0.04671s; faults 0
+Running self: (15, 7), depth 6, 8 games
+  8/8 finished
+  W/D/L 0/8/0; mean step 0.06851s; faults 0
+Running depth: (9, 4), depth 1, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.00298s; faults 0
+Running depth: (9, 4), depth 2, 40 games
+  10/40 finished
+  20/40 finished
+  30/40 finished
+  40/40 finished
+  W/D/L 40/0/0; mean step 0.00655s; faults 0
+Saved 272 games to research\release_results\benchmark_v2.json

@@ -1,0 +1,247 @@
+{
+  "review_date": "2026-10-05",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "complete": true,
+  "findings": [
+    {
+      "id": "watchdog_completed_over_budget",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Controlled completed-thread/clock interleaving; CLI uses injected judge verdicts.",
+        "budget_s": 0.1,
+        "elapsed_s": 0.11,
+        "move": [
+          0,
+          0
+        ],
+        "error": null,
+        "cli_accepts_completed_over_budget_verdict": true,
+        "not_proved": "Frequency in real runs, or AI-only computation time versus scheduling tail."
+      }
+    },
+    {
+      "id": "timeout_threads_survive_restart",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Real watchdog threads and hidden Tk restart/poll paths with bounded event fixtures.",
+        "budget_s": 0.01,
+        "direct_elapsed_s": 0.022854899987578392,
+        "direct_error": "timeout",
+        "daemon_ai_alive_after_timeout": true,
+        "gui_restarts": 2,
+        "abandoned_ai_threads_still_alive": 2,
+        "stale_results_ignored": true,
+        "tk_patchlevel": "8.6.12",
+        "all_fixture_ai_threads_released_and_joined": true
+      }
+    },
+    {
+      "id": "judge_accepts_nonfinite_time_arguments",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Real isolated CLI subprocesses, not mocked argparse.",
+        "runs": [
+          {
+            "time_argument": "nan",
+            "course_judge": {
+              "argv": [
+                "arena.py",
+                "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\slow.py",
+                "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\slow.py",
+                "--board",
+                "5",
+                "--win",
+                "3",
+                "--time",
+                "nan",
+                "--games",
+                "1",
+                "--quiet"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "Traceback (most recent call last):\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 254, in <module>\n    main()\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 250, in main\n    play_match(args)\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 199, in play_match\n    winner, reason, moves, name = play_one_game(black, white, args, g + 1)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 152, in play_one_game\n    move, elapsed, error = call_get_move(cur, board,\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 96, in call_get_move\n    thread.join(time_limit)\n  File \"C:\\Users\\31089\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\threading.py\", line 1153, in join\n    self._wait_for_tstate_lock(timeout=max(timeout, 0))\n  File \"C:\\Users\\31089\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\threading.py\", line 1169, in _wait_for_tstate_lock\n    if lock.acquire(block, timeout):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Invalid value NaN (not a number)\n"
+            },
+            "own_cli": {
+              "argv": [
+                "main.py",
+                "--mode",
+                "hvh",
+                "--board",
+                "5",
+                "--win",
+                "3",
+                "--time",
+                "nan"
+              ],
+              "returncode": 2,
+              "stdout": "",
+              "stderr": "usage: main.py [-h] [--mode {hvh,hva,ava}] [--board BOARD] [--win WIN]\n               [--time TIME] [--human {black,white}] [--ai-black AI]\n               [--ai-white AI] [--save-record JSON] [--quiet] [--gui]\nmain.py: error: --time must be positive and finite\n"
+            }
+          },
+          {
+            "time_argument": "inf",
+            "course_judge": {
+              "argv": [
+                "arena.py",
+                "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\slow.py",
+                "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\slow.py",
+                "--board",
+                "5",
+                "--win",
+                "3",
+                "--time",
+                "inf",
+                "--games",
+                "1",
+                "--quiet"
+              ],
+              "returncode": 1,
+              "stdout": "",
+              "stderr": "Traceback (most recent call last):\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 254, in <module>\n    main()\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 250, in main\n    play_match(args)\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 199, in play_match\n    winner, reason, moves, name = play_one_game(black, white, args, g + 1)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 152, in play_one_game\n    move, elapsed, error = call_get_move(cur, board,\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\arena.py\", line 96, in call_get_move\n    thread.join(time_limit)\n  File \"C:\\Users\\31089\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\threading.py\", line 1153, in join\n    self._wait_for_tstate_lock(timeout=max(timeout, 0))\n  File \"C:\\Users\\31089\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\Lib\\threading.py\", line 1169, in _wait_for_tstate_lock\n    if lock.acquire(block, timeout):\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOverflowError: timestamp out of range for platform time_t\n"
+            },
+            "own_cli": {
+              "argv": [
+                "main.py",
+                "--mode",
+                "hvh",
+                "--board",
+                "5",
+                "--win",
+                "3",
+                "--time",
+                "inf"
+              ],
+              "returncode": 2,
+              "stdout": "",
+              "stderr": "usage: main.py [-h] [--mode {hvh,hva,ava}] [--board BOARD] [--win WIN]\n               [--time TIME] [--human {black,white}] [--ai-black AI]\n               [--ai-white AI] [--save-record JSON] [--quiet] [--gui]\nmain.py: error: --time must be positive and finite\n"
+            }
+          }
+        ],
+        "own_gui_also_checks_math_isfinite": "gui.GomokuApp.new_game source",
+        "scope": "Non-finite validation is missing in the course judge, not in own CLI/GUI."
+      }
+    },
+    {
+      "id": "judge_merges_duplicate_names",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Two actual AI files without NAME, actual two-game match.",
+        "same_directory": true,
+        "loaded_names": [
+          "gomoku-shared-boundaries-n1gr3iu_",
+          "gomoku-shared-boundaries-n1gr3iu_"
+        ],
+        "reported_score": "Match score: gomoku-shared-boundaries-n1gr3iu_ 2.0 : 2.0 gomoku-shared-boundaries-n1gr3iu_",
+        "score_keys_if_constructed_as_in_judge": 1,
+        "games": 2,
+        "stdout": "\n======================== 比赛结果 ========================\nGame 1: gomoku-shared-boundaries-n1gr3iu_ (X) vs gomoku-shared-boundaries-n1gr3iu_ (O) -> gomoku-shared-boundaries-n1gr3iu_ wins [3-in-a-row], 11 moves\nGame 2: gomoku-shared-boundaries-n1gr3iu_ (X) vs gomoku-shared-boundaries-n1gr3iu_ (O) -> gomoku-shared-boundaries-n1gr3iu_ wins [3-in-a-row], 11 moves\nMatch score: gomoku-shared-boundaries-n1gr3iu_ 2.0 : 2.0 gomoku-shared-boundaries-n1gr3iu_\n",
+        "experiment_workaround": "Saved benchmark roles and a_color, not this display-name score."
+      }
+    },
+    {
+      "id": "list_tuple_contract_disagrees",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Actual list-returning external AI, CLI, hidden Tk and rule validator.",
+        "course_judge_error": null,
+        "own_game_error": "move must be a (row, col) tuple",
+        "own_cli": {
+          "argv": [
+            "main.py",
+            "--mode",
+            "ava",
+            "--board",
+            "5",
+            "--win",
+            "3",
+            "--time",
+            ".1",
+            "--ai-black",
+            "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\list_move.py",
+            "--quiet"
+          ],
+          "returncode": 1,
+          "stdout": "Gomoku 5x5, connect 3, mode ava（机机对战）\n黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.1 秒\nBlack X (gomoku-shared-boundaries-n1gr3iu_) forfeits: illegal move (move must be a (row, col) tuple)\nWinner: White O\n",
+          "stderr": ""
+        },
+        "own_gui_error": "move must be a (row, col) tuple",
+        "official_returns_tuple": true,
+        "scope": "The interface is inconsistent; official v2 meets the stricter tuple contract."
+      }
+    },
+    {
+      "id": "automatic_save_overrides_exit",
+      "confirmed": true,
+      "fixed": false,
+      "observed": {
+        "method": "Real CLI subprocesses, same finished game; actual missing-parent file error.",
+        "normal_save": {
+          "argv": [
+            "main.py",
+            "--mode",
+            "hvh",
+            "--board",
+            "5",
+            "--win",
+            "3",
+            "--save-record",
+            "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\completed.json"
+          ],
+          "returncode": 0,
+          "stdout": "Gomoku 5x5, connect 3, mode hvh（人人对战）\n黑棋 X 先行 · 白棋 O 后行 · 每步时限 5 秒\n输入行 列（坐标从 0 开始）；help 查看帮助，board 重画棋盘，save [文件] 保存棋谱，q 退出。\n     0  1  2  3  4\n  0  .  .  .  .  .\n  1  .  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  .  .  .  .\n  1  .  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWhite O (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  .  .  .  .\n  1  O  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  .  .  .\n  1  O  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWhite O (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  .  .  .\n  1  O  O  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  X  .  .\n  1  O  O  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWinner: Black X (Human) after 5 moves.\n已保存棋谱：C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\completed.json\n",
+          "stderr": ""
+        },
+        "failed_save": {
+          "argv": [
+            "main.py",
+            "--mode",
+            "hvh",
+            "--board",
+            "5",
+            "--win",
+            "3",
+            "--save-record",
+            "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-shared-boundaries-n1gr3iu_\\missing_parent\\completed.json"
+          ],
+          "returncode": 1,
+          "stdout": "Gomoku 5x5, connect 3, mode hvh（人人对战）\n黑棋 X 先行 · 白棋 O 后行 · 每步时限 5 秒\n输入行 列（坐标从 0 开始）；help 查看帮助，board 重画棋盘，save [文件] 保存棋谱，q 退出。\n     0  1  2  3  4\n  0  .  .  .  .  .\n  1  .  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  .  .  .  .\n  1  .  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWhite O (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  .  .  .  .\n  1  O  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  .  .  .\n  1  O  .  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWhite O (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  .  .  .\n  1  O  O  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nBlack X (Human) to move.\n落子 [0–4] / help / q >      0  1  2  3  4\n  0  X  X  X  .  .\n  1  O  O  .  .  .\n  2  .  .  .  .  .\n  3  .  .  .  .  .\n  4  .  .  .  .  .\nWinner: Black X (Human) after 5 moves.\nCannot run the game: [Errno 2] No such file or directory: 'C:\\\\Users\\\\31089\\\\AppData\\\\Local\\\\Temp\\\\gomoku-shared-boundaries-n1gr3iu_\\\\missing_parent\\\\completed.json'\n",
+          "stderr": ""
+        },
+        "game_completed_in_both_runs": true,
+        "save_error_changes_exit_code": true,
+        "scope": "Automatic --save-record in finally, not the already-guarded interactive save command."
+      }
+    }
+  ],
+  "production_file_sha256": {
+    "gomoku_ai.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_v2.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_large_k.py": "a613b9c716aeab3550d0e07c6b507a82566a8a9244c9d69de56b4a1943d3899e",
+    "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+    "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+    "main.py": "d00fd64d43fcb6a9ae65f58390916c09d21cff178b1e1856deac54739720d3ec",
+    "gui.py": "42c7f866a35d28de825318e0ee22e631d0c8bc7c9441b1ab20aa50eea56a5171",
+    "gomoku_game.py": "f9d0c4fda1d732db65bf3998a6f4cbc027f1e10834c8dc377b3bcf8207aee666"
+  },
+  "scope": "Known-limit reproductions. A successful probe confirms a bug/limit; it is not a fix or additional passing compliance test.",
+  "confirmed_known_issues": 6,
+  "production_sources_unchanged": true,
+  "old_tag_commit": null,
+  "old_tag_unchanged": null,
+  "git_check_scope": "no .git in export; check the originating repository separately",
+  "no_commit_tag_or_push_performed": true,
+  "source_locations": {
+    "arena.call_get_move": 74,
+    "arena.validate_move": 106,
+    "arena.play_match": 184,
+    "arena.main": 226,
+    "main.play": 53
+  }
+}

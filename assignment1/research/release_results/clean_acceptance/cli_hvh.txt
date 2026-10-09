@@ -1,0 +1,49 @@
+Gomoku 5x5, connect 3, mode hvh（人人对战）
+黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒
+输入行 列（坐标从 0 开始）；help 查看帮助，board 重画棋盘，save [文件] 保存棋谱，q 退出。
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (Human) to move.
+落子 [0–4] / help / q > Invalid move（无效落子）: 请输入两个整数，例如 0 0；其他操作输入 help
+落子 [0–4] / help / q > Invalid move（无效落子）: coordinates are outside the board
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  X  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+White O (Human) to move.
+落子 [0–4] / help / q > Invalid move（无效落子）: this square is occupied
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  X  .  .  .  .
+  1  O  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (Human) to move.
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  X  X  .  .  .
+  1  O  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+White O (Human) to move.
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  X  X  .  .  .
+  1  O  O  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (Human) to move.
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  X  X  X  .  .
+  1  O  O  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Winner: Black X (Human) after 5 moves.
+已保存棋谱：D:\skd\zhe\work\audit-tmp\assignment1-v2-release-02-1y7tij1i\acceptance_output\cli_hvh.json

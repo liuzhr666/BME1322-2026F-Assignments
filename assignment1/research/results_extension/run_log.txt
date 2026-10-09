@@ -1,0 +1,153 @@
+Fixed 20/2560: development/9_4_both_p1_0
+Fixed 40/2560: development/9_4_both_p1_1
+Fixed 60/2560: development/9_4_both_p1_2
+Fixed 80/2560: development/9_4_both_p1_3
+Fixed 100/2560: development/9_4_both_p2_0
+Fixed 120/2560: development/9_4_both_p2_1
+Fixed 140/2560: development/9_4_both_p2_2
+Fixed 160/2560: development/9_4_both_p2_3
+Fixed 180/2560: development/9_4_opponent_only_p1_0
+Fixed 200/2560: development/9_4_opponent_only_p1_1
+Fixed 220/2560: development/9_4_opponent_only_p1_2
+Fixed 240/2560: development/9_4_own_only_p1_0
+Fixed 260/2560: development/9_4_own_only_p1_1
+Fixed 280/2560: development/9_4_opponent_only_p2_0
+Fixed 300/2560: development/9_4_opponent_only_p1_3
+Fixed 320/2560: development/9_4_opponent_only_p2_1
+Fixed 340/2560: development/9_4_own_only_p1_2
+Fixed 360/2560: development/9_4_opponent_only_p2_2
+Fixed 380/2560: development/9_4_own_only_p1_3
+Fixed 400/2560: development/9_4_own_only_p2_0
+Fixed 420/2560: development/9_4_own_only_p2_1
+Fixed 440/2560: development/9_4_opponent_only_p2_3
+Fixed 460/2560: development/9_4_own_only_p2_2
+Fixed 480/2560: development/9_4_own_only_p2_3
+Fixed 500/2560: development/9_4_none_p1_0
+Fixed 520/2560: development/9_4_none_p1_1
+Fixed 540/2560: development/9_4_none_p1_2
+Fixed 560/2560: development/9_4_none_p1_3
+Fixed 580/2560: development/9_4_none_p2_0
+Fixed 600/2560: development/9_4_none_p2_1
+Fixed 620/2560: development/9_4_none_p2_2
+Fixed 640/2560: development/9_4_none_p2_3
+Fixed 660/2560: development/15_5_none_p1_0
+Fixed 680/2560: development/15_5_opponent_only_p1_0
+Fixed 700/2560: development/15_5_none_p1_1
+Fixed 720/2560: development/15_5_opponent_only_p1_1
+Fixed 740/2560: development/15_5_both_p1_0
+Fixed 760/2560: development/15_5_opponent_only_p1_2
+Fixed 780/2560: development/15_5_opponent_only_p2_0
+Fixed 800/2560: development/15_5_opponent_only_p1_3
+Fixed 820/2560: development/15_5_none_p1_2
+Fixed 840/2560: development/15_5_both_p1_1
+Fixed 860/2560: development/15_5_none_p2_0
+Fixed 880/2560: development/15_5_none_p1_3
+Fixed 900/2560: development/15_5_none_p2_1
+Fixed 920/2560: development/15_5_both_p1_2
+Fixed 940/2560: development/15_5_none_p2_2
+Fixed 960/2560: development/15_5_none_p2_3
+Fixed 980/2560: development/15_5_both_p1_3
+Fixed 1000/2560: development/15_5_opponent_only_p2_1
+Fixed 1020/2560: development/15_5_own_only_p2_0
+Fixed 1040/2560: development/15_5_opponent_only_p2_2
+Fixed 1060/2560: development/15_5_own_only_p2_1
+Fixed 1080/2560: development/15_5_opponent_only_p2_3
+Fixed 1100/2560: development/15_5_both_p2_0
+Fixed 1120/2560: development/15_5_own_only_p2_2
+Fixed 1140/2560: development/15_5_own_only_p1_0
+Fixed 1160/2560: development/15_5_both_p2_1
+Fixed 1180/2560: development/15_5_both_p2_2
+Fixed 1200/2560: development/15_5_own_only_p1_1
+Fixed 1220/2560: development/15_5_own_only_p1_2
+Fixed 1240/2560: development/15_5_own_only_p2_3
+Fixed 1260/2560: development/15_5_both_p2_3
+Fixed 1280/2560: development/15_5_own_only_p1_3
+Fixed 1300/2560: validation/9_4_opponent_only_p1_0
+Fixed 1320/2560: validation/9_4_both_p1_0
+Fixed 1340/2560: validation/9_4_both_p1_1
+Fixed 1360/2560: validation/9_4_both_p2_0
+Fixed 1380/2560: validation/9_4_opponent_only_p2_0
+Fixed 1400/2560: validation/9_4_both_p1_2
+Fixed 1420/2560: validation/9_4_both_p1_3
+Fixed 1440/2560: validation/9_4_own_only_p1_0
+Fixed 1460/2560: validation/9_4_both_p2_1
+Fixed 1480/2560: validation/9_4_opponent_only_p1_1
+Fixed 1500/2560: validation/9_4_both_p2_2
+Fixed 1520/2560: validation/9_4_both_p2_3
+Fixed 1540/2560: validation/9_4_own_only_p1_1
+Fixed 1560/2560: validation/9_4_own_only_p1_2
+Fixed 1580/2560: validation/9_4_own_only_p1_3
+Fixed 1600/2560: validation/9_4_opponent_only_p1_2
+Fixed 1620/2560: validation/9_4_opponent_only_p1_3
+Fixed 1640/2560: validation/9_4_opponent_only_p2_1
+Fixed 1660/2560: validation/9_4_opponent_only_p2_2
+Fixed 1680/2560: validation/9_4_own_only_p2_0
+Fixed 1700/2560: validation/9_4_opponent_only_p2_3
+Fixed 1720/2560: validation/9_4_own_only_p2_1
+Fixed 1740/2560: validation/9_4_own_only_p2_2
+Fixed 1760/2560: validation/9_4_none_p1_0
+Fixed 1780/2560: validation/9_4_own_only_p2_3
+Fixed 1800/2560: validation/9_4_none_p1_1
+Fixed 1820/2560: validation/9_4_none_p1_2
+Fixed 1840/2560: validation/9_4_none_p1_3
+Fixed 1860/2560: validation/9_4_none_p2_0
+Fixed 1880/2560: validation/9_4_none_p2_1
+Fixed 1900/2560: validation/9_4_none_p2_2
+Fixed 1920/2560: validation/9_4_none_p2_3
+Fixed 1940/2560: validation/15_5_own_only_p1_0
+Fixed 1960/2560: validation/15_5_none_p1_0
+Fixed 1980/2560: validation/15_5_opponent_only_p1_0
+Fixed 2000/2560: validation/15_5_opponent_only_p2_0
+Fixed 2020/2560: validation/15_5_own_only_p1_1
+Fixed 2040/2560: validation/15_5_own_only_p1_2
+Fixed 2060/2560: validation/15_5_both_p1_0
+Fixed 2080/2560: validation/15_5_opponent_only_p1_1
+Fixed 2100/2560: validation/15_5_opponent_only_p1_2
+Fixed 2120/2560: validation/15_5_opponent_only_p1_3
+Fixed 2140/2560: validation/15_5_own_only_p2_0
+Fixed 2160/2560: validation/15_5_none_p1_1
+Fixed 2180/2560: validation/15_5_opponent_only_p2_1
+Fixed 2200/2560: validation/15_5_both_p1_1
+Fixed 2220/2560: validation/15_5_own_only_p1_3
+Fixed 2240/2560: validation/15_5_none_p1_2
+Fixed 2260/2560: validation/15_5_both_p1_2
+Fixed 2280/2560: validation/15_5_both_p2_0
+Fixed 2300/2560: validation/15_5_both_p1_3
+Fixed 2320/2560: validation/15_5_both_p2_1
+Fixed 2340/2560: validation/15_5_both_p2_2
+Fixed 2360/2560: validation/15_5_none_p2_0
+Fixed 2380/2560: validation/15_5_none_p1_3
+Fixed 2400/2560: validation/15_5_opponent_only_p2_2
+Fixed 2420/2560: validation/15_5_opponent_only_p2_3
+Fixed 2440/2560: validation/15_5_none_p2_1
+Fixed 2460/2560: validation/15_5_none_p2_2
+Fixed 2480/2560: validation/15_5_own_only_p2_1
+Fixed 2500/2560: validation/15_5_none_p2_3
+Fixed 2520/2560: validation/15_5_both_p2_3
+Fixed 2540/2560: validation/15_5_own_only_p2_2
+Fixed 2560/2560: validation/15_5_own_only_p2_3
+Public 64/1536
+Public 128/1536
+Public 192/1536
+Public 256/1536
+Public 320/1536
+Public 384/1536
+Public 448/1536
+Public 512/1536
+Public 576/1536
+Public 640/1536
+Public 704/1536
+Public 768/1536
+Public 832/1536
+Public 896/1536
+Public 960/1536
+Public 1024/1536
+Public 1088/1536
+Public 1152/1536
+Public 1216/1536
+Public 1280/1536
+Public 1344/1536
+Public 1408/1536
+Public 1472/1536
+Public 1536/1536
+Saved complete snapshot study to D:\skd\zhe\work\BME1322-2026F-Assignments\assignment1\research\results_extension

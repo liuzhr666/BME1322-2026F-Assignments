@@ -1,0 +1,87 @@
+{
+  "decision_date": "2026-10-05",
+  "experiment": "Official v2 course-required matches, not a new strength claim",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "entry": "gomoku_ai.py",
+  "candidate": "gomoku_ai_v2.py",
+  "large_k": "research only",
+  "file_sha256": {
+    "gomoku_ai.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_v2.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+    "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+    "benchmark.py": "3f55555e7d22a91a8dac8ab1e2948be478cdca0597fef29e435fa237c5105aed"
+  },
+  "benchmark_command": [
+    "benchmark.py",
+    "--configs",
+    "5,3",
+    "9,4",
+    "15,5",
+    "15,7",
+    "--time",
+    "0.1",
+    "--games",
+    "40",
+    "--self-games",
+    "8",
+    "--depths",
+    "1",
+    "2",
+    "--seed",
+    "20261005",
+    "--output",
+    "research/release_results/benchmark_v2.json"
+  ],
+  "seed": 20261005,
+  "budget_s": 0.1,
+  "configs": [
+    [
+      5,
+      3
+    ],
+    [
+      9,
+      4
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      15,
+      7
+    ]
+  ],
+  "random_games_per_config": 40,
+  "self_games_per_config": 8,
+  "depths": [
+    1,
+    2
+  ],
+  "depth_games_per_depth": 40,
+  "expected_games": 272,
+  "expected_tests": 222,
+  "test_modules": [
+    "test_gomoku",
+    "test_enhancements",
+    "test_search_quality",
+    "test_advanced",
+    "test_improvements",
+    "test_pvs",
+    "test_verification",
+    "test_ui",
+    "test_records",
+    "research.test_fork_split",
+    "research.test_balanced_forks",
+    "research.test_snapshot_undo",
+    "research.test_snapshot_study",
+    "research.test_v2",
+    "research.test_large_k",
+    "research.test_fork_tree_audit",
+    "test_review_regressions"
+  ],
+  "old_tag_commit": "a1e0baa41c556845615c83fb1dc81cb2f7524a3c",
+  "notes": "Freeze before matches. Sequential runs, empty starts, balanced colors. Fixed seeds reproduce inputs; wall-clock-limited depth/moves need not repeat. Preserve failed attempts; new output does not overwrite historical evidence."
+}

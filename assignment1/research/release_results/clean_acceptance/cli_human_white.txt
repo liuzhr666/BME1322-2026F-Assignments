@@ -1,0 +1,46 @@
+Gomoku 5x5, connect 3, mode hva（人机对战）
+黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒
+输入行 列（坐标从 0 开始）；help 查看帮助，board 重画棋盘，save [文件] 保存棋谱，q 退出。
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (2, 2), 0.0008s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+White O (Human) to move.
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  O  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (1, 2), 0.0008s
+     0  1  2  3  4
+  0  O  .  .  .  .
+  1  .  .  X  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+White O (Human) to move.
+落子 [0–4] / help / q >      0  1  2  3  4
+  0  O  O  .  .  .
+  1  .  .  X  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (0, 2), 0.0002s
+     0  1  2  3  4
+  0  O  O  X  .  .
+  1  .  .  X  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Winner: Black X (WindowSearchV2) after 5 moves.
+已保存棋谱：D:\skd\zhe\work\audit-tmp\assignment1-v2-release-02-1y7tij1i\acceptance_output\cli_human_white.json

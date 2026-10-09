@@ -1,0 +1,26 @@
+test_changed_score_cannot_be_laundered_by_updating_summary (research.test_large_k.LargeKAuditTests.test_changed_score_cannot_be_laundered_by_updating_summary) ... ok
+test_duplicate_fixed_and_undo_failure_rejected (research.test_large_k.LargeKAuditTests.test_duplicate_fixed_and_undo_failure_rejected) ... ok
+test_false_outcome_even_with_synchronized_summary_rejected (research.test_large_k.LargeKAuditTests.test_false_outcome_even_with_synchronized_summary_rejected) ... ok
+test_timeout_and_missing_color_leg_rejected (research.test_large_k.LargeKAuditTests.test_timeout_and_missing_color_leg_rejected) ... ok
+test_valid_fixture (research.test_large_k.LargeKAuditTests.test_valid_fixture) ... ok
+test_all_88_public_configs_read_only_legal_and_immediate_attack_block (research.test_large_k.LargeKTests.test_all_88_public_configs_read_only_legal_and_immediate_attack_block) ... ok
+test_cancelled_score_search_restores_full_state (research.test_large_k.LargeKTests.test_cancelled_score_search_restores_full_state) ... ok
+test_candidate_loads_and_moves_with_only_one_file_in_isolated_process (research.test_large_k.LargeKTests.test_candidate_loads_and_moves_with_only_one_file_in_isolated_process) ... ok
+test_cliff_reproduced_and_both_new_scores_remove_it (research.test_large_k.LargeKTests.test_cliff_reproduced_and_both_new_scores_remove_it) ... ok
+test_complete_score_matches_independent_board_enumerator_all_88_configs (research.test_large_k.LargeKTests.test_complete_score_matches_independent_board_enumerator_all_88_configs) ... ok
+test_exhaustive_short_line_color_symmetry_and_monotone_own_additions (research.test_large_k.LargeKTests.test_exhaustive_short_line_color_symmetry_and_monotone_own_additions) ... ok
+test_incremental_rebuild_and_snapshot_undo_all_88_configs (research.test_large_k.LargeKTests.test_incremental_rebuild_and_snapshot_undo_all_88_configs) ... ok
+test_long_corridor_blocking_does_not_reward_opponent_split (research.test_large_k.LargeKTests.test_long_corridor_blocking_does_not_reward_opponent_split) ... ok
+test_mate_bound_remains_above_new_scores (research.test_large_k.LargeKTests.test_mate_bound_remains_above_new_scores) ... ok
+test_module_only_adds_score_position_name_and_public_constructor (research.test_large_k.LargeKTests.test_module_only_adds_score_position_name_and_public_constructor) ... ok
+test_new_roots_are_distinct_balanced_and_reproducible (research.test_large_k.LargeKTests.test_new_roots_are_distinct_balanced_and_reproducible) ... ok
+test_reward_monotonic_normalized_and_superadditive_all_large_k (research.test_large_k.LargeKTests.test_reward_monotonic_normalized_and_superadditive_all_large_k) ... ok
+test_small_counts_have_positive_smooth_signal_and_no_terminal_reset (research.test_large_k.LargeKTests.test_small_counts_have_positive_smooth_signal_and_no_terminal_reset) ... ok
+test_small_k_search_is_unchanged (research.test_large_k.LargeKTests.test_small_k_search_is_unchanged) ... ok
+test_standalone_candidate_matches_smooth_public_wrapper (research.test_large_k.LargeKTests.test_standalone_candidate_matches_smooth_public_wrapper) ... ok
+test_study_public_schedule_only_changes_position_constructor (research.test_large_k.LargeKTests.test_study_public_schedule_only_changes_position_constructor) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 11.462s
+
+OK

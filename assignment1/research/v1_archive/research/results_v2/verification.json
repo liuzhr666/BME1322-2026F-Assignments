@@ -1,0 +1,15 @@
+{
+  "fixed_measurements": 864,
+  "equal_tree_pairs": 432,
+  "independently_reexecuted_trees": 288,
+  "memory_measurements": 192,
+  "judge_games": 16,
+  "judge_timed_moves": 454,
+  "cases": 72,
+  "unit_tests": 163,
+  "protocol_failures": 0,
+  "source_and_previous_evidence_match": true,
+  "clean_directory_and_isolated_candidate_passed": true,
+  "manual_review": "pending",
+  "release": "not performed"
+}

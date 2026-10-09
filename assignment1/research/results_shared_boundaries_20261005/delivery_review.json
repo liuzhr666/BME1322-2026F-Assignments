@@ -1,0 +1,32 @@
+{
+  "review_date": "2026-10-05",
+  "status": "v2 selected with six confirmed shared-layer limits explicitly disclosed; release not performed",
+  "confirmed_known_issues": 6,
+  "fixed_in_this_followup": 0,
+  "scoped_clean_diagnostic_completed": true,
+  "full_222_regression_rerun_this_followup": false,
+  "prior_accepted_python_and_json_files_byte_unchanged": 280,
+  "v1_games_replayed_this_followup": 744,
+  "v2_games_replayed_this_followup": 272,
+  "v2_original_numeric_rows_unchanged": 13,
+  "local_markdown_links_checked": 376,
+  "heading_anchors_checked": 38,
+  "missing_links": [],
+  "missing_anchors": [],
+  "unrelated_files_excluded": true,
+  "old_tag_commit": "a1e0baa41c556845615c83fb1dc81cb2f7524a3c",
+  "old_tag_unchanged_in_originating_repository": true,
+  "new_commit_tag_or_push_performed": false,
+  "diagnostic_script_sha256": "2d823ff8182a981ec7a9dc1d82f1abda96f5371a6918a1d83d91c3d09f96e985",
+  "clean_diagnostic_production_file_sha256": {
+    "gomoku_ai.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_v2.py": "0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a",
+    "gomoku_ai_large_k.py": "a613b9c716aeab3550d0e07c6b507a82566a8a9244c9d69de56b4a1943d3899e",
+    "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+    "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+    "main.py": "d00fd64d43fcb6a9ae65f58390916c09d21cff178b1e1856deac54739720d3ec",
+    "gui.py": "42c7f866a35d28de825318e0ee22e631d0c8bc7c9441b1ab20aa50eea56a5171",
+    "gomoku_game.py": "f9d0c4fda1d732db65bf3998a6f4cbc027f1e10834c8dc377b3bcf8207aee666"
+  },
+  "notes": "Known-limit reproduction does not prove fixes. Original 222-test acceptance and old final_package_check remain historical, scoped records; previous overbroad all-boundaries conclusion is withdrawn."
+}

@@ -1,0 +1,20 @@
+{
+  "head_unchanged": true,
+  "assignment_one_tag_unchanged": true,
+  "official_and_v2_sources_unchanged": true,
+  "all_prior_manifest_sources_evidence_match": true,
+  "new_sources_match_frozen_plan": true,
+  "head": "742a8fa677487c6b07d1c679aa8b275a3f97b9d1",
+  "assignment_one_commit": "a1e0baa41c556845615c83fb1dc81cb2f7524a3c",
+  "candidate_sha256": "a613b9c716aeab3550d0e07c6b507a82566a8a9244c9d69de56b4a1943d3899e",
+  "report_numeric_rows_checked": 16,
+  "all_96_games_replayed_as_full_board_draws": true,
+  "local_markdown_links_exist": true,
+  "full_regression": {
+    "tests": 184,
+    "elapsed_s": 123.977,
+    "passed": true
+  },
+  "manual_review": "pending",
+  "commit_push_or_release": "not performed"
+}

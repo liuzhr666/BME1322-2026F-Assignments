@@ -1,0 +1,101 @@
+test_ai_file_loads_in_isolation (test_gomoku.AITests.test_ai_file_loads_in_isolation) ... ok
+test_direct_call_does_not_mutate_input_and_repeated_calls_work (test_gomoku.AITests.test_direct_call_does_not_mutate_input_and_repeated_calls_work) ... ok
+test_double_threat_is_a_legal_loss_and_single_empty_is_legal (test_gomoku.AITests.test_double_threat_is_a_legal_loss_and_single_empty_is_legal) ... ok
+test_gap_win_and_win_before_defense (test_gomoku.AITests.test_gap_win_and_win_before_defense) ... ok
+test_immediate_wins_and_blocks_in_all_directions (test_gomoku.AITests.test_immediate_wins_and_blocks_in_all_directions) ... ok
+test_incremental_evaluation_matches_independent_scan (test_gomoku.AITests.test_incremental_evaluation_matches_independent_scan) ... ok
+test_interrupted_depth_preserves_last_completed_choice (test_gomoku.AITests.test_interrupted_depth_preserves_last_completed_choice) ... ok
+test_protocol_for_all_assignment_configurations (test_gomoku.AITests.test_protocol_for_all_assignment_configurations) ... ok
+test_search_agrees_with_exhaustive_small_board_oracle (test_gomoku.AITests.test_search_agrees_with_exhaustive_small_board_oracle) ... ok
+test_search_builds_a_fork (test_gomoku.AITests.test_search_builds_a_fork) ... ok
+test_tiny_budget_fallback_and_invalid_inputs (test_gomoku.AITests.test_tiny_budget_fallback_and_invalid_inputs) ... ok
+test_ai_ai_external_file (test_gomoku.CLITests.test_ai_ai_external_file) ... ok
+test_cli_accepts_completed_judge_call_with_scheduling_tail (test_gomoku.CLITests.test_cli_accepts_completed_judge_call_with_scheduling_tail) ... ok
+test_external_ai_forfeits_for_bad_move_exception_and_timeout (test_gomoku.CLITests.test_external_ai_forfeits_for_bad_move_exception_and_timeout) ... ok
+test_human_ai_both_colors_and_quit (test_gomoku.CLITests.test_human_ai_both_colors_and_quit) ... ok
+test_human_human_with_invalid_input (test_gomoku.CLITests.test_human_human_with_invalid_input) ... ok
+test_directions_and_overlines_for_every_configuration (test_gomoku.RuleTests.test_directions_and_overlines_for_every_configuration) ... ok
+test_draw_and_win_on_last_empty_square (test_gomoku.RuleTests.test_draw_and_win_on_last_empty_square) ... ok
+test_full_game_win_and_no_moves_after_finish (test_gomoku.RuleTests.test_full_game_win_and_no_moves_after_finish) ... ok
+test_invalid_moves_do_not_change_state (test_gomoku.RuleTests.test_invalid_moves_do_not_change_state) ... ok
+test_no_wraparound_or_mixed_color_win (test_gomoku.RuleTests.test_no_wraparound_or_mixed_color_win) ... ok
+test_rules_agree_with_course_judge (test_gomoku.RuleTests.test_rules_agree_with_course_judge) ... ok
+test_completed_judge_call_with_scheduling_tail_is_legal (test_enhancements.GUITests.test_completed_judge_call_with_scheduling_tail_is_legal) ... ok
+test_human_ai_and_ai_ai_with_mcts (test_enhancements.GUITests.test_human_ai_and_ai_ai_with_mcts) ... ok
+test_illegal_ai_result_is_a_forfeit (test_enhancements.GUITests.test_illegal_ai_result_is_a_forfeit) ... ok
+test_invalid_configuration_preserves_current_game (test_enhancements.GUITests.test_invalid_configuration_preserves_current_game) ... ok
+test_mouse_moves_win_highlight_and_occupied_cell (test_enhancements.GUITests.test_mouse_moves_win_highlight_and_occupied_cell) ... ok
+test_pause_and_replay_do_not_start_ai (test_enhancements.GUITests.test_pause_and_replay_do_not_start_ai) ... ok
+test_restart_discards_stale_ai_results (test_enhancements.GUITests.test_restart_discards_stale_ai_results) ... ok
+test_all_configurations_timing_legality_and_input_immutability (test_enhancements.MCTSTests.test_all_configurations_timing_legality_and_input_immutability) ... ok
+test_search_has_simulations_and_both_agents_handle_tactics (test_enhancements.MCTSTests.test_search_has_simulations_and_both_agents_handle_tactics) ... ok
+test_simulation_backpropagates_and_restores_position (test_enhancements.MCTSTests.test_simulation_backpropagates_and_restores_position) ... ok
+test_uct_opponent_minimizes_root_reward (test_enhancements.MCTSTests.test_uct_opponent_minimizes_root_reward) ... ok
+test_cached_bounds_and_uncached_search_agree (test_enhancements.OptimizationTests.test_cached_bounds_and_uncached_search_agree) ... ok
+test_incremental_patterns_and_bitboards_restore_after_undo (test_enhancements.OptimizationTests.test_incremental_patterns_and_bitboards_restore_after_undo) ... ok
+test_move_order_does_not_change_candidate_set (test_enhancements.OptimizationTests.test_move_order_does_not_change_candidate_set) ... ok
+test_pattern_score_distinguishes_open_ends_and_blocked_corridors (test_enhancements.OptimizationTests.test_pattern_score_distinguishes_open_ends_and_blocked_corridors) ... ok
+test_quiescence_forces_defense_and_restores_on_timeout (test_enhancements.OptimizationTests.test_quiescence_forces_defense_and_restores_on_timeout) ... ok
+test_invalid_record_rejected (test_enhancements.RecordTests.test_invalid_record_rejected) ... ok
+test_save_and_load_roundtrip (test_enhancements.RecordTests.test_save_and_load_roundtrip) ... ok
+test_duplicate_windows_are_one_target_not_a_fork (test_search_quality.SearchQualityTests.test_duplicate_windows_are_one_target_not_a_fork) ... ok
+test_forcing_targets_match_independent_rule_engine (test_search_quality.SearchQualityTests.test_forcing_targets_match_independent_rule_engine) ... ok
+test_fork_defenses_match_exhaustive_one_move_defense (test_search_quality.SearchQualityTests.test_fork_defenses_match_exhaustive_one_move_defense) ... ok
+test_fork_switch_also_controls_offensive_shortcuts (test_search_quality.SearchQualityTests.test_fork_switch_also_controls_offensive_shortcuts) ... ok
+test_incremental_ordering_matches_reference_after_moves_and_undo (test_search_quality.SearchQualityTests.test_incremental_ordering_matches_reference_after_moves_and_undo) ... ok
+test_large_k_corridor_threshold_and_undo (test_search_quality.SearchQualityTests.test_large_k_corridor_threshold_and_undo) ... ok
+test_large_k_strategic_score_is_symmetric_and_incremental (test_search_quality.SearchQualityTests.test_large_k_strategic_score_is_symmetric_and_incremental) ... ok
+test_line_cache_preserves_exact_scores (test_search_quality.SearchQualityTests.test_line_cache_preserves_exact_scores) ... ok
+test_prospective_fork_defense_in_all_rotations (test_search_quality.SearchQualityTests.test_prospective_fork_defense_in_all_rotations) ... ok
+test_timeout_restores_all_incremental_state (test_search_quality.SearchQualityTests.test_timeout_restores_all_incremental_state) ... ok
+test_openings_are_distinct_legal_and_exclude_previous_group (test_advanced.AdvancedStudyTests.test_openings_are_distinct_legal_and_exclude_previous_group) ... ok
+test_variants_change_only_the_intended_switch (test_advanced.AdvancedStudyTests.test_variants_change_only_the_intended_switch) ... ok
+test_adaptive_candidate_limit_adjusts_for_density (test_improvements.ImprovementTests.test_adaptive_candidate_limit_adjusts_for_density)
+Half-filled board should have fewer candidates than empty. ... ok
+test_adaptive_candidate_limit_decreases_with_depth (test_improvements.ImprovementTests.test_adaptive_candidate_limit_decreases_with_depth)
+Deeper search plies should use fewer candidates. ... ok
+test_adaptive_candidate_limit_increases_with_k (test_improvements.ImprovementTests.test_adaptive_candidate_limit_increases_with_k)
+Larger K should get more candidates. ... ok
+test_diverse_k7_self_play_openings (test_improvements.ImprovementTests.test_diverse_k7_self_play_openings)
+Test multiple different openings on K=7. ... ok
+test_improved_ai_vs_random_on_k7 (test_improvements.ImprovementTests.test_improved_ai_vs_random_on_k7)
+Improved AI should still beat random on K=7. ... ok
+test_strategic_value_not_active_for_small_k (test_improvements.ImprovementTests.test_strategic_value_not_active_for_small_k)
+Strategic evaluation should only apply for K >= 6. ... ok
+test_strategic_value_positive_for_promising_sequences (test_improvements.ImprovementTests.test_strategic_value_positive_for_promising_sequences)
+K-3 and K-2 piece sequences should get strategic value. ... ok
+test_fixed_depth_value_matches_alpha_beta (test_pvs.PVSTests.test_fixed_depth_value_matches_alpha_beta) ... ok
+test_quiet_positions_match_and_restore_state (test_pvs.PVSTests.test_quiet_positions_match_and_restore_state) ... ok
+test_generation_is_reproducible_distinct_and_quiet (test_verification.QuietPVSTests.test_generation_is_reproducible_distinct_and_quiet) ... ok
+test_quiet_fixed_depth_results_match_and_restore (test_verification.QuietPVSTests.test_quiet_fixed_depth_results_match_and_restore) ... ok
+test_rejects_fork_in_declared_quiet_position (test_verification.VerificationTests.test_rejects_fork_in_declared_quiet_position) ... ok
+test_rejects_mismatched_or_duplicate_pvs_pair (test_verification.VerificationTests.test_rejects_mismatched_or_duplicate_pvs_pair) ... ok
+test_rejects_wrong_a_color_even_with_matching_summary (test_verification.VerificationTests.test_rejects_wrong_a_color_even_with_matching_summary) ... ok
+test_rejects_wrong_outcome_even_with_matching_summary (test_verification.VerificationTests.test_rejects_wrong_outcome_even_with_matching_summary) ... ok
+test_rejects_wrong_quality_interval (test_verification.VerificationTests.test_rejects_wrong_quality_interval) ... ok
+test_saved_experiments_pass (test_verification.VerificationTests.test_saved_experiments_pass) ... ok
+test_auto_save_on_finished_cancelled_and_forfeited_games (test_ui.CLIConvenienceTests.test_auto_save_on_finished_cancelled_and_forfeited_games) ... ok
+test_gui_rejects_cli_only_auto_save (test_ui.CLIConvenienceTests.test_gui_rejects_cli_only_auto_save) ... ok
+test_help_documents_commands_defaults_and_profiles (test_ui.CLIConvenienceTests.test_help_documents_commands_defaults_and_profiles) ... ok
+test_interactive_help_board_and_quoted_save_do_not_consume_turn (test_ui.CLIConvenienceTests.test_interactive_help_board_and_quoted_save_do_not_consume_turn) ... ok
+test_pvs_short_name_loads_through_protocol (test_ui.CLIConvenienceTests.test_pvs_short_name_loads_through_protocol) ... ok
+test_save_failure_does_not_end_human_turn (test_ui.CLIConvenienceTests.test_save_failure_does_not_end_human_turn) ... ok
+test_activity_and_restart_stop_progress (test_ui.GUIConvenienceTests.test_activity_and_restart_stop_progress) ... ok
+test_external_ai_names_identify_the_loaded_file (test_ui.GUIConvenienceTests.test_external_ai_names_identify_the_loaded_file) ... ok
+test_forfeit_status_is_not_reported_as_a_board_win (test_ui.GUIConvenienceTests.test_forfeit_status_is_not_reported_as_a_board_win) ... ok
+test_minimum_window_keeps_status_and_controls_visible (test_ui.GUIConvenienceTests.test_minimum_window_keeps_status_and_controls_visible) ... ok
+test_mode_and_color_disable_unused_setup_controls (test_ui.GUIConvenienceTests.test_mode_and_color_disable_unused_setup_controls) ... ok
+test_move_numbers_keep_last_move_and_stones (test_ui.GUIConvenienceTests.test_move_numbers_keep_last_move_and_stones) ... ok
+test_preview_only_shows_legal_human_moves (test_ui.GUIConvenienceTests.test_preview_only_shows_legal_human_moves) ... ok
+test_pvs_and_external_path_controls (test_ui.GUIConvenienceTests.test_pvs_and_external_path_controls) ... ok
+test_replay_buttons_boundaries_and_single_redraw (test_ui.GUIConvenienceTests.test_replay_buttons_boundaries_and_single_redraw) ... ok
+test_shortcuts_preserve_editing_and_jump_in_replay (test_ui.GUIConvenienceTests.test_shortcuts_preserve_editing_and_jump_in_replay) ... ok
+test_status_tracks_humans_and_keeps_current_game_names (test_ui.GUIConvenienceTests.test_status_tracks_humans_and_keeps_current_game_names) ... ok
+test_status_uses_actual_builtin_ai_names_for_both_colors (test_ui.GUIConvenienceTests.test_status_uses_actual_builtin_ai_names_for_both_colors) ... ok
+test_winner_status_uses_the_game_participant_not_next_settings (test_ui.GUIConvenienceTests.test_winner_status_uses_the_game_participant_not_next_settings) ... ok
+test_cli_and_gui_share_builtins_and_keep_external_paths (test_ui.ProfileTests.test_cli_and_gui_share_builtins_and_keep_external_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 89 tests in 49.224s
+
+OK

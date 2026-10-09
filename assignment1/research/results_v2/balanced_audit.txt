@@ -1,0 +1,14 @@
+{
+  "cases": 64,
+  "role_color_cells": 16,
+  "profiles": 768,
+  "profiles_completed": 768,
+  "profile_budget_calls": 1536,
+  "replayed_games": 1536,
+  "game_timed_moves": 10063,
+  "protocol_failures": 0,
+  "placed_stone_tactics_match": true,
+  "source_and_previous_evidence_hashes_match": true,
+  "generator_provenance_match": true,
+  "summaries_and_intervals_match": true
+}

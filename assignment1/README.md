@@ -11,9 +11,50 @@ Windows 下可以直接双击 **`start_gui.cmd`** 打开图形界面；脚本优
 - [实验附录](report_appendix.md)：详细对照表、采样口径、图表与原始证据。
 - 游戏、AI、测试和审计只需标准库；`requirements-figures.txt` 仅供可选的离线制图。
 
+### 正式实现：v2 快照版
+
+自 2026-10-05 起，正式评赛入口 `gomoku_ai.py` 使用 `WindowSearchV2`；
+它与可单独复制加载的 `gomoku_ai_v2.py` 保持同一实现。搜索、评分和战术默认开关
+与 v1 相同，主要改变撤销状态的工程实现。v1 的源码和历史审计环境保存在
+[冻结副本](research/v1_archive/ARCHIVE_NOTE.md)，旧 tag `assignment-one` 不移动。
+完整整合验收见 [最终补充报告](report_v2.md) 和 [验收方案](research/V2_PROTOCOL.md)；
+前三轮详情见 [研究目录](research/README.md)。
+
+```powershell
+# 原课程裁判，未指定 --time 时使用默认 5 秒，两局换色
+python arena.py gomoku_ai.py random_ai.py --board 15 --win 5 --games 2 --quiet
+# GUI 使用正式 v2；默认人执黑，正式 AI 执白
+python main.py --gui --ai-white gomoku_ai.py
+```
+
+CLI/GUI 默认和内置 Alpha-Beta 选项均指向正式 v2；`assignment-one` 保持原样，
+拟发布新的 `assignment-one-v2` tag，实际提交／推送状态见发布记录。大 K 平滑评分不进入正式入口。
+
+**已知边界（2026-10-05）：** 常规验收通过不等于共享层全部正确。
+原裁判存在超时竞态、超时线程不终止、`nan/inf` 参数异常和同名比分合并；
+裁判接受 list，而本程序按协议要求 tuple；CLI 自动棋谱保存失败会改变退出码。
+六项均已补充复现，**尚未修复**，详见[共享层限制与交付范围](research/SHARED_BOUNDARIES.md)。
+课程原文件与冻结 AI 不因本轮文档更正而修改。
+
+### 大 K 评分研究候选（另行核验）
+
+`gomoku_ai_large_k.py` 以 v2 快照后端为基础，只对 K≥6 的走廊战略评分做平滑修正；
+显示名为 `WindowSearchLargeK`。它不是 v2 同树加速数据中的版本，
+不能把评分研究的分值/胜负混入旧实验。原评分、最小阈值修正和平滑版的对照见
+[大 K 研究结果与核验清单](research/LARGE_K_RESULTS.md)、
+[冻结方案](research/LARGE_K_PROTOCOL.md)。可用外部 AI 入口试玩：
+
+```powershell
+python main.py --gui --board 15 --win 7 --ai-white gomoku_ai_large_k.py
+```
+
+该文件只用于大 K 评分研究；正式入口、CLI/GUI 默认和课程 tag 均不使用它。
+
 ## 快速运行
 
 在 `assignment1` 目录中运行，以下 `python` 指向你安装的 Python ≥3.10。先用 `python --version` 确认解释器；运行 GUI 或完整测试前可用 `python -c "import tkinter; print(tkinter.TkVersion)"` 检查 Tk。
+
+Windows 上若命令立即返回且没有版本输出，请用 `Get-Command python -All` 检查是否选中了 WindowsApps 占位入口，改用已验证的解释器绝对路径。完整验收还需要该解释器能启动自身的隔离子进程；应用内嵌 Python 不能仅凭版本号视为完整的验证环境。2026-10-05 本机 Python 3.12.14 / Tk 8.6.12 的 222 项干净目录回归通过，最终验收结果见[发布记录](research/RELEASE.md)。
 
 ```powershell
 # 图形界面：鼠标落子，侧栏设置模式、棋盘、连珠数、时间和双方 AI
@@ -62,6 +103,8 @@ python main.py --mode ava --ai-black gomoku_ai.py --ai-white "D:\path\other_ai.p
 
 AI 在后台思考，界面显示已用时间与每步预算；进度动画表示计算正在进行，不是完成百分比。重新开局丢弃旧局结果，暂停在当前 AI 已开始的一步完成后生效。侧栏的棋谱支持滚动；打开 JSON 棋谱后用“上一步 / 下一步 / 到末尾”回放，双击已显示的一行可跳转到该手。“开始 / 重新开局”退出回放。`examples/` 内附真实实验棋谱。
 
+“保存棋谱”保存当前棋盘上已有的合法落子；**回放中保存只导出当前显示的前缀，要另存完整棋谱请先点“到末尾”**。格式保存 N、K 和落子顺序，不保存 AI 名称、逐手耗时或协议判负原因；棋盘胜负由规则重放恢复。2026-09-30 的[棋谱专项核验](research/RECORDS_ACCEPTANCE.md)通过 25 项新增检查与 89 项原有回归，未修改棋谱/GUI 实现或冻结的 AI。
+
 快捷键：**空格**暂停或继续、**Ctrl+S** 保存、**Ctrl+O** 打开；回放时用**左右方向键**前后移动。编辑设置时空格和方向键仍属于输入控件，不触发对局操作。
 
 默认评赛 AI 使用 Minimax/Alpha-Beta、迭代加深、着法排序、置换表、最多四层威胁延伸以及按 K 自适应的窗口和开放端评分。最终优化增加了双威胁预防、完整的强制进攻候选、增量排序分数与运行时棋型缓存；大 K 配置另用自适应候选宽度和增量战略走廊评分。当前 (15,7) 自对战仍全部和棋，报告给出适用范围和对照数据。MCTS 是可选择的比较实现，通过 UCT 选择节点并执行有界模拟。
@@ -74,12 +117,25 @@ AI 在后台思考，界面显示已用时间与每步预算；进度动画表�
 # 与课程裁判直接对接，两局交换先后手
 python arena.py gomoku_ai.py random_ai.py --board 15 --win 5 --time 5 --games 2 --quiet
 
-# 89 项规则、协议、优化、MCTS、棋谱、PVS、CLI/GUI 与审计反例测试
-python -m unittest -v test_gomoku test_enhancements test_search_quality test_advanced test_improvements test_pvs test_verification test_ui
+# 222 项正式版及研究回归；运行 GUI 测试需要 Tk
+python -B -S -m unittest -v test_gomoku test_enhancements test_search_quality test_advanced test_improvements test_pvs test_verification test_ui test_records research.test_fork_split research.test_balanced_forks research.test_snapshot_undo research.test_snapshot_study research.test_v2 research.test_large_k research.test_fork_tree_audit test_review_regressions
 
 # 272 局报告实验：每步 0.1 秒，四种配置，每种对随机 AI 40 局
 # 加上每种配置 8 局自我对战，以及深度 1、2 各 40 局对比
-python benchmark.py
+python -B -S benchmark.py --seed 20261005 --output research/benchmark_v2_local.json
+
+# 重放本次正式 v2 的 272 局、检查棋色／深度覆盖及源码哈希
+python -B -S -m research.verify_release
+
+# v1 历史证据独立重放，不要求当前正式 AI 匹配旧哈希
+python -B -S verify_results.py --output research/v1_verification_local.json
+```
+
+**以下是 v1 历史实验命令**，先进入 `research/v1_archive` 再执行。
+重跑请指定新的输出路径，不能覆盖原 JSON；各脚本的 `--help` 列出输出参数。
+这些旧数据的数值和图表不是本次正式 v2 的新实验。
+
+```powershell
 
 # 160 局增强实验：两个棋盘配置，成对开局并交换先后手
 # 另在相同的 12 个局面上运行 6 种优化配置，共 72 次消融评估
@@ -109,7 +165,7 @@ python benchmark_judge.py
 # 重放 744 局并核对 A 方胜负标签；重算配对区间，核对两轮 PVS 与源码 SHA-256
 python verify_results.py --output results/verification_local.json
 # 如持有课程原始压缩包，再核对课程裁判和随机 AI 的字节内容
-python verify_results.py --output results/verification_local.json --course-zip ".\assignment-1-code.zip"
+python verify_results.py --output results/verification_local.json --course-zip "D:\path\assignment-1-code.zip"
 
 # 可选：重画报告图表；绘图库只供离线制图，游戏和 AI 不导入它
 python -m pip install -r requirements-figures.txt
@@ -121,17 +177,46 @@ python benchmark.py --configs 9,4 15,5 --time 1 --games 40 --self-games 8 --dept
 
 同一个 AI 文件在课程裁判中加载两次时显示名相同，裁判的比分字典会合并名字。自我对战统计由 `benchmark.py`、`benchmark_advanced.py` 按角色 A/B 和棋色记录，避免该显示名问题。追加实验的自我对战逐局更换开局；单开关对战则共用开局并交换棋色。
 
-### 提交前的干净目录验收
+### 审查补强（2026-10-05）
+
+新增的[复核记录](research/REVIEW_RESPONSE.md)区分环境限制、旧审计范围与真实测试不足。前两轮补充审计重执行 **448 棵树**，核对全部 **1,344 条**完成的搜索记录，并拒绝篡改分值的副本；旧研究源码和 JSON 不覆盖。`test_review_regressions.py` 将 K=7 的有限步测试明确限定为“前 50 手未输”的 smoke test，不作为必胜或整体棋力证据。包括 25 项棋谱专项和 13 项本轮新增检查的 **222 项回归**全部通过；发布前的人工核验范围见最终补充报告。
+
+```powershell
+python -B -m unittest -v research.test_fork_tree_audit test_review_regressions
+# 以下命令先进入 research/v1_archive；必须指定新的输出文件
+python -B -m research.verify_fork_trees --output research/fork_trees_local.json
+```
+
+发布提交同时包含实现、报告、研究证据与其引用文件，不采用只提交 README 的方式。旧
+`assignment-one` 已核对无 README 断链，不能移动它来补入新材料。
+
+### v1 的干净目录验收（历史）
 
 从 Git 暂存内容导出的独立目录已通过 **89 项测试**（无跳过）和 **744 局数据审计**；另有 11 项实际调用检查，覆盖三种 CLI 模式、双方人类棋色、外部 AI、独立 AI 文件、真实 Tk 棋谱回放及默认 5 秒课程裁判。导出目录不含课程 ZIP/PDF、缓存或本机笔记，子进程以 `-S` 关闭自动 site 包加载。
 
-证据：[测试日志](results/unit_tests_clean.txt)、[数据审计](results/verification_clean.json)、[验收命令与结果](results/submission_acceptance.json)；详细说明见 [附录 A.9](report_appendix.md#a9)。本次验收独立于既有实验统计；进一步的评分、攻防拆分、PVS 和 MCTS 研究仅列为报告中的后续计划。
+证据：[测试日志](results/unit_tests_clean.txt)、[数据审计](results/verification_clean.json)、[验收命令与结果](results/submission_acceptance.json)；详细说明见 [附录 A.9](report_appendix.md#a9)。这是 v1 提交包的历史验收，不是替换入口后的 v2 验收。正式 v2 的最终干净目录、课程实验和发布状态见 [发布记录](research/RELEASE.md)。
+
+### 正式 v2 的最终验收（2026-10-05）
+
+新的 Git-index 干净导出通过 **222 项测试，无跳过**；另通过真实 CLI 三种模式、
+GUI 正式 AI 双棋色及回放、独立文件，以及 **8 局原版裁判**。
+其中 4 局实际采用未指定 `--time` 的默认 5 秒。
+v1 历史 744 局重放、v2 的 288 棵同树重执行和正式版新 272 局审计均通过。
+源文件与候选按字节一致，课程裁判／随机 AI 与原包按字节一致。
+
+证据：[验收 JSON](research/release_results/clean_acceptance/acceptance.json)、
+[测试日志](research/release_results/clean_acceptance/unit_tests.txt)；
+[失败尝试](research/release_results/failed_01/README.md)保留。
+人工核验与自动验收分开登记；新 commit、tag 和推送未完成前，不视为已发布。
+后续[共享层专项复核](research/SHARED_BOUNDARIES.md)确认六项边界问题，
+不改写上述成功样本，也不据成功样本声称“裁判／CLI／GUI 所有边界无问题”。
 
 ## 文件说明
 
 | 文件 | 用途 |
 | --- | --- |
-| `gomoku_ai.py` | 可单独加载的默认 Alpha-Beta AI，含全部搜索优化及可选 MCTS 类 |
+| `gomoku_ai.py`、`gomoku_ai_v2.py` | 正式 v2 与字节一致的冻结参考；课程裁判加载前者，含可选 MCTS 类 |
+| `gomoku_ai_large_k.py` | 大 K 平滑评分研究候选，不接入正式默认 |
 | `pvs_ai.py` | 与 `gomoku_ai.py` 同目录加载的 PVS 搜索实验版本，不是正式评赛入口 |
 | `gomoku_game.py` | 棋盘状态、合法落子、四方向胜负和和棋判定 |
 | `main.py`、`gui.py`、`ai_profiles.py`、`start_gui.cmd` | 命令行/图形界面、共享内置 AI 选项与 Windows 启动入口 |
@@ -158,6 +243,8 @@ python benchmark.py --configs 9,4 15,5 --time 1 --games 40 --self-games 8 --dept
 | `results/unit_tests_clean.txt`、`results/verification_clean.json`、`results/submission_acceptance.json` | Git 导出的干净目录测试、审计与实际调用验收；不覆盖原始实验 |
 | `plot_results.py`、`figures/` | 从 JSON 重画的对照图，PNG 和 SVG 两种格式 |
 | `report.md`、`report_appendix.md` | 正文保留作业核心内容与决策；附录保留详细实验和证据；进一步研究作为计划 |
+| `report_v2.md`、`research/RELEASE.md`、`research/release_results/` | v2 研究复测、限定范围人工核验、正式课程实验和发布验收，与 v1 证据分开 |
+| `research/v1_archive/` | 可执行的 v1 历史审计环境，不改变旧 `assignment-one` |
 | `requirements.txt` | 运行环境说明，无需安装包 |
 | `.gitattributes` | 保留源码和已绑定哈希的开局文件字节，避免检出换行转换破坏实验哈希 |
 

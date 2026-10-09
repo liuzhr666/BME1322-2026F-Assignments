@@ -153,7 +153,7 @@ class GUIConvenienceTests(unittest.TestCase):
                     self.app.pending = False
                     self.app._thinking_started = None
                     self.app._place((0, 0), 0.001)
-                    self.assertEqual(self.app.status.get(), "白棋 · Alpha-Beta（优化版） · 准备思考…")
+                    self.assertEqual(self.app.status.get(), "白棋 · Alpha-Beta（v2 快照版） · 准备思考…")
 
     def test_status_tracks_humans_and_keeps_current_game_names(self):
         self.app.mode.set("人机对战")

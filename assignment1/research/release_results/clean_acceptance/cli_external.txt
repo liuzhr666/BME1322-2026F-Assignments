@@ -1,0 +1,45 @@
+Gomoku 5x5, connect 3, mode ava（机机对战）
+黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  .  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (2, 2), 0.0009s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  .  .  .
+  4  .  .  .  .  .
+White O (random_ai) -> (3, 2), 0.0004s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  .  X  .  .
+  3  .  .  O  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (2, 1), 0.0007s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  X  X  .  .
+  3  .  .  O  .  .
+  4  .  .  .  .  .
+White O (random_ai) -> (2, 4), 0.0004s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  .  X  X  .  O
+  3  .  .  O  .  .
+  4  .  .  .  .  .
+Black X (WindowSearchV2) -> (2, 0), 0.0003s
+     0  1  2  3  4
+  0  .  .  .  .  .
+  1  .  .  .  .  .
+  2  X  X  X  .  O
+  3  .  .  O  .  .
+  4  .  .  .  .  .
+Winner: Black X (WindowSearchV2) after 5 moves.
+已保存棋谱：D:\skd\zhe\work\audit-tmp\assignment1-v2-release-02-1y7tij1i\acceptance_output\cli_external.json

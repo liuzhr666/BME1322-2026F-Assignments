@@ -1,0 +1,10 @@
+{
+  "clean_manifest_matches": true,
+  "checks": [],
+  "unit_tests": {
+    "returncode": 1,
+    "log": "unit_tests.txt",
+    "tests": 163,
+    "elapsed_s": 109.394
+  }
+}

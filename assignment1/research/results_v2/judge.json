@@ -1,0 +1,5372 @@
+{
+  "plan_sha256": "1b739aa8e82b42099387f661343221986bb904b9621a4bdc0db6a55ca57c34f0",
+  "complete": true,
+  "records": [
+    {
+      "id": "default/9/4",
+      "returncode": 0,
+      "elapsed_s": 2.3477770000172313,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "9",
+        "--win",
+        "4",
+        "--games",
+        "2",
+        "--quiet"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> WindowSearchV2 wins [4-in-a-row], 7 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [4-in-a-row], 8 moves\nMatch score: WindowSearchV2 2.0 : 0.0 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "4-in-a-row",
+          "moves": 7,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.0013374999980442226,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                5
+              ],
+              "elapsed_s": 0.00046179999480955303,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.2636734999832697,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                8
+              ],
+              "elapsed_s": 0.0003904000041075051,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.0006491999956779182,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.00026020000223070383,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0005117999971844256,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "4-in-a-row",
+          "moves": 8,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                2,
+                8
+              ],
+              "elapsed_s": 0.000288500013994053,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                7
+              ],
+              "elapsed_s": 1.7346802999963984,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                4
+              ],
+              "elapsed_s": 0.00031960001797415316,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                7
+              ],
+              "elapsed_s": 0.07354369998211041,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                7
+              ],
+              "elapsed_s": 0.0003453000099398196,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                7
+              ],
+              "elapsed_s": 0.0006218999915290624,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                8
+              ],
+              "elapsed_s": 0.00027099999715574086,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                7
+              ],
+              "elapsed_s": 0.0007052000146359205,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "default/15/5",
+      "returncode": 0,
+      "elapsed_s": 24.152568899997277,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "15",
+        "--win",
+        "5",
+        "--games",
+        "2",
+        "--quiet"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> WindowSearchV2 wins [5-in-a-row], 11 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [5-in-a-row], 12 moves\nMatch score: WindowSearchV2 2.0 : 0.0 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "5-in-a-row",
+          "moves": 11,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.0008717000018805265,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                8
+              ],
+              "elapsed_s": 0.00034119997872039676,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                6
+              ],
+              "elapsed_s": 3.9904933999932837,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                10
+              ],
+              "elapsed_s": 0.0004622999986167997,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                6
+              ],
+              "elapsed_s": 3.9907667000079527,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                2
+              ],
+              "elapsed_s": 0.0005108999903313816,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 3.9906352999969386,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                13
+              ],
+              "elapsed_s": 0.0005477000086102635,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                6
+              ],
+              "elapsed_s": 0.0028611999878194183,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                0
+              ],
+              "elapsed_s": 0.00026950001483783126,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                6
+              ],
+              "elapsed_s": 0.0011034999915864319,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "5-in-a-row",
+          "moves": 12,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                6,
+                10
+              ],
+              "elapsed_s": 0.0002759000053629279,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                10
+              ],
+              "elapsed_s": 3.9905255000048783,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                8
+              ],
+              "elapsed_s": 0.00039709999691694975,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                9
+              ],
+              "elapsed_s": 2.9123288999835495,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                12
+              ],
+              "elapsed_s": 0.00047050000284798443,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                9
+              ],
+              "elapsed_s": 1.282260000007227,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                4
+              ],
+              "elapsed_s": 0.0006950000242795795,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                9
+              ],
+              "elapsed_s": 3.773247300006915,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                6
+              ],
+              "elapsed_s": 0.00037560000782832503,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                9
+              ],
+              "elapsed_s": 0.002356800017878413,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                6
+              ],
+              "elapsed_s": 0.00031579998903907835,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                9
+              ],
+              "elapsed_s": 0.0016215000068768859,
+              "budget_s": 5.0,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short/5/3",
+      "returncode": 0,
+      "elapsed_s": 0.21404469999833964,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "5",
+        "--win",
+        "3",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.05"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> WindowSearchV2 wins [3-in-a-row], 5 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [3-in-a-row], 8 moves\nMatch score: WindowSearchV2 2.0 : 0.0 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "3-in-a-row",
+          "moves": 5,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0007419000030495226,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                4
+              ],
+              "elapsed_s": 0.00028229999588802457,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                3
+              ],
+              "elapsed_s": 0.000599299994064495,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                4
+              ],
+              "elapsed_s": 0.0002066000015474856,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                4
+              ],
+              "elapsed_s": 0.00035170000046491623,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "3-in-a-row",
+          "moves": 8,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0002725000085774809,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                2
+              ],
+              "elapsed_s": 0.0008042000117711723,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                2
+              ],
+              "elapsed_s": 0.00024339999072253704,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                2
+              ],
+              "elapsed_s": 0.00034080000477842987,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                2
+              ],
+              "elapsed_s": 0.0002971000212710351,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                1
+              ],
+              "elapsed_s": 0.0005754999874625355,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                4
+              ],
+              "elapsed_s": 0.0002043000131379813,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                3
+              ],
+              "elapsed_s": 0.00027550000231713057,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short/9/4",
+      "returncode": 0,
+      "elapsed_s": 0.3035227000073064,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "9",
+        "--win",
+        "4",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.05"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> WindowSearchV2 wins [4-in-a-row], 7 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [4-in-a-row], 10 moves\nMatch score: WindowSearchV2 2.0 : 0.0 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "4-in-a-row",
+          "moves": 7,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.0012076999992132187,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                3
+              ],
+              "elapsed_s": 0.0002662000188138336,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                3
+              ],
+              "elapsed_s": 0.03028120001545176,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                7
+              ],
+              "elapsed_s": 0.00027879999834112823,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                5
+              ],
+              "elapsed_s": 0.000593100005062297,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                4
+              ],
+              "elapsed_s": 0.0001474000164307654,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                6
+              ],
+              "elapsed_s": 0.00044219999108463526,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "4-in-a-row",
+          "moves": 10,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                2,
+                1
+              ],
+              "elapsed_s": 0.00013920001219958067,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                0
+              ],
+              "elapsed_s": 0.03024990000994876,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                7
+              ],
+              "elapsed_s": 0.00034020000020973384,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.030309699999634176,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                8
+              ],
+              "elapsed_s": 0.000298099999781698,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                3
+              ],
+              "elapsed_s": 0.021019199979491532,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                4
+              ],
+              "elapsed_s": 0.0005424000264611095,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.0009357999952044338,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                0
+              ],
+              "elapsed_s": 0.0004507999983616173,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                3
+              ],
+              "elapsed_s": 0.0005934999790042639,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short/15/5",
+      "returncode": 0,
+      "elapsed_s": 0.3545393999957014,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "15",
+        "--win",
+        "5",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.05"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> WindowSearchV2 wins [5-in-a-row], 9 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [5-in-a-row], 10 moves\nMatch score: WindowSearchV2 2.0 : 0.0 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "5-in-a-row",
+          "moves": 9,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.0008197999850381166,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                1
+              ],
+              "elapsed_s": 0.00033569999504834414,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                7
+              ],
+              "elapsed_s": 0.03036720000091009,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                0
+              ],
+              "elapsed_s": 0.0005101999850012362,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                7
+              ],
+              "elapsed_s": 0.030520800006343052,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                9
+              ],
+              "elapsed_s": 0.0006372999923769385,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                7
+              ],
+              "elapsed_s": 0.0021496000117622316,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                14
+              ],
+              "elapsed_s": 0.00031880001188255847,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                7
+              ],
+              "elapsed_s": 0.0014100999978836626,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "5-in-a-row",
+          "moves": 10,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.00024130000383593142,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.030400699994061142,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                1
+              ],
+              "elapsed_s": 0.00037120000342838466,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                5
+              ],
+              "elapsed_s": 0.030401699972571805,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                11
+              ],
+              "elapsed_s": 0.0004836999869439751,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                6
+              ],
+              "elapsed_s": 0.030691699997987598,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                8
+              ],
+              "elapsed_s": 0.0006621000065933913,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                7
+              ],
+              "elapsed_s": 0.0020788999972864985,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                12
+              ],
+              "elapsed_s": 0.00035870002466253936,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.0012852000072598457,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short/15/15",
+      "returncode": 0,
+      "elapsed_s": 4.709125199995469,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "random_ai.py",
+        "--board",
+        "15",
+        "--win",
+        "15",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.05"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs random_ai (O) -> Draw [board full], 225 moves\nGame 2: random_ai (X) vs WindowSearchV2 (O) -> WindowSearchV2 wins [15-in-a-row], 76 moves\nMatch score: WindowSearchV2 1.5 : 0.5 random_ai\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 0,
+          "reason": "board full",
+          "moves": 225,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "random_ai"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.000887200003489852,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                0
+              ],
+              "elapsed_s": 0.00021570001263171434,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.03022600000258535,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                7
+              ],
+              "elapsed_s": 0.0004797000146936625,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                8
+              ],
+              "elapsed_s": 0.03037259998382069,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                5
+              ],
+              "elapsed_s": 0.0003588999970816076,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                6
+              ],
+              "elapsed_s": 0.030274199991254136,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                4
+              ],
+              "elapsed_s": 0.0005415999912656844,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                6
+              ],
+              "elapsed_s": 0.03050019999500364,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                9
+              ],
+              "elapsed_s": 0.0004325999761931598,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                8
+              ],
+              "elapsed_s": 0.030256500001996756,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                0
+              ],
+              "elapsed_s": 0.0003662999952211976,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                8
+              ],
+              "elapsed_s": 0.030297999997856095,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                7
+              ],
+              "elapsed_s": 0.00036089998320676386,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                0
+              ],
+              "elapsed_s": 0.030347099993377924,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                10
+              ],
+              "elapsed_s": 0.00041340000461786985,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                7
+              ],
+              "elapsed_s": 0.030323000013595447,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                2
+              ],
+              "elapsed_s": 0.0003645999822765589,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                2
+              ],
+              "elapsed_s": 0.030699599999934435,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                11
+              ],
+              "elapsed_s": 0.0005808999994769692,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                5
+              ],
+              "elapsed_s": 0.030425900011323392,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                0
+              ],
+              "elapsed_s": 0.00046859998838044703,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                9
+              ],
+              "elapsed_s": 0.030250799987697974,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                9
+              ],
+              "elapsed_s": 0.0005200000014156103,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                8
+              ],
+              "elapsed_s": 0.030265899986261502,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                14
+              ],
+              "elapsed_s": 0.00032130000181496143,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                6
+              ],
+              "elapsed_s": 0.03023799997754395,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                3
+              ],
+              "elapsed_s": 0.00027230000705458224,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                9
+              ],
+              "elapsed_s": 0.030239799991250038,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                11
+              ],
+              "elapsed_s": 0.000391999987186864,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.030294700001832098,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                5
+              ],
+              "elapsed_s": 0.0003121999907307327,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                7
+              ],
+              "elapsed_s": 0.030312800023239106,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                1
+              ],
+              "elapsed_s": 0.00043459999142214656,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                6
+              ],
+              "elapsed_s": 0.03031360000022687,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                4
+              ],
+              "elapsed_s": 0.0003800000122282654,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                4
+              ],
+              "elapsed_s": 0.030379699979675934,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                9
+              ],
+              "elapsed_s": 0.0004332000098656863,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                8
+              ],
+              "elapsed_s": 0.030301299993880093,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                10
+              ],
+              "elapsed_s": 0.0004427999956533313,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                6
+              ],
+              "elapsed_s": 0.03032550000352785,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                11
+              ],
+              "elapsed_s": 0.0003567000094335526,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                11
+              ],
+              "elapsed_s": 0.030339599994476885,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                8
+              ],
+              "elapsed_s": 0.0003130999975837767,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                10
+              ],
+              "elapsed_s": 0.03030330000910908,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                1
+              ],
+              "elapsed_s": 0.0004241999995429069,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.03027660000952892,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                13
+              ],
+              "elapsed_s": 0.0003105000068899244,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                6
+              ],
+              "elapsed_s": 0.030330500012496486,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                10
+              ],
+              "elapsed_s": 0.00038010001298971474,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                1
+              ],
+              "elapsed_s": 0.030306799977552146,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                1
+              ],
+              "elapsed_s": 0.0003034000110346824,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                6
+              ],
+              "elapsed_s": 0.03026200001477264,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                6
+              ],
+              "elapsed_s": 0.00033909999183379114,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                7
+              ],
+              "elapsed_s": 0.03032669998356141,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                2
+              ],
+              "elapsed_s": 0.00039709999691694975,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                5
+              ],
+              "elapsed_s": 0.030324599996674806,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                13
+              ],
+              "elapsed_s": 0.00027409999165683985,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.030339399992953986,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                14
+              ],
+              "elapsed_s": 0.00027409999165683985,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                14
+              ],
+              "elapsed_s": 0.030191199999535456,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                11
+              ],
+              "elapsed_s": 0.00027320001390762627,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                13
+              ],
+              "elapsed_s": 0.03044100000988692,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                13
+              ],
+              "elapsed_s": 0.0003823000006377697,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                12
+              ],
+              "elapsed_s": 0.030241500004194677,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                9
+              ],
+              "elapsed_s": 0.00027370001771487296,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                12
+              ],
+              "elapsed_s": 0.030261199979577214,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                5
+              ],
+              "elapsed_s": 0.0004493999877013266,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                12
+              ],
+              "elapsed_s": 0.030442099989159033,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                9
+              ],
+              "elapsed_s": 0.00035909999860450625,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                12
+              ],
+              "elapsed_s": 0.030253499979153275,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                0
+              ],
+              "elapsed_s": 0.0004856000014115125,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                12
+              ],
+              "elapsed_s": 0.030330400011735037,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                7
+              ],
+              "elapsed_s": 0.00031030000536702573,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                12
+              ],
+              "elapsed_s": 0.030366399994818494,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                12
+              ],
+              "elapsed_s": 0.00026220001745969057,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                6
+              ],
+              "elapsed_s": 0.030326000007335097,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                4
+              ],
+              "elapsed_s": 0.0006511999818030745,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                6
+              ],
+              "elapsed_s": 0.03035190000082366,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                14
+              ],
+              "elapsed_s": 0.00035459999344311655,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                7
+              ],
+              "elapsed_s": 0.030406000005314127,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                3
+              ],
+              "elapsed_s": 0.0006936000136192888,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                7
+              ],
+              "elapsed_s": 0.03060530000948347,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                4
+              ],
+              "elapsed_s": 0.00031919998582452536,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                9
+              ],
+              "elapsed_s": 0.030361299985088408,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                8
+              ],
+              "elapsed_s": 0.00037519997567869723,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                10
+              ],
+              "elapsed_s": 0.030438500019954517,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                11
+              ],
+              "elapsed_s": 0.0004616999940481037,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                5
+              ],
+              "elapsed_s": 0.03036529998644255,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                8
+              ],
+              "elapsed_s": 0.00031540001509711146,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                9
+              ],
+              "elapsed_s": 0.030224200017983094,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                0
+              ],
+              "elapsed_s": 0.0002615999837871641,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                6
+              ],
+              "elapsed_s": 0.030465100018773228,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                5
+              ],
+              "elapsed_s": 0.0003691999881993979,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                7
+              ],
+              "elapsed_s": 0.03031810000538826,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                11
+              ],
+              "elapsed_s": 0.00036550001823343337,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                10
+              ],
+              "elapsed_s": 0.030314300005557016,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                10
+              ],
+              "elapsed_s": 0.00023889998556114733,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                3
+              ],
+              "elapsed_s": 0.030177599983289838,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                2
+              ],
+              "elapsed_s": 0.00026840000646188855,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                4
+              ],
+              "elapsed_s": 0.030231800017645583,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                8
+              ],
+              "elapsed_s": 0.000304899993352592,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                10
+              ],
+              "elapsed_s": 0.030259999999543652,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                2
+              ],
+              "elapsed_s": 0.00032599997939541936,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                5
+              ],
+              "elapsed_s": 0.030270099989138544,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                5
+              ],
+              "elapsed_s": 0.000578600011067465,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                8
+              ],
+              "elapsed_s": 0.030514499987475574,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                11
+              ],
+              "elapsed_s": 0.0003930999955628067,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                7
+              ],
+              "elapsed_s": 0.030456000007689,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                6
+              ],
+              "elapsed_s": 0.0006201000069268048,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                7
+              ],
+              "elapsed_s": 0.030483700014883652,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                10
+              ],
+              "elapsed_s": 0.0005693999992217869,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                8
+              ],
+              "elapsed_s": 0.03026180001324974,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                2
+              ],
+              "elapsed_s": 0.000520200002938509,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                9
+              ],
+              "elapsed_s": 0.030360000004293397,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                14
+              ],
+              "elapsed_s": 0.0004030000127386302,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                4
+              ],
+              "elapsed_s": 0.030311100010294467,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                5
+              ],
+              "elapsed_s": 0.0004081999941263348,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                3
+              ],
+              "elapsed_s": 0.030200999986846,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                14
+              ],
+              "elapsed_s": 0.00035799999022856355,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                3
+              ],
+              "elapsed_s": 0.03022330001113005,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                8
+              ],
+              "elapsed_s": 0.00023860001238062978,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                4
+              ],
+              "elapsed_s": 0.030281499988632277,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                1
+              ],
+              "elapsed_s": 0.0002697999880183488,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                10
+              ],
+              "elapsed_s": 0.030243299988796934,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                13
+              ],
+              "elapsed_s": 0.0002471000188961625,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                9
+              ],
+              "elapsed_s": 0.03023949998896569,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                0
+              ],
+              "elapsed_s": 0.0004280000284779817,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                7
+              ],
+              "elapsed_s": 0.03051229999982752,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                5
+              ],
+              "elapsed_s": 0.00024739999207668006,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                8
+              ],
+              "elapsed_s": 0.03024570000707172,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                1
+              ],
+              "elapsed_s": 0.00033190002432093024,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                5
+              ],
+              "elapsed_s": 0.030478699976811185,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                4
+              ],
+              "elapsed_s": 0.000374399998690933,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                9
+              ],
+              "elapsed_s": 0.030452200007857755,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                1
+              ],
+              "elapsed_s": 0.00035089999437332153,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                10
+              ],
+              "elapsed_s": 0.03034900000784546,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                11
+              ],
+              "elapsed_s": 0.0004886999959126115,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                11
+              ],
+              "elapsed_s": 0.030272599979070947,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                13
+              ],
+              "elapsed_s": 0.00028390000807121396,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                2
+              ],
+              "elapsed_s": 0.03028259999700822,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                2
+              ],
+              "elapsed_s": 0.00036360000376589596,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                3
+              ],
+              "elapsed_s": 0.030259699997259304,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                13
+              ],
+              "elapsed_s": 0.00045399999362416565,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                11
+              ],
+              "elapsed_s": 0.03033589999540709,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                1
+              ],
+              "elapsed_s": 0.0003318999952170998,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                4
+              ],
+              "elapsed_s": 0.030298099998617545,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                2
+              ],
+              "elapsed_s": 0.0002758000046014786,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                7
+              ],
+              "elapsed_s": 0.030325100000482053,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.0003755999787244946,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                4
+              ],
+              "elapsed_s": 0.03044420000514947,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                2
+              ],
+              "elapsed_s": 0.0004847000236622989,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                10
+              ],
+              "elapsed_s": 0.030350400018505752,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                1
+              ],
+              "elapsed_s": 0.00023299999884329736,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                13
+              ],
+              "elapsed_s": 0.03023950001806952,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                0
+              ],
+              "elapsed_s": 0.00042460000258870423,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                2
+              ],
+              "elapsed_s": 0.03041730000404641,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                13
+              ],
+              "elapsed_s": 0.00045089999912306666,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                10
+              ],
+              "elapsed_s": 0.030445899988990277,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                14
+              ],
+              "elapsed_s": 0.00035570000181905925,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                6
+              ],
+              "elapsed_s": 0.03037600000970997,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                14
+              ],
+              "elapsed_s": 0.00041730000521056354,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                8
+              ],
+              "elapsed_s": 0.03029299998888746,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                14
+              ],
+              "elapsed_s": 0.00037029999657534063,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                7
+              ],
+              "elapsed_s": 0.030508299998473376,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                11
+              ],
+              "elapsed_s": 0.00029529997846111655,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                5
+              ],
+              "elapsed_s": 0.03024709998862818,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                9
+              ],
+              "elapsed_s": 0.0003958000161219388,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                2
+              ],
+              "elapsed_s": 0.03037449999828823,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                1
+              ],
+              "elapsed_s": 0.0003520999744068831,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                12
+              ],
+              "elapsed_s": 0.03030350001063198,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                13
+              ],
+              "elapsed_s": 0.00038240000139921904,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                14
+              ],
+              "elapsed_s": 0.03026040000258945,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                5
+              ],
+              "elapsed_s": 0.0002696999872568995,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                12
+              ],
+              "elapsed_s": 0.030320399993797764,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                3
+              ],
+              "elapsed_s": 0.0004379000165499747,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                3
+              ],
+              "elapsed_s": 0.03033879998838529,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                9
+              ],
+              "elapsed_s": 0.00034779999987222254,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                4
+              ],
+              "elapsed_s": 0.030256900005042553,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                0
+              ],
+              "elapsed_s": 0.000397599971620366,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                9
+              ],
+              "elapsed_s": 0.0302912000042852,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                0
+              ],
+              "elapsed_s": 0.00043340001138858497,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                6
+              ],
+              "elapsed_s": 0.030325800005812198,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0003490000090096146,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                8
+              ],
+              "elapsed_s": 0.03027200000360608,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                3
+              ],
+              "elapsed_s": 0.00044689999776892364,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                10
+              ],
+              "elapsed_s": 0.03043939999770373,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                3
+              ],
+              "elapsed_s": 0.0003538999881129712,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                11
+              ],
+              "elapsed_s": 0.030364400008693337,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                0
+              ],
+              "elapsed_s": 0.000450699997600168,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                2
+              ],
+              "elapsed_s": 0.030342099984409288,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                0
+              ],
+              "elapsed_s": 0.0004364000051282346,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                12
+              ],
+              "elapsed_s": 0.03051349997986108,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                3
+              ],
+              "elapsed_s": 0.0005139000131748617,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                13
+              ],
+              "elapsed_s": 0.03041760000633076,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                13
+              ],
+              "elapsed_s": 0.000589400005992502,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                0
+              ],
+              "elapsed_s": 0.030508700001519173,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                14
+              ],
+              "elapsed_s": 0.0003828000044450164,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                14
+              ],
+              "elapsed_s": 0.030515899998135865,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                14
+              ],
+              "elapsed_s": 0.000589400005992502,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                1
+              ],
+              "elapsed_s": 0.030479799985187128,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                3
+              ],
+              "elapsed_s": 0.0003831000067293644,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                12
+              ],
+              "elapsed_s": 0.030443600000580773,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                4
+              ],
+              "elapsed_s": 0.0005872999900020659,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                4
+              ],
+              "elapsed_s": 0.030692000000271946,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                13
+              ],
+              "elapsed_s": 0.0005327999824658036,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                10
+              ],
+              "elapsed_s": 0.030379400006495416,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                12
+              ],
+              "elapsed_s": 0.000447600003099069,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                11
+              ],
+              "elapsed_s": 0.030460599984508008,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                1
+              ],
+              "elapsed_s": 0.0004495999892242253,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                0
+              ],
+              "elapsed_s": 0.030441799986874685,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                2
+              ],
+              "elapsed_s": 0.00039629999082535505,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                1
+              ],
+              "elapsed_s": 0.03033160002087243,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                12
+              ],
+              "elapsed_s": 0.0003152000135742128,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                13
+              ],
+              "elapsed_s": 0.030299200006993487,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                3
+              ],
+              "elapsed_s": 0.00042570001096464694,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                12
+              ],
+              "elapsed_s": 0.03035349998390302,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                13
+              ],
+              "elapsed_s": 0.0003338000096846372,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                11
+              ],
+              "elapsed_s": 0.030468500015558675,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                1
+              ],
+              "elapsed_s": 0.0005179000145290047,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                0
+              ],
+              "elapsed_s": 0.010685200017178431,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                12
+              ],
+              "elapsed_s": 0.00043950002873316407,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                14
+              ],
+              "elapsed_s": 0.0036884000001009554,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                1
+              ],
+              "elapsed_s": 0.00026459997752681375,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                14
+              ],
+              "elapsed_s": 0.0003205999964848161,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 2,
+          "reason": "15-in-a-row",
+          "moves": 76,
+          "names": {
+            "1": "random_ai",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                0,
+                14
+              ],
+              "elapsed_s": 0.0006457999988924712,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                12
+              ],
+              "elapsed_s": 0.030418000009376556,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                1
+              ],
+              "elapsed_s": 0.00037769999471493065,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                11
+              ],
+              "elapsed_s": 0.030299200006993487,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                12
+              ],
+              "elapsed_s": 0.0004912999866064638,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                11
+              ],
+              "elapsed_s": 0.03037740002037026,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                8
+              ],
+              "elapsed_s": 0.00037190000875853,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                10
+              ],
+              "elapsed_s": 0.03046939999330789,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                4
+              ],
+              "elapsed_s": 0.00047889997949823737,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                10
+              ],
+              "elapsed_s": 0.03034599998500198,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                7
+              ],
+              "elapsed_s": 0.0003367000026628375,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                11
+              ],
+              "elapsed_s": 0.030407500016735867,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                8
+              ],
+              "elapsed_s": 0.0005183999892324209,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                8
+              ],
+              "elapsed_s": 0.030397599999560043,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                6
+              ],
+              "elapsed_s": 0.0004107999848201871,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                10
+              ],
+              "elapsed_s": 0.03038630000082776,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                12
+              ],
+              "elapsed_s": 0.0006242000090423971,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.030527299997629598,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                4
+              ],
+              "elapsed_s": 0.0003696999920066446,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                11
+              ],
+              "elapsed_s": 0.030353899986948818,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                6
+              ],
+              "elapsed_s": 0.0005141999863553792,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                10
+              ],
+              "elapsed_s": 0.030358399992110208,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                12
+              ],
+              "elapsed_s": 0.0004655999946407974,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                4
+              ],
+              "elapsed_s": 0.03038950002519414,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                2
+              ],
+              "elapsed_s": 0.0005707999807782471,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.030483599985018373,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                6
+              ],
+              "elapsed_s": 0.0005819000070914626,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                9
+              ],
+              "elapsed_s": 0.030484599992632866,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                0,
+                13
+              ],
+              "elapsed_s": 0.0003828000044450164,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                10
+              ],
+              "elapsed_s": 0.030425499979173765,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                13
+              ],
+              "elapsed_s": 0.0004437000025063753,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                11
+              ],
+              "elapsed_s": 0.03040550000150688,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                5
+              ],
+              "elapsed_s": 0.00038889999268576503,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                9
+              ],
+              "elapsed_s": 0.030383000004803762,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                9
+              ],
+              "elapsed_s": 0.00042580001172609627,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                13
+              ],
+              "elapsed_s": 0.030475699983071536,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                0
+              ],
+              "elapsed_s": 0.0008696000149939209,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                10
+              ],
+              "elapsed_s": 0.030539300001692027,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                2
+              ],
+              "elapsed_s": 0.0005375999899115413,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                11
+              ],
+              "elapsed_s": 0.030460699985269457,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                1
+              ],
+              "elapsed_s": 0.00043899999582208693,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                12,
+                12
+              ],
+              "elapsed_s": 0.03031370000098832,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                3
+              ],
+              "elapsed_s": 0.000520500005222857,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                1
+              ],
+              "elapsed_s": 0.030360199976712465,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                12
+              ],
+              "elapsed_s": 0.0008392000163439661,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                10
+              ],
+              "elapsed_s": 0.030583999992813915,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                8
+              ],
+              "elapsed_s": 0.0005796999903395772,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                10
+              ],
+              "elapsed_s": 0.030496699997456744,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                14
+              ],
+              "elapsed_s": 0.00033329997677356005,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                8
+              ],
+              "elapsed_s": 0.030375400005141273,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                11
+              ],
+              "elapsed_s": 0.0007215000223368406,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                14,
+                14
+              ],
+              "elapsed_s": 0.030367600003955886,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                14,
+                8
+              ],
+              "elapsed_s": 0.000463999982457608,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                10
+              ],
+              "elapsed_s": 0.03040710001369007,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                3
+              ],
+              "elapsed_s": 0.0005227999936323613,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.030443399999057874,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                13,
+                3
+              ],
+              "elapsed_s": 0.0003664999967440963,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                10
+              ],
+              "elapsed_s": 0.030353200010722503,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                12,
+                2
+              ],
+              "elapsed_s": 0.000450999999884516,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.030311100010294467,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                4
+              ],
+              "elapsed_s": 0.0005577999982051551,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                10
+              ],
+              "elapsed_s": 0.030336099996929988,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                0
+              ],
+              "elapsed_s": 0.00039080000715330243,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                0,
+                0
+              ],
+              "elapsed_s": 0.03062160001718439,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                12
+              ],
+              "elapsed_s": 0.00047619998804293573,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                10
+              ],
+              "elapsed_s": 0.03044709999812767,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                1,
+                3
+              ],
+              "elapsed_s": 0.0006635999889113009,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                13,
+                13
+              ],
+              "elapsed_s": 0.030524400004651397,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                0
+              ],
+              "elapsed_s": 0.00040339998668059707,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.030442199989920482,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                0
+              ],
+              "elapsed_s": 0.0007819000165909529,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                2,
+                10
+              ],
+              "elapsed_s": 0.030385899997781962,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                2
+              ],
+              "elapsed_s": 0.0004054000019095838,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.030409600003622472,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                11,
+                14
+              ],
+              "elapsed_s": 0.0004631000047083944,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                1,
+                1
+              ],
+              "elapsed_s": 0.0012452999944798648,
+              "budget_s": 0.05,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versus_v1/9/4",
+      "returncode": 0,
+      "elapsed_s": 0.5492903999984264,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "gomoku_ai.py",
+        "--board",
+        "9",
+        "--win",
+        "4",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.1"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs WindowSearch (O) -> WindowSearchV2 wins [4-in-a-row], 11 moves\nGame 2: WindowSearch (X) vs WindowSearchV2 (O) -> WindowSearch wins [4-in-a-row], 11 moves\nMatch score: WindowSearchV2 1.0 : 1.0 WindowSearch\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "4-in-a-row",
+          "moves": 11,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "WindowSearch"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.0009259999787900597,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                4
+              ],
+              "elapsed_s": 0.07053160000941716,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                3
+              ],
+              "elapsed_s": 0.07047820001025684,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                5
+              ],
+              "elapsed_s": 0.019804200012004003,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.0013111000007484108,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                6
+              ],
+              "elapsed_s": 0.0010890999983530492,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                7
+              ],
+              "elapsed_s": 0.0006291999889072031,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.002856700011761859,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.001513299997895956,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.0015130999963730574,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0006554999854415655,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 1,
+          "reason": "4-in-a-row",
+          "moves": 11,
+          "names": {
+            "1": "WindowSearch",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.00028070001280866563,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                4
+              ],
+              "elapsed_s": 0.07026730000507087,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                3
+              ],
+              "elapsed_s": 0.07054149999748915,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                5
+              ],
+              "elapsed_s": 0.010522600001422688,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.0032137999951373786,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                6
+              ],
+              "elapsed_s": 0.0014208000211510807,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                7
+              ],
+              "elapsed_s": 0.000870500021846965,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.0023978000099305063,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.001337599998805672,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.0009698999929241836,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                2
+              ],
+              "elapsed_s": 0.0008963999862316996,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versus_v1/15/5",
+      "returncode": 0,
+      "elapsed_s": 2.163260300003458,
+      "stderr": "",
+      "argv": [
+        "arena.py",
+        "gomoku_ai_v2.py",
+        "gomoku_ai.py",
+        "--board",
+        "15",
+        "--win",
+        "5",
+        "--games",
+        "2",
+        "--quiet",
+        "--time",
+        "0.1"
+      ],
+      "stdout": "\n======================== 比赛结果 ========================\nGame 1: WindowSearchV2 (X) vs WindowSearch (O) -> WindowSearchV2 wins [5-in-a-row], 23 moves\nGame 2: WindowSearch (X) vs WindowSearchV2 (O) -> WindowSearch wins [5-in-a-row], 21 moves\nMatch score: WindowSearchV2 1.0 : 1.0 WindowSearch\n",
+      "games": [
+        {
+          "number": 1,
+          "winner": 1,
+          "reason": "5-in-a-row",
+          "moves": 23,
+          "names": {
+            "1": "WindowSearchV2",
+            "2": "WindowSearch"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.0010621999972499907,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                7
+              ],
+              "elapsed_s": 0.07051890000002459,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                7,
+                6
+              ],
+              "elapsed_s": 0.07058940001297742,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                8
+              ],
+              "elapsed_s": 0.0707995000120718,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                6
+              ],
+              "elapsed_s": 0.07047569999122061,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                9
+              ],
+              "elapsed_s": 0.07038819999434054,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.07049390001338907,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                6
+              ],
+              "elapsed_s": 0.07053799999994226,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                5
+              ],
+              "elapsed_s": 0.07055110001238063,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                8
+              ],
+              "elapsed_s": 0.07111990000703372,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                4
+              ],
+              "elapsed_s": 0.07051600000704639,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                7
+              ],
+              "elapsed_s": 0.07052919999114238,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                5
+              ],
+              "elapsed_s": 0.07087549997959286,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                7
+              ],
+              "elapsed_s": 0.07087159997900017,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                4,
+                3
+              ],
+              "elapsed_s": 0.04679250001208857,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                3,
+                2
+              ],
+              "elapsed_s": 0.0011208999785594642,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                3,
+                3
+              ],
+              "elapsed_s": 0.008912499994039536,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                4
+              ],
+              "elapsed_s": 0.0014637999993283302,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                5,
+                3
+              ],
+              "elapsed_s": 0.003746700007468462,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                5,
+                2
+              ],
+              "elapsed_s": 0.0010874000145122409,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                3
+              ],
+              "elapsed_s": 0.0013360999873839319,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                3
+              ],
+              "elapsed_s": 0.002375999989453703,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                2,
+                3
+              ],
+              "elapsed_s": 0.0019051999843213707,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "winner": 1,
+          "reason": "5-in-a-row",
+          "moves": 21,
+          "names": {
+            "1": "WindowSearch",
+            "2": "WindowSearchV2"
+          },
+          "calls": [
+            {
+              "player": 1,
+              "move": [
+                7,
+                7
+              ],
+              "elapsed_s": 0.0005106999888084829,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                6
+              ],
+              "elapsed_s": 0.07056789999478497,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                6,
+                8
+              ],
+              "elapsed_s": 0.07058890000917017,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                6
+              ],
+              "elapsed_s": 0.07055530001525767,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                6
+              ],
+              "elapsed_s": 0.07081720000132918,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                9,
+                5
+              ],
+              "elapsed_s": 0.07052380000823177,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                7
+              ],
+              "elapsed_s": 0.07066940001095645,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                4,
+                10
+              ],
+              "elapsed_s": 0.07046170000103302,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                9,
+                7
+              ],
+              "elapsed_s": 0.07063020000350662,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                6,
+                7
+              ],
+              "elapsed_s": 0.07052089998614974,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                8,
+                5
+              ],
+              "elapsed_s": 0.07069999998202547,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                4
+              ],
+              "elapsed_s": 0.07060389997786842,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                7
+              ],
+              "elapsed_s": 0.07052300000214018,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                11,
+                7
+              ],
+              "elapsed_s": 0.001168900023913011,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                6
+              ],
+              "elapsed_s": 0.04371589998481795,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                8,
+                8
+              ],
+              "elapsed_s": 0.023832199978642166,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                8
+              ],
+              "elapsed_s": 0.007771999982651323,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                7,
+                5
+              ],
+              "elapsed_s": 0.004896200000075623,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                5
+              ],
+              "elapsed_s": 0.0018176000157836825,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 2,
+              "move": [
+                10,
+                4
+              ],
+              "elapsed_s": 0.0020409999997355044,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            },
+            {
+              "player": 1,
+              "move": [
+                10,
+                9
+              ],
+              "elapsed_s": 0.0024434000079054385,
+              "budget_s": 0.1,
+              "error": null,
+              "legal_error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

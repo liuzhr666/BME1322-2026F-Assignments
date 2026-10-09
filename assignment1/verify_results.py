@@ -16,7 +16,8 @@ from benchmark_quality import pair_intervals
 from gomoku_ai import GomokuAI, _Position
 from gomoku_game import GomokuGame
 
-ROOT = Path(__file__).resolve().parent
+# Historical v1 evidence is bound to its archived source, not the promoted v2 file.
+ROOT = Path(__file__).resolve().parent / "research" / "v1_archive"
 MATCH_FILES = ("benchmark.json", "optimizations.json", "quality.json", "advanced.json")
 STUDY_FILES = ("optimizations_ablations.json", "cache_fixed_depth.json",
                "quality_performance.json", "quality_intervals.json", "advanced_intervals.json")

@@ -1,0 +1,7 @@
+CONFIRMED_NOT_FIXED watchdog_completed_over_budget
+CONFIRMED_NOT_FIXED timeout_threads_survive_restart
+CONFIRMED_NOT_FIXED judge_accepts_nonfinite_time_arguments
+CONFIRMED_NOT_FIXED judge_merges_duplicate_names
+CONFIRMED_NOT_FIXED list_tuple_contract_disagrees
+CONFIRMED_NOT_FIXED automatic_save_overrides_exit
+{"complete": true, "confirmed_known_issues": 6, "production_sources_unchanged": true, "output": "D:\\skd\\zhe\\work\\audit-tmp\\assignment1-shared-boundaries-02-pfihbjwp\\assignment1\\research\\results_shared_boundaries_20261005\\verification_clean_02.json"}

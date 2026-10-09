@@ -7,7 +7,7 @@ import math
 import random
 import time
 
-NAME = "WindowSearch"
+NAME = "WindowSearchV2"
 DIRECTIONS = ((0, 1), (1, 0), (1, 1), (1, -1))
 
 
@@ -210,6 +210,56 @@ class _Position:
                     total += reward if owner == 1 else -reward
                 start = end + 1
         return total
+
+
+class _SnapshotPosition(_Position):
+    """Placing uses the submitted update; undo restores an exact shallow snapshot.
+
+    Search always undoes in LIFO order. Extra storage is proportional to search
+    depth times the window/board arrays. No global evaluation cache is reverted.
+    """
+
+    def __init__(self, ai, cells):
+        super().__init__(ai, cells)
+        self._undo_stack = []
+        self.peak_undo_depth = 0
+
+    def change(self, cell, player, placing):
+        if placing:
+            snapshot = (
+                self.counts[player][:], self.masks[:],
+                self.threats[1].copy(), self.threats[2].copy(),
+                self.forcing_windows[1].copy(), self.forcing_windows[2].copy(),
+                self.priorities[:], self.near[:], self.bitboards[:],
+                self.line_scores[:], self.strategic_line_scores[:],
+                self.score, self.pattern_score, self.strategic_score,
+            )
+            self._undo_stack.append((cell, player, snapshot))
+            self.peak_undo_depth = max(self.peak_undo_depth, len(self._undo_stack))
+            return super().change(cell, player, True)
+        if not self._undo_stack or self._undo_stack[-1][:2] != (cell, player):
+            raise ValueError("snapshot undo requires matching LIFO placement")
+        _, _, snapshot = self._undo_stack.pop()
+        (counts, masks, black_threats, white_threats, black_forcing, white_forcing,
+         priorities, near, bitboards, lines, strategic_lines,
+         score, pattern_score, strategic_score) = snapshot
+        self.cells[cell] = 0
+        self.empty.add(cell)
+        self.counts[player][:] = counts
+        self.masks[:] = masks
+        for p, threats, forcing in ((1, black_threats, black_forcing),
+                                   (2, white_threats, white_forcing)):
+            self.threats[p].clear()
+            self.threats[p].update(threats)
+            self.forcing_windows[p].clear()
+            self.forcing_windows[p].update(forcing)
+        self.priorities[:] = priorities
+        self.near[:] = near
+        self.bitboards[:] = bitboards
+        self.line_scores[:] = lines
+        self.strategic_line_scores[:] = strategic_lines
+        self.score, self.pattern_score, self.strategic_score = score, pattern_score, strategic_score
+        return any(self.counts[player][i] >= self.ai.win_length for i in self.ai.memberships[cell])
 
 
 class GomokuAI:
@@ -511,7 +561,7 @@ class GomokuAI:
                 self.stats["reason"] = "short budget"
             else:
                 self._check_time()
-                position = _Position(self, cells)
+                position = _SnapshotPosition(self, cells)
                 winning = position.threats[self.player_id]
                 blocks = position.threats[3 - self.player_id]
                 if winning:

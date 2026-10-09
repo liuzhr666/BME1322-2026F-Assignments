@@ -312,7 +312,7 @@ class CLITests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("Game cancelled", output)
             if color == "white":
-                self.assertIn("WindowSearch) ->", output)
+                self.assertIn("WindowSearchV2) ->", output)
 
     def test_ai_ai_external_file(self):
         code, output = self.run_main([

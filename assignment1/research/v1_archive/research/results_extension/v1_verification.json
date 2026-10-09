@@ -1,0 +1,40 @@
+{
+  "replayed_games": 744,
+  "timed_moves": 14973,
+  "current_ai_calls": 10426,
+  "outcome_labels_verified": 744,
+  "latency": [
+    {
+      "budget_s": 0.1,
+      "calls": 9656,
+      "mean_s": 0.04866584642697479,
+      "p95_s": 0.07089350000023842,
+      "max_s": 0.07877710000320803
+    },
+    {
+      "budget_s": 0.3,
+      "calls": 770,
+      "mean_s": 0.11490814415594357,
+      "p95_s": 0.23083590000169352,
+      "max_s": 0.23948489999747835
+    }
+  ],
+  "protocol_failures": 0,
+  "source_hashes_match": true,
+  "diverse_self_openings": {
+    "5,3": 8,
+    "9,4": 8,
+    "15,5": 8,
+    "15,7": 8
+  },
+  "paired_ablation_openings": {
+    "9,4": 10,
+    "15,5": 10
+  },
+  "fixed_depth_measurements": 360,
+  "equal_tree_measurements": 270,
+  "pvs_paired_measurements": 288,
+  "pvs_quiet_positions": 48,
+  "official_judge_runs": 5,
+  "course_files": null
+}

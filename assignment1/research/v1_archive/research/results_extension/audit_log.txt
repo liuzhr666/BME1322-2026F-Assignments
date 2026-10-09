@@ -1,0 +1,15 @@
+{
+  "cases": 128,
+  "role_color_cohort_cells": 32,
+  "fixed_measurements": 2560,
+  "fixed_completed": 2560,
+  "equal_tree_completed_pairs": 1280,
+  "independently_reexecuted_trees": 512,
+  "public_calls": 1536,
+  "memory_measurements": 32,
+  "protocol_failures": 0,
+  "sources_and_previous_evidence_match": true,
+  "input_provenance_match": true,
+  "summaries_and_intervals_match": true,
+  "diagnostic_completed": 64
+}

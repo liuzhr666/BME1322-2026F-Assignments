@@ -1,0 +1,11 @@
+{
+  "cases": 24,
+  "fixed_depth_measurements": 576,
+  "fixed_depth_completed": 576,
+  "replayed_games": 576,
+  "timed_moves": 6952,
+  "protocol_failures": 0,
+  "plan_hashes_match": true,
+  "source_hashes_match": true,
+  "summaries_and_intervals_match": true
+}

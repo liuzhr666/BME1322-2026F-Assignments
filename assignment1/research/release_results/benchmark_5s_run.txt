@@ -1,0 +1,29 @@
+Running random: (5, 3), depth 6, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 0.00060s; faults 0
+Running random: (9, 4), depth 6, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 0.21102s; faults 0
+Running random: (15, 5), depth 6, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 1.86064s; faults 0
+Running random: (15, 7), depth 6, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 3.11213s; faults 0
+Running depth: (9, 4), depth 1, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 0.00303s; faults 0
+Running depth: (9, 4), depth 2, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 0.00889s; faults 0
+Running depth: (9, 4), depth 6, 20 games
+  10/20 finished
+  20/20 finished
+  W/D/L 20/0/0; mean step 0.22418s; faults 0
+Saved 140 games to research\release_results\benchmark_5s.json

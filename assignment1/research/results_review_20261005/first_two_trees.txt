@@ -1,0 +1,32 @@
+{
+  "pilot_trees": {
+    "measurements": 576,
+    "completed_records_verified": 576,
+    "incomplete_records_not_semantically_verified": 0,
+    "independently_reexecuted_trees": 192,
+    "checked_fields": [
+      "score",
+      "move",
+      "root_candidates",
+      "nodes",
+      "q_nodes",
+      "tt_hits"
+    ],
+    "historical_timings_or_public_moves_reexecuted": false
+  },
+  "balanced_trees": {
+    "measurements": 768,
+    "completed_records_verified": 768,
+    "incomplete_records_not_semantically_verified": 0,
+    "independently_reexecuted_trees": 256,
+    "checked_fields": [
+      "score",
+      "move",
+      "root_candidates",
+      "nodes",
+      "q_nodes",
+      "state_restored"
+    ],
+    "historical_timings_or_public_moves_reexecuted": false
+  }
+}

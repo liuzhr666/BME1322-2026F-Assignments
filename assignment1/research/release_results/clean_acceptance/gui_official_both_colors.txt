@@ -1,0 +1,1 @@
+{"tk_patchlevel": "8.6.12", "games": [{"human": "black", "ai_path": "gomoku_ai.py", "label": "Alpha-Beta（v2 快照版）", "moves": 6, "winner": 2, "save_import_replay": true}, {"human": "white", "ai_path": "gomoku_ai.py", "label": "Alpha-Beta（v2 快照版）", "moves": 5, "winner": 1, "save_import_replay": true}]}

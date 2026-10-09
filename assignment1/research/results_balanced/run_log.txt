@@ -1,0 +1,114 @@
+Saved plan: 64 presets, 768 profiles, 1536 games; trajectories {'9,4': 4024, '15,5': 48}
+Profiles 12/768: 9_4_both_p1_0
+Profiles 24/768: 9_4_both_p1_1
+Profiles 36/768: 9_4_both_p1_2
+Profiles 48/768: 9_4_both_p1_3
+Profiles 60/768: 9_4_both_p2_0
+Profiles 72/768: 9_4_both_p2_1
+Profiles 84/768: 9_4_both_p2_2
+Profiles 96/768: 9_4_both_p2_3
+Profiles 108/768: 9_4_opponent_only_p1_0
+Profiles 120/768: 9_4_opponent_only_p1_1
+Profiles 132/768: 9_4_opponent_only_p1_2
+Profiles 144/768: 9_4_own_only_p1_0
+Profiles 156/768: 9_4_own_only_p1_1
+Profiles 168/768: 9_4_opponent_only_p2_0
+Profiles 180/768: 9_4_opponent_only_p1_3
+Profiles 192/768: 9_4_opponent_only_p2_1
+Profiles 204/768: 9_4_own_only_p1_2
+Profiles 216/768: 9_4_opponent_only_p2_2
+Profiles 228/768: 9_4_own_only_p1_3
+Profiles 240/768: 9_4_own_only_p2_0
+Profiles 252/768: 9_4_own_only_p2_1
+Profiles 264/768: 9_4_opponent_only_p2_3
+Profiles 276/768: 9_4_own_only_p2_2
+Profiles 288/768: 9_4_own_only_p2_3
+Profiles 300/768: 9_4_none_p1_0
+Profiles 312/768: 9_4_none_p1_1
+Profiles 324/768: 9_4_none_p1_2
+Profiles 336/768: 9_4_none_p1_3
+Profiles 348/768: 9_4_none_p2_0
+Profiles 360/768: 9_4_none_p2_1
+Profiles 372/768: 9_4_none_p2_2
+Profiles 384/768: 9_4_none_p2_3
+Profiles 396/768: 15_5_none_p1_0
+Profiles 408/768: 15_5_opponent_only_p1_0
+Profiles 420/768: 15_5_none_p1_1
+Profiles 432/768: 15_5_opponent_only_p1_1
+Profiles 444/768: 15_5_both_p1_0
+Profiles 456/768: 15_5_opponent_only_p1_2
+Profiles 468/768: 15_5_opponent_only_p2_0
+Profiles 480/768: 15_5_opponent_only_p1_3
+Profiles 492/768: 15_5_none_p1_2
+Profiles 504/768: 15_5_both_p1_1
+Profiles 516/768: 15_5_none_p2_0
+Profiles 528/768: 15_5_none_p1_3
+Profiles 540/768: 15_5_none_p2_1
+Profiles 552/768: 15_5_both_p1_2
+Profiles 564/768: 15_5_none_p2_2
+Profiles 576/768: 15_5_none_p2_3
+Profiles 588/768: 15_5_both_p1_3
+Profiles 600/768: 15_5_opponent_only_p2_1
+Profiles 612/768: 15_5_own_only_p2_0
+Profiles 624/768: 15_5_opponent_only_p2_2
+Profiles 636/768: 15_5_own_only_p2_1
+Profiles 648/768: 15_5_opponent_only_p2_3
+Profiles 660/768: 15_5_both_p2_0
+Profiles 672/768: 15_5_own_only_p2_2
+Profiles 684/768: 15_5_own_only_p1_0
+Profiles 696/768: 15_5_both_p2_1
+Profiles 708/768: 15_5_both_p2_2
+Profiles 720/768: 15_5_own_only_p1_1
+Profiles 732/768: 15_5_own_only_p1_2
+Profiles 744/768: 15_5_own_only_p2_3
+Profiles 756/768: 15_5_both_p2_3
+Profiles 768/768: 15_5_own_only_p1_3
+Games 32/1536
+Games 64/1536
+Games 96/1536
+Games 128/1536
+Games 160/1536
+Games 192/1536
+Games 224/1536
+Games 256/1536
+Games 288/1536
+Games 320/1536
+Games 352/1536
+Games 384/1536
+Games 416/1536
+Games 448/1536
+Games 480/1536
+Games 512/1536
+Games 544/1536
+Games 576/1536
+Games 608/1536
+Games 640/1536
+Games 672/1536
+Games 704/1536
+Games 736/1536
+Games 768/1536
+Games 800/1536
+Games 832/1536
+Games 864/1536
+Games 896/1536
+Games 928/1536
+Games 960/1536
+Games 992/1536
+Games 1024/1536
+Games 1056/1536
+Games 1088/1536
+Games 1120/1536
+Games 1152/1536
+Games 1184/1536
+Games 1216/1536
+Games 1248/1536
+Games 1280/1536
+Games 1312/1536
+Games 1344/1536
+Games 1376/1536
+Games 1408/1536
+Games 1440/1536
+Games 1472/1536
+Games 1504/1536
+Games 1536/1536
+Saved complete balanced study to D:\skd\zhe\work\BME1322-2026F-Assignments\assignment1\research\results_balanced

@@ -1,0 +1,2884 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-09-28T06:04:53.104873+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "time_limit_s": 0.1,
+    "seed": 20260928,
+    "command": [
+      "benchmark_optimizations.py"
+    ],
+    "file_sha256": {
+      "gomoku_ai.py": "472f1f7181dbd9095546988370f149f6ca4d084be7d1eac72d1e60c7a8bb1ccf",
+      "defensive_ai.py": "ce9996217a0b68ef374df254df843a113dd2761c2441a42029c915ddf5eb95a4",
+      "random_ai.py": "86bb8a1fecb85e8a207bc904d4bb262caf38081340890bbd7dfb46e5f83d33f0",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "benchmark.py": "3f55555e7d22a91a8dac8ab1e2948be478cdca0597fef29e435fa237c5105aed",
+      "benchmark_optimizations.py": "7a417ab9491ad8c1c5e15a63dc153d460ef94f77351e0ee96c9483a894799ad2"
+    },
+    "notes": "Every two games use the same legal two-stone opening and swap A/B colors. Ablations share 12 positions by default and the same wall-clock budget; deeper is not automatically stronger."
+  },
+  "notes": "All seven prior-version losses against the defensive baseline; retained for error analysis, not final-version performance.",
+  "games": [
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 9,
+      "win": 4,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 6,
+      "seed": 21164930,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            4,
+            4
+          ],
+          "elapsed_s": 0.0007442999999511812,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            6,
+            6
+          ],
+          "elapsed_s": 0.03546189999997296,
+          "error": null,
+          "search": {
+            "depth": 3,
+            "nodes": 172,
+            "cutoffs": 45,
+            "q_nodes": 291,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 32,
+            "reason": "search",
+            "elapsed": 0.03529249999974127
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            4,
+            5
+          ],
+          "elapsed_s": 0.0008391999999730615,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            4,
+            6
+          ],
+          "elapsed_s": 0.007826500000192027,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 85,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.007599399999890011
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            3,
+            5
+          ],
+          "elapsed_s": 0.0010381999995843216,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            6,
+            5
+          ],
+          "elapsed_s": 0.0006849000001238892,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.0004482000003918074
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            2,
+            5
+          ],
+          "elapsed_s": 0.00038799999992988887,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 9,
+      "win": 4,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 8,
+      "seed": 21164931,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          3,
+          3
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            4,
+            4
+          ],
+          "elapsed_s": 0.001150800000232266,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.043939899999713816,
+          "error": null,
+          "search": {
+            "depth": 3,
+            "nodes": 152,
+            "cutoffs": 45,
+            "q_nodes": 439,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 31,
+            "reason": "search",
+            "elapsed": 0.04365830000006099
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            2,
+            2
+          ],
+          "elapsed_s": 0.000824199999897246,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            1,
+            1
+          ],
+          "elapsed_s": 0.0006470999996963656,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0002973000000565662
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            3,
+            4
+          ],
+          "elapsed_s": 0.0008296999999402033,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            2,
+            4
+          ],
+          "elapsed_s": 0.008055100000092352,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 88,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.007758100000046397
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            3,
+            5
+          ],
+          "elapsed_s": 0.0008733999998185027,
+          "error": null
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            3,
+            2
+          ],
+          "elapsed_s": 0.000730799999928422,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.0004048999999213265
+          }
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            3,
+            6
+          ],
+          "elapsed_s": 0.00041090000013355166,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 9,
+      "win": 4,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 12,
+      "seed": 21164933,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            4,
+            4
+          ],
+          "elapsed_s": 0.0007295000000340224,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            4,
+            5
+          ],
+          "elapsed_s": 0.07047400000010384,
+          "error": null,
+          "search": {
+            "depth": 4,
+            "nodes": 354,
+            "cutoffs": 102,
+            "q_nodes": 662,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 66,
+            "reason": "search",
+            "elapsed": 0.07027109999989989
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.0010454000002937391,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            3,
+            3
+          ],
+          "elapsed_s": 0.06273679999958404,
+          "error": null,
+          "search": {
+            "depth": 3,
+            "nodes": 164,
+            "cutoffs": 45,
+            "q_nodes": 772,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 33,
+            "reason": "search",
+            "elapsed": 0.062439700000140874
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            4,
+            2
+          ],
+          "elapsed_s": 0.0008784000001469394,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            4,
+            1
+          ],
+          "elapsed_s": 0.00047719999975015526,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0002951999999822874
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            6,
+            6
+          ],
+          "elapsed_s": 0.0007168000001911423,
+          "error": null
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            7,
+            7
+          ],
+          "elapsed_s": 0.0004395999999360356,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0003009000001839013
+          }
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            3,
+            4
+          ],
+          "elapsed_s": 0.0026097999998455634,
+          "error": null
+        },
+        {
+          "ply": 12,
+          "player": 2,
+          "move": [
+            5,
+            4
+          ],
+          "elapsed_s": 0.008169700000053126,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 73,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.00795830000015485
+          }
+        },
+        {
+          "ply": 13,
+          "player": 1,
+          "move": [
+            5,
+            2
+          ],
+          "elapsed_s": 0.0007588000003124762,
+          "error": null
+        },
+        {
+          "ply": 14,
+          "player": 2,
+          "move": [
+            2,
+            5
+          ],
+          "elapsed_s": 0.000553200000013021,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.0004040999997414474
+          }
+        },
+        {
+          "ply": 15,
+          "player": 1,
+          "move": [
+            6,
+            1
+          ],
+          "elapsed_s": 0.0005274999998619023,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 9,
+      "win": 4,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 14,
+      "seed": 21164934,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            5,
+            3
+          ],
+          "elapsed_s": 0.001299600000038481,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            4,
+            4
+          ],
+          "elapsed_s": 0.07090840000000753,
+          "error": null,
+          "search": {
+            "depth": 4,
+            "nodes": 369,
+            "cutoffs": 102,
+            "q_nodes": 629,
+            "tt_hits": 1,
+            "tt_cutoffs": 1,
+            "tt_entries": 68,
+            "reason": "search",
+            "elapsed": 0.07024090000004435
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            5,
+            4
+          ],
+          "elapsed_s": 0.000894100000095932,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            5,
+            2
+          ],
+          "elapsed_s": 0.047174899999845366,
+          "error": null,
+          "search": {
+            "depth": 3,
+            "nodes": 152,
+            "cutoffs": 45,
+            "q_nodes": 508,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 32,
+            "reason": "search",
+            "elapsed": 0.04693700000007084
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.0008983000002444896,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            5,
+            6
+          ],
+          "elapsed_s": 0.0009263000001737964,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.000378400000045076
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            7,
+            1
+          ],
+          "elapsed_s": 0.0007278000002770568,
+          "error": null
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            8,
+            0
+          ],
+          "elapsed_s": 0.00046889999975974206,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.00028400000019246363
+          }
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            4,
+            3
+          ],
+          "elapsed_s": 0.0007209999998849526,
+          "error": null
+        },
+        {
+          "ply": 12,
+          "player": 2,
+          "move": [
+            6,
+            5
+          ],
+          "elapsed_s": 0.006568799999968178,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 66,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.006394399999862799
+          }
+        },
+        {
+          "ply": 13,
+          "player": 1,
+          "move": [
+            6,
+            3
+          ],
+          "elapsed_s": 0.0008153000003403577,
+          "error": null
+        },
+        {
+          "ply": 14,
+          "player": 2,
+          "move": [
+            3,
+            3
+          ],
+          "elapsed_s": 0.0006505000001197914,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.00040830000034475233
+          }
+        },
+        {
+          "ply": 15,
+          "player": 1,
+          "move": [
+            7,
+            3
+          ],
+          "elapsed_s": 0.0005433000001175969,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 9,
+      "win": 4,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 20,
+      "seed": 21164937,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "4-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            4,
+            4
+          ],
+          "elapsed_s": 0.0007852000003367721,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            4,
+            3
+          ],
+          "elapsed_s": 0.0704635999995844,
+          "error": null,
+          "search": {
+            "depth": 4,
+            "nodes": 352,
+            "cutoffs": 102,
+            "q_nodes": 627,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 66,
+            "reason": "search",
+            "elapsed": 0.07015550000005533
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            3,
+            3
+          ],
+          "elapsed_s": 0.0010194999999839638,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.06602449999991222,
+          "error": null,
+          "search": {
+            "depth": 3,
+            "nodes": 164,
+            "cutoffs": 45,
+            "q_nodes": 726,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 33,
+            "reason": "search",
+            "elapsed": 0.06571280000025581
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            4,
+            6
+          ],
+          "elapsed_s": 0.0012543000002551707,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            4,
+            7
+          ],
+          "elapsed_s": 0.0006176999995659571,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0003347000001667766
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            2,
+            2
+          ],
+          "elapsed_s": 0.000723300000117888,
+          "error": null
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            1,
+            1
+          ],
+          "elapsed_s": 0.0005663000001732144,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.00035780000007434865
+          }
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            5,
+            4
+          ],
+          "elapsed_s": 0.0006828000000496104,
+          "error": null
+        },
+        {
+          "ply": 12,
+          "player": 2,
+          "move": [
+            3,
+            4
+          ],
+          "elapsed_s": 0.006939599999896018,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 73,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.006777200000215089
+          }
+        },
+        {
+          "ply": 13,
+          "player": 1,
+          "move": [
+            3,
+            6
+          ],
+          "elapsed_s": 0.0008768000002419285,
+          "error": null
+        },
+        {
+          "ply": 14,
+          "player": 2,
+          "move": [
+            6,
+            3
+          ],
+          "elapsed_s": 0.0005780999999842606,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.00040609999996377155
+          }
+        },
+        {
+          "ply": 15,
+          "player": 1,
+          "move": [
+            2,
+            7
+          ],
+          "elapsed_s": 0.0003496999997878447,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 15,
+      "win": 5,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 3,
+      "seed": 21765929,
+      "a_color": 1,
+      "winner": 2,
+      "reason": "5-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          9,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            8,
+            7
+          ],
+          "elapsed_s": 0.07105510000019422,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 181,
+            "cutoffs": 31,
+            "q_nodes": 141,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 34,
+            "reason": "search",
+            "elapsed": 0.07038629999988189
+          }
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            7,
+            6
+          ],
+          "elapsed_s": 0.004438699999809614,
+          "error": null
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            7,
+            7
+          ],
+          "elapsed_s": 0.07098050000013245,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 178,
+            "cutoffs": 31,
+            "q_nodes": 146,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 34,
+            "reason": "search",
+            "elapsed": 0.07027489999973113
+          }
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            6,
+            7
+          ],
+          "elapsed_s": 0.005657300000166288,
+          "error": null
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            9,
+            7
+          ],
+          "elapsed_s": 0.07108740000012403,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 90,
+            "cutoffs": 17,
+            "q_nodes": 107,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07019660000014483
+          }
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            10,
+            7
+          ],
+          "elapsed_s": 0.004406300000027841,
+          "error": null
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            9,
+            6
+          ],
+          "elapsed_s": 0.07140759999992952,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 82,
+            "cutoffs": 16,
+            "q_nodes": 100,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07033940000019356
+          }
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            9,
+            5
+          ],
+          "elapsed_s": 0.005564900000081252,
+          "error": null
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            9,
+            10
+          ],
+          "elapsed_s": 0.07358370000019931,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 92,
+            "cutoffs": 16,
+            "q_nodes": 108,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 19,
+            "reason": "search",
+            "elapsed": 0.072360000000117
+          }
+        },
+        {
+          "ply": 12,
+          "player": 2,
+          "move": [
+            9,
+            9
+          ],
+          "elapsed_s": 0.005872499999895808,
+          "error": null
+        },
+        {
+          "ply": 13,
+          "player": 1,
+          "move": [
+            10,
+            9
+          ],
+          "elapsed_s": 0.07108830000015587,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 92,
+            "cutoffs": 18,
+            "q_nodes": 95,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 20,
+            "reason": "search",
+            "elapsed": 0.07041619999972681
+          }
+        },
+        {
+          "ply": 14,
+          "player": 2,
+          "move": [
+            11,
+            10
+          ],
+          "elapsed_s": 0.0041879999998855055,
+          "error": null
+        },
+        {
+          "ply": 15,
+          "player": 1,
+          "move": [
+            11,
+            8
+          ],
+          "elapsed_s": 0.07150069999988773,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 80,
+            "cutoffs": 16,
+            "q_nodes": 80,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07040250000000015
+          }
+        },
+        {
+          "ply": 16,
+          "player": 2,
+          "move": [
+            8,
+            11
+          ],
+          "elapsed_s": 0.004816499999833468,
+          "error": null
+        },
+        {
+          "ply": 17,
+          "player": 1,
+          "move": [
+            10,
+            8
+          ],
+          "elapsed_s": 0.07070389999989857,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 66,
+            "cutoffs": 17,
+            "q_nodes": 75,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07011929999998756
+          }
+        },
+        {
+          "ply": 18,
+          "player": 2,
+          "move": [
+            12,
+            8
+          ],
+          "elapsed_s": 0.0044797999998991145,
+          "error": null
+        },
+        {
+          "ply": 19,
+          "player": 1,
+          "move": [
+            8,
+            6
+          ],
+          "elapsed_s": 0.07112199999983204,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 68,
+            "cutoffs": 17,
+            "q_nodes": 149,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07053889999997409
+          }
+        },
+        {
+          "ply": 20,
+          "player": 2,
+          "move": [
+            11,
+            9
+          ],
+          "elapsed_s": 0.0031430999997610343,
+          "error": null
+        },
+        {
+          "ply": 21,
+          "player": 1,
+          "move": [
+            8,
+            5
+          ],
+          "elapsed_s": 0.0709327999998095,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 46,
+            "cutoffs": 6,
+            "q_nodes": 229,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 7,
+            "reason": "search",
+            "elapsed": 0.0703694999997424
+          }
+        },
+        {
+          "ply": 22,
+          "player": 2,
+          "move": [
+            8,
+            8
+          ],
+          "elapsed_s": 0.004651700000067649,
+          "error": null
+        },
+        {
+          "ply": 23,
+          "player": 1,
+          "move": [
+            8,
+            4
+          ],
+          "elapsed_s": 0.07208069999978761,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 26,
+            "cutoffs": 2,
+            "q_nodes": 199,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 3,
+            "reason": "search",
+            "elapsed": 0.07050179999987449
+          }
+        },
+        {
+          "ply": 24,
+          "player": 2,
+          "move": [
+            8,
+            3
+          ],
+          "elapsed_s": 0.0046313999996527855,
+          "error": null
+        },
+        {
+          "ply": 25,
+          "player": 1,
+          "move": [
+            10,
+            10
+          ],
+          "elapsed_s": 0.07092469999997775,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 47,
+            "cutoffs": 2,
+            "q_nodes": 209,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 5,
+            "reason": "search",
+            "elapsed": 0.07023920000028738
+          }
+        },
+        {
+          "ply": 26,
+          "player": 2,
+          "move": [
+            10,
+            11
+          ],
+          "elapsed_s": 0.004429699999946024,
+          "error": null
+        },
+        {
+          "ply": 27,
+          "player": 1,
+          "move": [
+            7,
+            4
+          ],
+          "elapsed_s": 0.0710201000001689,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 51,
+            "cutoffs": 9,
+            "q_nodes": 173,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 10,
+            "reason": "search",
+            "elapsed": 0.07040630000028614
+          }
+        },
+        {
+          "ply": 28,
+          "player": 2,
+          "move": [
+            7,
+            5
+          ],
+          "elapsed_s": 0.00412640000013198,
+          "error": null
+        },
+        {
+          "ply": 29,
+          "player": 1,
+          "move": [
+            9,
+            4
+          ],
+          "elapsed_s": 0.07114060000003519,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 51,
+            "cutoffs": 9,
+            "q_nodes": 223,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 10,
+            "reason": "search",
+            "elapsed": 0.07055939999963812
+          }
+        },
+        {
+          "ply": 30,
+          "player": 2,
+          "move": [
+            6,
+            4
+          ],
+          "elapsed_s": 0.004177900000286172,
+          "error": null
+        },
+        {
+          "ply": 31,
+          "player": 1,
+          "move": [
+            11,
+            4
+          ],
+          "elapsed_s": 0.07086179999987507,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 24,
+            "cutoffs": 2,
+            "q_nodes": 267,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 3,
+            "reason": "search",
+            "elapsed": 0.07032459999982166
+          }
+        },
+        {
+          "ply": 32,
+          "player": 2,
+          "move": [
+            10,
+            4
+          ],
+          "elapsed_s": 0.003312100000130158,
+          "error": null
+        },
+        {
+          "ply": 33,
+          "player": 1,
+          "move": [
+            10,
+            5
+          ],
+          "elapsed_s": 0.07177320000027976,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 28,
+            "cutoffs": 3,
+            "q_nodes": 237,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 4,
+            "reason": "search",
+            "elapsed": 0.07046760000002905
+          }
+        },
+        {
+          "ply": 34,
+          "player": 2,
+          "move": [
+            12,
+            3
+          ],
+          "elapsed_s": 0.0035188000001653563,
+          "error": null
+        },
+        {
+          "ply": 35,
+          "player": 1,
+          "move": [
+            6,
+            3
+          ],
+          "elapsed_s": 0.0709646000000248,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 49,
+            "cutoffs": 6,
+            "q_nodes": 250,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 9,
+            "reason": "search",
+            "elapsed": 0.07037529999979597
+          }
+        },
+        {
+          "ply": 36,
+          "player": 2,
+          "move": [
+            5,
+            2
+          ],
+          "elapsed_s": 0.004150700000081997,
+          "error": null
+        },
+        {
+          "ply": 37,
+          "player": 1,
+          "move": [
+            12,
+            7
+          ],
+          "elapsed_s": 0.07099690000040937,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 79,
+            "cutoffs": 14,
+            "q_nodes": 186,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 17,
+            "reason": "search",
+            "elapsed": 0.0701323000002958
+          }
+        },
+        {
+          "ply": 38,
+          "player": 2,
+          "move": [
+            13,
+            6
+          ],
+          "elapsed_s": 0.003617600000325183,
+          "error": null
+        },
+        {
+          "ply": 39,
+          "player": 1,
+          "move": [
+            11,
+            6
+          ],
+          "elapsed_s": 0.07074890000012601,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 84,
+            "cutoffs": 18,
+            "q_nodes": 169,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 20,
+            "reason": "search",
+            "elapsed": 0.0701811999997517
+          }
+        },
+        {
+          "ply": 40,
+          "player": 2,
+          "move": [
+            13,
+            8
+          ],
+          "elapsed_s": 0.004074200000104611,
+          "error": null
+        },
+        {
+          "ply": 41,
+          "player": 1,
+          "move": [
+            11,
+            5
+          ],
+          "elapsed_s": 0.07060900000033143,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 84,
+            "cutoffs": 18,
+            "q_nodes": 216,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 20,
+            "reason": "search",
+            "elapsed": 0.07010459999992236
+          }
+        },
+        {
+          "ply": 42,
+          "player": 2,
+          "move": [
+            11,
+            7
+          ],
+          "elapsed_s": 0.0029301999998097017,
+          "error": null
+        },
+        {
+          "ply": 43,
+          "player": 1,
+          "move": [
+            10,
+            6
+          ],
+          "elapsed_s": 0.07079179999982443,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 66,
+            "cutoffs": 17,
+            "q_nodes": 231,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07028369999989081
+          }
+        },
+        {
+          "ply": 44,
+          "player": 2,
+          "move": [
+            12,
+            6
+          ],
+          "elapsed_s": 0.0036276000000725617,
+          "error": null
+        },
+        {
+          "ply": 45,
+          "player": 1,
+          "move": [
+            11,
+            3
+          ],
+          "elapsed_s": 0.07077880000042569,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 79,
+            "cutoffs": 16,
+            "q_nodes": 176,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 19,
+            "reason": "search",
+            "elapsed": 0.07027650000009089
+          }
+        },
+        {
+          "ply": 46,
+          "player": 2,
+          "move": [
+            11,
+            2
+          ],
+          "elapsed_s": 0.002439899999899353,
+          "error": null
+        },
+        {
+          "ply": 47,
+          "player": 1,
+          "move": [
+            12,
+            4
+          ],
+          "elapsed_s": 0.07092459999967105,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 129,
+            "cutoffs": 24,
+            "q_nodes": 149,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 29,
+            "reason": "search",
+            "elapsed": 0.07028300000001764
+          }
+        },
+        {
+          "ply": 48,
+          "player": 2,
+          "move": [
+            13,
+            3
+          ],
+          "elapsed_s": 0.003847299999961251,
+          "error": null
+        },
+        {
+          "ply": 49,
+          "player": 1,
+          "move": [
+            12,
+            9
+          ],
+          "elapsed_s": 0.0708889999996245,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 102,
+            "cutoffs": 23,
+            "q_nodes": 136,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 25,
+            "reason": "search",
+            "elapsed": 0.070300600000337
+          }
+        },
+        {
+          "ply": 50,
+          "player": 2,
+          "move": [
+            13,
+            5
+          ],
+          "elapsed_s": 0.002332199999727891,
+          "error": null
+        },
+        {
+          "ply": 51,
+          "player": 1,
+          "move": [
+            13,
+            4
+          ],
+          "elapsed_s": 0.07102380000014819,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 104,
+            "cutoffs": 22,
+            "q_nodes": 201,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 25,
+            "reason": "search",
+            "elapsed": 0.07046229999969
+          }
+        },
+        {
+          "ply": 52,
+          "player": 2,
+          "move": [
+            13,
+            7
+          ],
+          "elapsed_s": 0.0040027999998528685,
+          "error": null
+        },
+        {
+          "ply": 53,
+          "player": 1,
+          "move": [
+            13,
+            9
+          ],
+          "elapsed_s": 0.0026343999998061918,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.002117099999850325
+          }
+        },
+        {
+          "ply": 54,
+          "player": 2,
+          "move": [
+            6,
+            8
+          ],
+          "elapsed_s": 0.0036106000002291694,
+          "error": null
+        },
+        {
+          "ply": 55,
+          "player": 1,
+          "move": [
+            4,
+            8
+          ],
+          "elapsed_s": 0.07078529999989769,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 82,
+            "cutoffs": 14,
+            "q_nodes": 156,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 16,
+            "reason": "search",
+            "elapsed": 0.07042039999987537
+          }
+        },
+        {
+          "ply": 56,
+          "player": 2,
+          "move": [
+            6,
+            6
+          ],
+          "elapsed_s": 0.003240699999878416,
+          "error": null
+        },
+        {
+          "ply": 57,
+          "player": 1,
+          "move": [
+            6,
+            5
+          ],
+          "elapsed_s": 0.00292330000002039,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.002342099999623315
+          }
+        },
+        {
+          "ply": 58,
+          "player": 2,
+          "move": [
+            6,
+            9
+          ],
+          "elapsed_s": 0.0035578000001805776,
+          "error": null
+        },
+        {
+          "ply": 59,
+          "player": 1,
+          "move": [
+            6,
+            10
+          ],
+          "elapsed_s": 0.0024934000002758694,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.002014499999859254
+          }
+        },
+        {
+          "ply": 60,
+          "player": 2,
+          "move": [
+            5,
+            6
+          ],
+          "elapsed_s": 0.002370100000007369,
+          "error": null
+        },
+        {
+          "ply": 61,
+          "player": 1,
+          "move": [
+            4,
+            5
+          ],
+          "elapsed_s": 0.07089790000009089,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 92,
+            "cutoffs": 22,
+            "q_nodes": 158,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 24,
+            "reason": "search",
+            "elapsed": 0.07033610000007684
+          }
+        },
+        {
+          "ply": 62,
+          "player": 2,
+          "move": [
+            4,
+            6
+          ],
+          "elapsed_s": 0.0035923999998885847,
+          "error": null
+        },
+        {
+          "ply": 63,
+          "player": 1,
+          "move": [
+            3,
+            6
+          ],
+          "elapsed_s": 0.002666299999873445,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.002164999999877182
+          }
+        },
+        {
+          "ply": 64,
+          "player": 2,
+          "move": [
+            5,
+            4
+          ],
+          "elapsed_s": 0.0028212999995957944,
+          "error": null
+        },
+        {
+          "ply": 65,
+          "player": 1,
+          "move": [
+            7,
+            10
+          ],
+          "elapsed_s": 0.07075960000020132,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 75,
+            "cutoffs": 16,
+            "q_nodes": 184,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07037119999995411
+          }
+        },
+        {
+          "ply": 66,
+          "player": 2,
+          "move": [
+            8,
+            10
+          ],
+          "elapsed_s": 0.0022042000000510598,
+          "error": null
+        },
+        {
+          "ply": 67,
+          "player": 1,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.04885740000008809,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 151,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.048416399999950954
+          }
+        },
+        {
+          "ply": 68,
+          "player": 2,
+          "move": [
+            8,
+            9
+          ],
+          "elapsed_s": 0.0022358999999596563,
+          "error": null
+        },
+        {
+          "ply": 69,
+          "player": 1,
+          "move": [
+            8,
+            12
+          ],
+          "elapsed_s": 0.002656300000126066,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0021552000002884597
+          }
+        },
+        {
+          "ply": 70,
+          "player": 2,
+          "move": [
+            7,
+            9
+          ],
+          "elapsed_s": 0.0031739000000925444,
+          "error": null
+        },
+        {
+          "ply": 71,
+          "player": 1,
+          "move": [
+            5,
+            9
+          ],
+          "elapsed_s": 0.003020199999809847,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.002626299999974435
+          }
+        },
+        {
+          "ply": 72,
+          "player": 2,
+          "move": [
+            5,
+            7
+          ],
+          "elapsed_s": 0.001475999999911437,
+          "error": null
+        }
+      ]
+    },
+    {
+      "kind": "alphabeta_vs_defensive",
+      "board": 15,
+      "win": 5,
+      "depth": 6,
+      "time_limit_s": 0.1,
+      "game": 20,
+      "seed": 21765937,
+      "a_color": 2,
+      "winner": 1,
+      "reason": "5-in-a-row",
+      "agent_a": "gomoku_ai.GomokuAI",
+      "agent_b": "defensive_ai.GomokuAI",
+      "options": {},
+      "opening": [
+        [
+          9,
+          8
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "outcome_a": "loss",
+      "moves": [
+        {
+          "ply": 3,
+          "player": 1,
+          "move": [
+            7,
+            7
+          ],
+          "elapsed_s": 0.006398699999863311,
+          "error": null
+        },
+        {
+          "ply": 4,
+          "player": 2,
+          "move": [
+            6,
+            6
+          ],
+          "elapsed_s": 0.07193629999983386,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 160,
+            "cutoffs": 33,
+            "q_nodes": 120,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 38,
+            "reason": "search",
+            "elapsed": 0.07032019999996919
+          }
+        },
+        {
+          "ply": 5,
+          "player": 1,
+          "move": [
+            8,
+            6
+          ],
+          "elapsed_s": 0.0044424000002436514,
+          "error": null
+        },
+        {
+          "ply": 6,
+          "player": 2,
+          "move": [
+            6,
+            8
+          ],
+          "elapsed_s": 0.07081500000003871,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 125,
+            "cutoffs": 23,
+            "q_nodes": 112,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 27,
+            "reason": "search",
+            "elapsed": 0.0702820999999858
+          }
+        },
+        {
+          "ply": 7,
+          "player": 1,
+          "move": [
+            6,
+            7
+          ],
+          "elapsed_s": 0.0074709999998958665,
+          "error": null
+        },
+        {
+          "ply": 8,
+          "player": 2,
+          "move": [
+            5,
+            7
+          ],
+          "elapsed_s": 0.07088789999988876,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 106,
+            "cutoffs": 27,
+            "q_nodes": 91,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 29,
+            "reason": "search",
+            "elapsed": 0.0703059000002213
+          }
+        },
+        {
+          "ply": 9,
+          "player": 1,
+          "move": [
+            7,
+            5
+          ],
+          "elapsed_s": 0.006349600000248756,
+          "error": null
+        },
+        {
+          "ply": 10,
+          "player": 2,
+          "move": [
+            4,
+            6
+          ],
+          "elapsed_s": 0.07187199999998484,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 83,
+            "cutoffs": 17,
+            "q_nodes": 124,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 19,
+            "reason": "search",
+            "elapsed": 0.07053859999996348
+          }
+        },
+        {
+          "ply": 11,
+          "player": 1,
+          "move": [
+            7,
+            9
+          ],
+          "elapsed_s": 0.004304300000057992,
+          "error": null
+        },
+        {
+          "ply": 12,
+          "player": 2,
+          "move": [
+            4,
+            8
+          ],
+          "elapsed_s": 0.07117650000009235,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 47,
+            "cutoffs": 6,
+            "q_nodes": 195,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 8,
+            "reason": "search",
+            "elapsed": 0.07036420000031285
+          }
+        },
+        {
+          "ply": 13,
+          "player": 1,
+          "move": [
+            5,
+            6
+          ],
+          "elapsed_s": 0.0032731999999668915,
+          "error": null
+        },
+        {
+          "ply": 14,
+          "player": 2,
+          "move": [
+            4,
+            7
+          ],
+          "elapsed_s": 0.07120729999996911,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 58,
+            "cutoffs": 6,
+            "q_nodes": 203,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 9,
+            "reason": "search",
+            "elapsed": 0.0705070999997588
+          }
+        },
+        {
+          "ply": 15,
+          "player": 1,
+          "move": [
+            4,
+            5
+          ],
+          "elapsed_s": 0.00481290000016088,
+          "error": null
+        },
+        {
+          "ply": 16,
+          "player": 2,
+          "move": [
+            4,
+            10
+          ],
+          "elapsed_s": 0.07091579999996611,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 36,
+            "cutoffs": 0,
+            "q_nodes": 232,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 2,
+            "reason": "search",
+            "elapsed": 0.07022189999997863
+          }
+        },
+        {
+          "ply": 17,
+          "player": 1,
+          "move": [
+            4,
+            9
+          ],
+          "elapsed_s": 0.004434799999671668,
+          "error": null
+        },
+        {
+          "ply": 18,
+          "player": 2,
+          "move": [
+            7,
+            8
+          ],
+          "elapsed_s": 0.07086370000024544,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 72,
+            "cutoffs": 17,
+            "q_nodes": 137,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 18,
+            "reason": "search",
+            "elapsed": 0.07045289999996385
+          }
+        },
+        {
+          "ply": 19,
+          "player": 1,
+          "move": [
+            5,
+            8
+          ],
+          "elapsed_s": 0.004092099999979837,
+          "error": null
+        },
+        {
+          "ply": 20,
+          "player": 2,
+          "move": [
+            3,
+            10
+          ],
+          "elapsed_s": 0.07091669999999795,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 55,
+            "cutoffs": 11,
+            "q_nodes": 152,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 12,
+            "reason": "search",
+            "elapsed": 0.07037869999976465
+          }
+        },
+        {
+          "ply": 21,
+          "player": 1,
+          "move": [
+            3,
+            9
+          ],
+          "elapsed_s": 0.002807899999879737,
+          "error": null
+        },
+        {
+          "ply": 22,
+          "player": 2,
+          "move": [
+            5,
+            10
+          ],
+          "elapsed_s": 0.0706529999997656,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 61,
+            "cutoffs": 9,
+            "q_nodes": 193,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 10,
+            "reason": "search",
+            "elapsed": 0.07011099999999715
+          }
+        },
+        {
+          "ply": 23,
+          "player": 1,
+          "move": [
+            6,
+            10
+          ],
+          "elapsed_s": 0.004099599999790371,
+          "error": null
+        },
+        {
+          "ply": 24,
+          "player": 2,
+          "move": [
+            6,
+            9
+          ],
+          "elapsed_s": 0.07106419999990976,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 54,
+            "cutoffs": 8,
+            "q_nodes": 201,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 9,
+            "reason": "search",
+            "elapsed": 0.07047620000003008
+          }
+        },
+        {
+          "ply": 25,
+          "player": 1,
+          "move": [
+            8,
+            7
+          ],
+          "elapsed_s": 0.003156600000238541,
+          "error": null
+        },
+        {
+          "ply": 26,
+          "player": 2,
+          "move": [
+            4,
+            11
+          ],
+          "elapsed_s": 0.07110409999995682,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 32,
+            "cutoffs": 1,
+            "q_nodes": 243,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 2,
+            "reason": "search",
+            "elapsed": 0.07047670000019934
+          }
+        },
+        {
+          "ply": 27,
+          "player": 1,
+          "move": [
+            3,
+            12
+          ],
+          "elapsed_s": 0.004018600000108563,
+          "error": null
+        },
+        {
+          "ply": 28,
+          "player": 2,
+          "move": [
+            9,
+            7
+          ],
+          "elapsed_s": 0.07076909999977943,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 55,
+            "cutoffs": 6,
+            "q_nodes": 222,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 9,
+            "reason": "search",
+            "elapsed": 0.07028889999992316
+          }
+        },
+        {
+          "ply": 29,
+          "player": 1,
+          "move": [
+            3,
+            5
+          ],
+          "elapsed_s": 0.0035210999999435444,
+          "error": null
+        },
+        {
+          "ply": 30,
+          "player": 2,
+          "move": [
+            2,
+            9
+          ],
+          "elapsed_s": 0.07098489999998492,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 66,
+            "cutoffs": 2,
+            "q_nodes": 200,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 5,
+            "reason": "search",
+            "elapsed": 0.07022689999985232
+          }
+        },
+        {
+          "ply": 31,
+          "player": 1,
+          "move": [
+            1,
+            8
+          ],
+          "elapsed_s": 0.0040102999996634026,
+          "error": null
+        },
+        {
+          "ply": 32,
+          "player": 2,
+          "move": [
+            1,
+            10
+          ],
+          "elapsed_s": 0.07082569999965926,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 52,
+            "cutoffs": 5,
+            "q_nodes": 219,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 6,
+            "reason": "search",
+            "elapsed": 0.07031600000027538
+          }
+        },
+        {
+          "ply": 33,
+          "player": 1,
+          "move": [
+            2,
+            10
+          ],
+          "elapsed_s": 0.005298300000049494,
+          "error": null
+        },
+        {
+          "ply": 34,
+          "player": 2,
+          "move": [
+            5,
+            5
+          ],
+          "elapsed_s": 0.07104019999997035,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 53,
+            "cutoffs": 2,
+            "q_nodes": 204,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 4,
+            "reason": "search",
+            "elapsed": 0.070356300000185
+          }
+        },
+        {
+          "ply": 35,
+          "player": 1,
+          "move": [
+            3,
+            8
+          ],
+          "elapsed_s": 0.004292099999929633,
+          "error": null
+        },
+        {
+          "ply": 36,
+          "player": 2,
+          "move": [
+            3,
+            7
+          ],
+          "elapsed_s": 0.07116270000005898,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 79,
+            "cutoffs": 14,
+            "q_nodes": 207,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 16,
+            "reason": "search",
+            "elapsed": 0.07035150000001522
+          }
+        },
+        {
+          "ply": 37,
+          "player": 1,
+          "move": [
+            2,
+            8
+          ],
+          "elapsed_s": 0.002708099999836122,
+          "error": null
+        },
+        {
+          "ply": 38,
+          "player": 2,
+          "move": [
+            6,
+            4
+          ],
+          "elapsed_s": 0.07113000000026659,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 30,
+            "cutoffs": 4,
+            "q_nodes": 260,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 5,
+            "reason": "search",
+            "elapsed": 0.07043090000024677
+          }
+        },
+        {
+          "ply": 39,
+          "player": 1,
+          "move": [
+            7,
+            3
+          ],
+          "elapsed_s": 0.004203299999971932,
+          "error": null
+        },
+        {
+          "ply": 40,
+          "player": 2,
+          "move": [
+            2,
+            6
+          ],
+          "elapsed_s": 0.0707910000000993,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 52,
+            "cutoffs": 9,
+            "q_nodes": 176,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 10,
+            "reason": "search",
+            "elapsed": 0.07021779999968203
+          }
+        },
+        {
+          "ply": 41,
+          "player": 1,
+          "move": [
+            1,
+            5
+          ],
+          "elapsed_s": 0.0031558999999106163,
+          "error": null
+        },
+        {
+          "ply": 42,
+          "player": 2,
+          "move": [
+            3,
+            4
+          ],
+          "elapsed_s": 0.07087849999970786,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 51,
+            "cutoffs": 6,
+            "q_nodes": 172,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 9,
+            "reason": "search",
+            "elapsed": 0.07022680000000037
+          }
+        },
+        {
+          "ply": 43,
+          "player": 1,
+          "move": [
+            2,
+            7
+          ],
+          "elapsed_s": 0.005008500000258209,
+          "error": null
+        },
+        {
+          "ply": 44,
+          "player": 2,
+          "move": [
+            5,
+            12
+          ],
+          "elapsed_s": 0.07056510000029448,
+          "error": null,
+          "search": {
+            "depth": 2,
+            "nodes": 70,
+            "cutoffs": 17,
+            "q_nodes": 113,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 19,
+            "reason": "search",
+            "elapsed": 0.07014680000020235
+          }
+        },
+        {
+          "ply": 45,
+          "player": 1,
+          "move": [
+            6,
+            13
+          ],
+          "elapsed_s": 0.0033269999998992716,
+          "error": null
+        },
+        {
+          "ply": 46,
+          "player": 2,
+          "move": [
+            3,
+            6
+          ],
+          "elapsed_s": 0.029776200000014796,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 18,
+            "cutoffs": 0,
+            "q_nodes": 59,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.029180499999711174
+          }
+        },
+        {
+          "ply": 47,
+          "player": 1,
+          "move": [
+            1,
+            6
+          ],
+          "elapsed_s": 0.007218300000204181,
+          "error": null
+        },
+        {
+          "ply": 48,
+          "player": 2,
+          "move": [
+            0,
+            5
+          ],
+          "elapsed_s": 0.0024127000001499255,
+          "error": null,
+          "search": {
+            "depth": 0,
+            "nodes": 0,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "forced block",
+            "elapsed": 0.0018883999996432976
+          }
+        },
+        {
+          "ply": 49,
+          "player": 1,
+          "move": [
+            1,
+            7
+          ],
+          "elapsed_s": 0.0043841000001521024,
+          "error": null
+        },
+        {
+          "ply": 50,
+          "player": 2,
+          "move": [
+            1,
+            4
+          ],
+          "elapsed_s": 0.002907699999923352,
+          "error": null,
+          "search": {
+            "depth": 1,
+            "nodes": 2,
+            "cutoffs": 0,
+            "q_nodes": 0,
+            "tt_hits": 0,
+            "tt_cutoffs": 0,
+            "tt_entries": 0,
+            "reason": "search",
+            "elapsed": 0.002496699999937846
+          }
+        },
+        {
+          "ply": 51,
+          "player": 1,
+          "move": [
+            1,
+            9
+          ],
+          "elapsed_s": 0.0006295999996837054,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

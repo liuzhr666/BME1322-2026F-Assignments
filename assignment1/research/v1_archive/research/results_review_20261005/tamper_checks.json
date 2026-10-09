@@ -1,0 +1,26 @@
+[
+  {
+    "study": "results",
+    "mutation": "one completed score + 1; only an in-memory deep copy",
+    "case": "9_4_center_two_0",
+    "variant": "prevention_only",
+    "original_score": 17,
+    "mutated_score": 18,
+    "legacy_audit_accepted": true,
+    "legacy_measurements": 576,
+    "supplement_rejected": true,
+    "rejection_reason": "tree reexecution mismatch: ('9_4_center_two_0', 'prevention_only', 2, 0), field score"
+  },
+  {
+    "study": "results_balanced",
+    "mutation": "one completed score + 1; only an in-memory deep copy",
+    "case": "9_4_both_p1_0",
+    "variant": "attack_only",
+    "original_score": 3485693,
+    "mutated_score": 3485694,
+    "legacy_audit_accepted": true,
+    "legacy_measurements": 768,
+    "supplement_rejected": true,
+    "rejection_reason": "tree reexecution mismatch: ('9_4_both_p1_0', 'attack_only', 1, 0), field score"
+  }
+]

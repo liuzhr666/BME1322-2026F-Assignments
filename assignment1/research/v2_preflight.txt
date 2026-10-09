@@ -1,0 +1,33 @@
+test_changed_timing_summary_rejected (research.test_v2.CandidateAuditTests.test_changed_timing_summary_rejected) ... ok
+test_duplicate_missing_or_changed_order_rejected (research.test_v2.CandidateAuditTests.test_duplicate_missing_or_changed_order_rejected) ... ok
+test_forged_root_or_unrestored_stack_rejected (research.test_v2.CandidateAuditTests.test_forged_root_or_unrestored_stack_rejected) ... ok
+test_synced_both_scores_still_fail_independent_tree_reexecution (research.test_v2.CandidateAuditTests.test_synced_both_scores_still_fail_independent_tree_reexecution) ... ok
+test_valid_fixed_evidence_passes (research.test_v2.CandidateAuditTests.test_valid_fixed_evidence_passes) ... ok
+test_all_64_validation_roots_match_fixed_trees_and_caches (research.test_v2.CandidateTests.test_all_64_validation_roots_match_fixed_trees_and_caches) ... ok
+test_all_88_configs_both_colors_stock_watchdog_and_read_only_input (research.test_v2.CandidateTests.test_all_88_configs_both_colors_stock_watchdog_and_read_only_input) ... ok
+test_all_88_configurations_restore_full_state_and_object_identity (research.test_v2.CandidateTests.test_all_88_configurations_restore_full_state_and_object_identity) ... ok
+test_immediate_win_and_unique_block_in_all_88_configs (research.test_v2.CandidateTests.test_immediate_win_and_unique_block_in_all_88_configs) ... ok
+test_invalid_protocol_inputs_and_full_board_keep_v1_behavior (research.test_v2.CandidateTests.test_invalid_protocol_inputs_and_full_board_keep_v1_behavior) ... ok
+test_lifo_mismatch_and_empty_undo_do_not_mutate (research.test_v2.CandidateTests.test_lifo_mismatch_and_empty_undo_do_not_mutate) ... ok
+test_mcts_does_not_use_snapshot (research.test_v2.CandidateTests.test_mcts_does_not_use_snapshot) ... ok
+test_public_search_uses_snapshot_and_cleans_stack_on_timeout (research.test_v2.CandidateTests.test_public_search_uses_snapshot_and_cleans_stack_on_timeout) ... ok
+test_real_tk_external_candidate_plays_both_colors (research.test_v2.CandidateTests.test_real_tk_external_candidate_plays_both_colors) ... FAIL
+test_snapshot_class_is_exact_research_implementation (research.test_v2.CandidateTests.test_snapshot_class_is_exact_research_implementation) ... ok
+test_undo_large_k_never_recomputes_scores_or_threats (research.test_v2.CandidateTests.test_undo_large_k_never_recomputes_scores_or_threats) ... ok
+test_whole_module_diff_is_name_new_class_and_public_constructor_only (research.test_v2.CandidateTests.test_whole_module_diff_is_name_new_class_and_public_constructor_only) ... ok
+
+======================================================================
+FAIL: test_real_tk_external_candidate_plays_both_colors (research.test_v2.CandidateTests.test_real_tk_external_candidate_plays_both_colors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\skd\zhe\work\BME1322-2026F-Assignments\assignment1\research\test_v2.py", line 207, in test_real_tk_external_candidate_plays_both_colors
+    self.assertEqual(app.players[color][1], "WindowSearchV2")
+AssertionError: 'WindowSearchV2（gomoku_ai_v2.py）' != 'WindowSearchV2'
+- WindowSearchV2（gomoku_ai_v2.py）
++ WindowSearchV2
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 16.878s
+
+FAILED (failures=1)

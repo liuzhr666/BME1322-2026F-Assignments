@@ -1,0 +1,26 @@
+{
+  "decision_date": "2026-10-05",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "complete": false,
+  "checks": [
+    {
+      "name": "unit_tests",
+      "argv": [
+        "-c",
+        "import json,sys,unittest;suite=unittest.defaultTestLoader.loadTestsFromNames(json.loads(sys.argv[1]));r=unittest.TextTestRunner(verbosity=2).run(suite);print(json.dumps({'tests':r.testsRun,'failures':len(r.failures),'errors':len(r.errors),'skipped':len(r.skipped),'expected_failures':len(r.expectedFailures),'unexpected_successes':len(r.unexpectedSuccesses)}));sys.exit(not r.wasSuccessful())",
+        "[\"test_gomoku\", \"test_enhancements\", \"test_search_quality\", \"test_advanced\", \"test_improvements\", \"test_pvs\", \"test_verification\", \"test_ui\", \"test_records\", \"research.test_fork_split\", \"research.test_balanced_forks\", \"research.test_snapshot_undo\", \"research.test_snapshot_study\", \"research.test_v2\", \"research.test_large_k\", \"research.test_fork_tree_audit\", \"test_review_regressions\"]"
+      ],
+      "returncode": 1,
+      "elapsed_s": 116.63568430009764,
+      "log": "unit_tests.txt"
+    }
+  ],
+  "export": {
+    "source": "Git index via git checkout-index",
+    "files": 397,
+    "all_bytes_match": true,
+    "no_course_attachments_cache_or_local_ai": true,
+    "official_equals_frozen_candidate": true
+  }
+}

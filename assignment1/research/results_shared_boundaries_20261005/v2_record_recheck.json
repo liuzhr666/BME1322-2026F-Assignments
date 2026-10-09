@@ -1,0 +1,12 @@
+{
+  "replayed_games": 272,
+  "timed_moves": 4262,
+  "random_games": 160,
+  "self_games": 32,
+  "depth_games": 80,
+  "protocol_failures": 0,
+  "balanced_colors_and_complete_grid": true,
+  "source_hashes_match": true,
+  "summary_matches": true,
+  "scope": "Independent rule replay and recorded-time bounds, not a rerun of wall-clock measurements."
+}

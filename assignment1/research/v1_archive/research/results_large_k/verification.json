@@ -1,0 +1,14 @@
+{
+  "cases": 32,
+  "fixed_measurements": 576,
+  "independently_reexecuted_trees": 192,
+  "public_calls": 192,
+  "replayed_games": 96,
+  "timed_moves": 12000,
+  "score_oracle_checked": true,
+  "input_provenance_match": true,
+  "sources_and_previous_evidence_match": true,
+  "protocol_failures": 0,
+  "manual_review": "pending",
+  "default_or_tag_changed": false
+}

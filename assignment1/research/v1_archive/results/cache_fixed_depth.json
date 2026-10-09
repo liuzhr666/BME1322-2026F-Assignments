@@ -1,0 +1,522 @@
+{
+  "seed": 20260928,
+  "N": 5,
+  "K": 5,
+  "depth": 4,
+  "budget_s": 5.0,
+  "notes": "Four random legal opening stones. Fixed depth 4; threat extension disabled in both variants to isolate caching. Pattern scoring and candidate sets identical. Constructor time excluded.",
+  "file_sha256": {
+    "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+    "benchmark_cache.py": "47db99319533120ba286402cbdd72cdad90b78af7b70a1d9fb957844da2f3354"
+  },
+  "positions": [
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    ]
+  ],
+  "records": [
+    {
+      "case": 0,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": 14,
+      "move": [
+        2,
+        2
+      ],
+      "elapsed_s": 0.027872700011357665,
+      "stats": {
+        "depth": 0,
+        "nodes": 1217,
+        "cutoffs": 399,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 0,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": 14,
+      "move": [
+        2,
+        2
+      ],
+      "elapsed_s": 0.017784399999072775,
+      "stats": {
+        "depth": 0,
+        "nodes": 1157,
+        "cutoffs": 339,
+        "q_nodes": 0,
+        "tt_hits": 60,
+        "tt_cutoffs": 60,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 1,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": -14,
+      "move": [
+        0,
+        4
+      ],
+      "elapsed_s": 0.03734130000520963,
+      "stats": {
+        "depth": 0,
+        "nodes": 2688,
+        "cutoffs": 765,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 1,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": -14,
+      "move": [
+        0,
+        4
+      ],
+      "elapsed_s": 0.032195399995543994,
+      "stats": {
+        "depth": 0,
+        "nodes": 2416,
+        "cutoffs": 582,
+        "q_nodes": 0,
+        "tt_hits": 198,
+        "tt_cutoffs": 191,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 2,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": -16,
+      "move": [
+        3,
+        1
+      ],
+      "elapsed_s": 0.02017109999724198,
+      "stats": {
+        "depth": 0,
+        "nodes": 1437,
+        "cutoffs": 486,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 2,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": -16,
+      "move": [
+        3,
+        1
+      ],
+      "elapsed_s": 0.019560400003683753,
+      "stats": {
+        "depth": 0,
+        "nodes": 1359,
+        "cutoffs": 411,
+        "q_nodes": 0,
+        "tt_hits": 75,
+        "tt_cutoffs": 75,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 3,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": -9,
+      "move": [
+        0,
+        0
+      ],
+      "elapsed_s": 0.035412500001257285,
+      "stats": {
+        "depth": 0,
+        "nodes": 2563,
+        "cutoffs": 650,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 3,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": -9,
+      "move": [
+        0,
+        0
+      ],
+      "elapsed_s": 0.0344005999941146,
+      "stats": {
+        "depth": 0,
+        "nodes": 2419,
+        "cutoffs": 568,
+        "q_nodes": 0,
+        "tt_hits": 90,
+        "tt_cutoffs": 86,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 4,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": -6,
+      "move": [
+        2,
+        3
+      ],
+      "elapsed_s": 0.04373869999835733,
+      "stats": {
+        "depth": 0,
+        "nodes": 3107,
+        "cutoffs": 696,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 4,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": -6,
+      "move": [
+        2,
+        3
+      ],
+      "elapsed_s": 0.04173799999989569,
+      "stats": {
+        "depth": 0,
+        "nodes": 3028,
+        "cutoffs": 632,
+        "q_nodes": 0,
+        "tt_hits": 67,
+        "tt_cutoffs": 65,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 5,
+      "cache": false,
+      "depth": 4,
+      "completed": true,
+      "score": -43,
+      "move": [
+        4,
+        4
+      ],
+      "elapsed_s": 0.037892899999860674,
+      "stats": {
+        "depth": 0,
+        "nodes": 2596,
+        "cutoffs": 710,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    },
+    {
+      "case": 5,
+      "cache": true,
+      "depth": 4,
+      "completed": true,
+      "score": -43,
+      "move": [
+        4,
+        4
+      ],
+      "elapsed_s": 0.04031419999955688,
+      "stats": {
+        "depth": 0,
+        "nodes": 2365,
+        "cutoffs": 602,
+        "q_nodes": 0,
+        "tt_hits": 120,
+        "tt_cutoffs": 117,
+        "tt_entries": 0,
+        "reason": "fallback"
+      }
+    }
+  ],
+  "summary": [
+    {
+      "cache": false,
+      "positions": 6,
+      "completed": 6,
+      "mean_step_s": 0.03373820000221409,
+      "mean_nodes": 2268,
+      "mean_tt_hits": 0,
+      "mean_tt_cutoffs": 0
+    },
+    {
+      "cache": true,
+      "positions": 6,
+      "completed": 6,
+      "mean_step_s": 0.03099883333197795,
+      "mean_nodes": 2124,
+      "mean_tt_hits": 101.66666666666667,
+      "mean_tt_cutoffs": 99
+    }
+  ]
+}

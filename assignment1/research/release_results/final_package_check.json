@@ -1,0 +1,23 @@
+{
+  "decision_date": "2026-10-05",
+  "status": "accepted, awaiting commit-message/push confirmation",
+  "final_exported_files": 435,
+  "tested_python_and_existing_json_files_unchanged": 280,
+  "all_source_and_existing_evidence_hashes_match_accepted_export": true,
+  "new_report_random_rows_verified": 4,
+  "new_report_self_rows_verified": 4,
+  "original_v2_numeric_rows_unchanged": 13,
+  "csv_matches_summary": true,
+  "local_markdown_links_checked": 347,
+  "heading_or_explicit_anchors_checked": 38,
+  "missing_links": [],
+  "missing_anchors": [],
+  "unrelated_files_excluded": true,
+  "old_tag_commit": "a1e0baa41c556845615c83fb1dc81cb2f7524a3c",
+  "old_tag_unchanged": true,
+  "planned_tag": "assignment-one-v2",
+  "new_commit_created": false,
+  "new_tag_created": false,
+  "pushed": false,
+  "notes": "Final export includes only report/status/provenance additions after full acceptance; tested Python and pre-existing JSON are byte-identical. This record does not self-hash or claim a second performance/memory run."
+}

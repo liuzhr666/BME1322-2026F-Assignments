@@ -1,0 +1,36 @@
+{
+  "client_date": "2026-10-05",
+  "passed": true,
+  "tests_run": 222,
+  "historical_games_replayed": 744,
+  "supplemental_trees_reexecuted": 448,
+  "search_records_semantically_checked": 1344,
+  "tamper_counterexamples_rejected_by_supplement": 2,
+  "frozen_manifest_checks": 167,
+  "protected_files": 115,
+  "changed_protected_files": [],
+  "head_unchanged": true,
+  "assignment_one_unchanged": true,
+  "broken_review_links": [],
+  "output_sha256": {
+    "context.json": "5422c422aad37a792af1ca1edfb7599c824697c27e9218eb3f5706a075e1beed",
+    "environment.json": "d9b98a0d5360c0b672e09283be71bc692e4bbab57bfb9015cd21e6c4a7f2c790",
+    "first_two_trees.json": "7d47c7286d4452dc2eced733717315370d6f5b05af4aa362a07c53579257debf",
+    "first_two_trees.txt": "bef4247dcd5fc5982e0b61b023807c8d350a032648d164df4cffb86cd1c85f1a",
+    "preflight.txt": "17a0049601e3c0877152668a2b587701c2548e65a8a10825c94c03d43cc67060",
+    "tag_boundary.json": "b3c7f9e35c7b09572ad0742e22b8263d01a4f07f11f63e44a43f5d8358dd8306",
+    "tamper_checks.json": "9cf51d76cc63dc3bb68e85a058c305614e9b184e1c3bb665fe00350230caebf8",
+    "unit_tests.txt": "b5b1fd1d849af591eab886b9b71ae809ce137dbcae0c9edc32578a4d3275b27a",
+    "unit_test_result.json": "94d8e0ce01f5a92e7021cca51c9264bf12b1cc4b24abefd17697fd88a4c38522",
+    "v1_verification.json": "e71d73d0c7663e4702599d2e830e1a559b3e449f55b295020cc8cf3e19f4678b"
+  },
+  "document_sha256": {
+    "README.md": "20a3c2c899d25a5671b0be114c4124fc9b2f4d76633412ebb7216e1f6b0eab05",
+    "research/README.md": "69b29144115fb483fa2da19571c8f7212a35f6664d92ba573b1bb1559bd0fb8d",
+    "research/RESULTS.md": "77a6cd78f1b6598c290bede346684b594844cee93d51c69f2730932015fdb8af",
+    "research/BALANCED_RESULTS.md": "6730f928c4ec784a8f7ea15e1062b4b240dc9ba0ada6287718172e8ee4a17ce4",
+    "research/REVIEW_RESPONSE.md": "3bf9eeaff59ad6b5f4dbc9f782664326c9717adf04b7f8ba4acb1f29af181810"
+  },
+  "release": "not performed",
+  "human_review": "not substituted by automated checks"
+}

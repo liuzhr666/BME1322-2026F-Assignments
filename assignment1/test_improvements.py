@@ -86,8 +86,8 @@ class ImprovementTests(unittest.TestCase):
         # Just verify it works - strategic value is 0 for K<6
         self.assertIsInstance(eval_val, (int, float))
 
-    def test_improved_ai_vs_random_on_k7(self):
-        """Improved AI should still beat random on K=7."""
+    def test_k7_random_opponent_bounded_smoke_does_not_lose(self):
+        """A bounded smoke test, not evidence of a forced win on K=7."""
         random.seed(12345)
         game = GomokuGame(15, 7)
         ai = GomokuAI(1, 15, 7)
@@ -103,9 +103,9 @@ class ImprovementTests(unittest.TestCase):
 
             game.play(move)
 
-        # AI should win or at least not lose quickly
-        if game.finished:
-            self.assertEqual(game.winner, 1, "AI should beat random player")
+        self.assertNotEqual(game.winner, 2, "AI must not lose during this bounded run")
+        self.assertTrue(game.finished or game.move_count == 50,
+                        "The smoke test must finish or actually reach its move bound")
 
     def test_diverse_k7_self_play_openings(self):
         """Test multiple different openings on K=7."""

@@ -1,0 +1,9 @@
+{
+  "tag": "assignment-one",
+  "readme_relative_links_checked": 6,
+  "broken_tag_readme_relative_links": [],
+  "tag_readme_mentions_local_candidates": false,
+  "candidate_in_tag": false,
+  "current_readme_is_uncommitted": true,
+  "interpretation": "Existing tag is self-contained. A future README-only commit without candidate files would be broken."
+}

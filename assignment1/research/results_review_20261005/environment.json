@@ -1,0 +1,9 @@
+{
+  "client_date": "2026-10-05",
+  "executable": "C:\\Users\\31089\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "tk_version": 8.6,
+  "tk_window_passed": true,
+  "isolated_subprocess_passed": true,
+  "note": "LibreOffice Python is not needed for these checks."
+}

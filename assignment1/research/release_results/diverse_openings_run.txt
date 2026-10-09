@@ -1,0 +1,29 @@
+Experiment: diverse-opening self-play and stronger opponents
+Command: D:/anaconda/python.exe -B -m research.diverse_openings --games 16 --opp-games 10 --time 1.0 --opp-time 5.0 --seed 20261009 --output research/release_results/diverse_openings.json
+Started: 2026-10-08 21:14 (local)
+Finished: exit 0, protocol_failures = 0 in every group
+interpreter: D:/anaconda/python.exe (Python 3.13; see metadata.python in the JSON)
+
+Stage log:
+  self (9,4) done: 16 sequences
+  self (15,5) done: 32 sequences
+  self (15,7) done: 48 sequences
+  defensive done
+  mcts done
+
+Summary:
+  self_9_4  {"games": 16, "wins": 7, "draws": 0, "losses": 9, "mean_moves": 10.4375, "distinct_sequences": 16, "searched_plies": 54, "protocol_failures": 0}
+  self_15_5 {"games": 16, "wins": 6, "draws": 0, "losses": 10, "mean_moves": 23.625, "distinct_sequences": 16, "searched_plies": 149, "protocol_failures": 0}
+  self_15_7 {"games": 16, "wins": 0, "draws": 16, "losses": 0, "mean_moves": 225, "distinct_sequences": 16, "searched_plies": 1774, "protocol_failures": 0}
+  defensive {"games": 10, "wins": 10, "draws": 0, "losses": 0, "mean_moves": 24.7, "max_step_s": 3.990927799954079, "protocol_failures": 0}
+  mcts      {"games": 10, "wins": 7, "draws": 0, "losses": 3, "mean_moves": 30.8, "max_step_s": 3.9910700999898836, "protocol_failures": 0}
+
+Opening policy: two uniformly random legal plies per game, drawn from
+random.Random(seed + N*100000 + K*1000 + index) for self-play and
+random.Random(seed + 700000 + index) for the opponent matches. Every opening is
+logged in the JSON under games[*].opening. 48/48 self-play openings are distinct
+and 48/48 game trajectories are distinct, so the repeated-trajectory problem in
+the empty-start self-play table does not appear here.
+
+gomoku_ai.py sha256: 0b0c991c1d3cf4ccb54edfed2595bcadc80220b72cb86e13b285c48b88d17d9a
+(same hash as the frozen official benchmark; the AI file was not modified)

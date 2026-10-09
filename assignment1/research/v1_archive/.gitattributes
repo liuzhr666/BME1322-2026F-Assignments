@@ -1,0 +1,8 @@
+# Keep recorded source SHA-256 and course-file bytes stable across checkouts.
+*.py -text
+baselines/development_openings.json -text
+
+# Preserve all archived evidence, including logs, exactly across checkouts.
+* -text whitespace=cr-at-eol
+*.txt whitespace=cr-at-eol,-blank-at-eof
+*.svg -whitespace

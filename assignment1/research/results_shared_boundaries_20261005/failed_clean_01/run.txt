@@ -1,0 +1,18 @@
+fatal: not a git repository (or any of the parent directories): .git
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\skd\zhe\work\audit-tmp\assignment1-shared-boundaries-0i7e624g\assignment1\research\check_shared_boundaries.py", line 315, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\skd\zhe\work\audit-tmp\assignment1-shared-boundaries-0i7e624g\assignment1\research\check_shared_boundaries.py", line 310, in main
+    check(args.output.resolve())
+  File "D:\skd\zhe\work\audit-tmp\assignment1-shared-boundaries-0i7e624g\assignment1\research\check_shared_boundaries.py", line 262, in check
+    old_tag = subprocess.check_output(
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31089\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31089\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'rev-parse', 'assignment-one^{}']' returned non-zero exit status 128.

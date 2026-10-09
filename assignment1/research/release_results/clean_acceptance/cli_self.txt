@@ -1,0 +1,4 @@
+Gomoku 5x5, connect 3, mode ava（机机对战）
+黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒
+Winner: Black X (WindowSearchV2) after 5 moves.
+已保存棋谱：D:\skd\zhe\work\audit-tmp\assignment1-v2-release-02-1y7tij1i\acceptance_output\cli_self.json

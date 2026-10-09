@@ -1,0 +1,2 @@
+# Preserve the preregistered inputs and research evidence byte-for-byte.
+*.json -text

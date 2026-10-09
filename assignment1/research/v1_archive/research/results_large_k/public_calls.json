@@ -1,0 +1,5576 @@
+{
+  "plan_sha256": "de571fee5d0692a7f55e7ee46ac853197135d685b5672c11c43ebb679252f15a",
+  "complete": true,
+  "records": [
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.07066099997609854,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1091,
+        "cutoffs": 105,
+        "q_nodes": 962,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 108,
+        "reason": "search",
+        "elapsed": 0.07003279999480583
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.07052409998141229,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1334,
+        "cutoffs": 111,
+        "q_nodes": 1192,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 114,
+        "reason": "search",
+        "elapsed": 0.07005290000233799
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.07046160000027157,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1300,
+        "cutoffs": 112,
+        "q_nodes": 1158,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 114,
+        "reason": "search",
+        "elapsed": 0.07007220000377856
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.07049519999418408,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 928,
+        "cutoffs": 132,
+        "q_nodes": 776,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 138,
+        "reason": "search",
+        "elapsed": 0.0700494000047911
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.07053029999951832,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1097,
+        "cutoffs": 136,
+        "q_nodes": 937,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 142,
+        "reason": "search",
+        "elapsed": 0.07003909998456948
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.07050239999080077,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1158,
+        "cutoffs": 138,
+        "q_nodes": 994,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 144,
+        "reason": "search",
+        "elapsed": 0.07005180002306588
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.0021486000041477382,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0015402999997604638
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.0018985999922733754,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0013583000109065324
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.0017789000121410936,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.001340399991022423
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.07038679998368025,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 508,
+        "cutoffs": 64,
+        "q_nodes": 557,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 68,
+        "reason": "search",
+        "elapsed": 0.07010390001232736
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.0705387000052724,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 486,
+        "cutoffs": 63,
+        "q_nodes": 542,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 67,
+        "reason": "search",
+        "elapsed": 0.07010040001478046
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.07053689999156632,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 561,
+        "cutoffs": 76,
+        "q_nodes": 629,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 81,
+        "reason": "search",
+        "elapsed": 0.07007549999980256
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.030692400003317744,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 451,
+        "cutoffs": 91,
+        "q_nodes": 352,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 96,
+        "reason": "search",
+        "elapsed": 0.030153300001984462
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.030543899978511035,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 446,
+        "cutoffs": 88,
+        "q_nodes": 349,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 93,
+        "reason": "search",
+        "elapsed": 0.030050400004256517
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        5,
+        9
+      ],
+      "elapsed_s": 0.030695299996295944,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 390,
+        "cutoffs": 79,
+        "q_nodes": 305,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 83,
+        "reason": "search",
+        "elapsed": 0.030144199990900233
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.030505400005495176,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 175,
+        "cutoffs": 34,
+        "q_nodes": 138,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.03007789998082444
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.03045309998560697,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 214,
+        "cutoffs": 41,
+        "q_nodes": 169,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 44,
+        "reason": "search",
+        "elapsed": 0.03005309999571182
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.030628399981651455,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 204,
+        "cutoffs": 34,
+        "q_nodes": 166,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 36,
+        "reason": "search",
+        "elapsed": 0.03016259998548776
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.07077029999345541,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1194,
+        "cutoffs": 137,
+        "q_nodes": 1042,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 145,
+        "reason": "search",
+        "elapsed": 0.07010959999752231
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.07052409998141229,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1497,
+        "cutoffs": 145,
+        "q_nodes": 1334,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 155,
+        "reason": "search",
+        "elapsed": 0.07004910000250675
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.07077120000030845,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1334,
+        "cutoffs": 140,
+        "q_nodes": 1178,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 149,
+        "reason": "search",
+        "elapsed": 0.07006060000276193
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.0016686000162735581,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0013266999740153551
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.002012399985687807,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0015944000042509288
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.00174529998912476,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 1,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.001400000008288771
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.030639200005680323,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 358,
+        "cutoffs": 86,
+        "q_nodes": 266,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 88,
+        "reason": "search",
+        "elapsed": 0.03007660000002943
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.03051529999356717,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 403,
+        "cutoffs": 88,
+        "q_nodes": 308,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.030040699988603592
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.03059390000998974,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 434,
+        "cutoffs": 88,
+        "q_nodes": 338,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.03007940002135001
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.002365799999097362,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0018754999910015613
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.0026965999859385192,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0022342999873217195
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.0026341000047978014,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.00229649999528192
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.030414100008783862,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 383,
+        "cutoffs": 45,
+        "q_nodes": 488,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 47,
+        "reason": "search",
+        "elapsed": 0.030071699991822243
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.030611099995439872,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 317,
+        "cutoffs": 41,
+        "q_nodes": 406,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 43,
+        "reason": "search",
+        "elapsed": 0.030102099990472198
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.03058009999222122,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 342,
+        "cutoffs": 43,
+        "q_nodes": 436,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 45,
+        "reason": "search",
+        "elapsed": 0.030072699999436736
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.030662700009997934,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 300,
+        "cutoffs": 27,
+        "q_nodes": 265,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 34,
+        "reason": "search",
+        "elapsed": 0.030116799985989928
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.03064399998402223,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 305,
+        "cutoffs": 30,
+        "q_nodes": 268,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 37,
+        "reason": "search",
+        "elapsed": 0.03005130001110956
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        6,
+        3
+      ],
+      "elapsed_s": 0.03054629999678582,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 262,
+        "cutoffs": 23,
+        "q_nodes": 232,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 29,
+        "reason": "search",
+        "elapsed": 0.030071500019403175
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.03045449999626726,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 364,
+        "cutoffs": 74,
+        "q_nodes": 285,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 77,
+        "reason": "search",
+        "elapsed": 0.03004100001999177
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.03049880001344718,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 372,
+        "cutoffs": 87,
+        "q_nodes": 280,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 89,
+        "reason": "search",
+        "elapsed": 0.03004250000230968
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        1,
+        6
+      ],
+      "elapsed_s": 0.03052679999382235,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 455,
+        "cutoffs": 87,
+        "q_nodes": 361,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.03006779999122955
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        5,
+        8
+      ],
+      "elapsed_s": 0.07042070000898093,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 415,
+        "cutoffs": 43,
+        "q_nodes": 539,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 48,
+        "reason": "search",
+        "elapsed": 0.07003350000013597
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        5,
+        8
+      ],
+      "elapsed_s": 0.07067000001552515,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 486,
+        "cutoffs": 46,
+        "q_nodes": 610,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 52,
+        "reason": "search",
+        "elapsed": 0.07017930000438355
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        5,
+        8
+      ],
+      "elapsed_s": 0.07063770000240766,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 394,
+        "cutoffs": 42,
+        "q_nodes": 517,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 47,
+        "reason": "search",
+        "elapsed": 0.07007289998000488
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        6
+      ],
+      "elapsed_s": 0.030502100009471178,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 240,
+        "cutoffs": 26,
+        "q_nodes": 209,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 30,
+        "reason": "search",
+        "elapsed": 0.030069900007219985
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.030566100002033636,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 290,
+        "cutoffs": 37,
+        "q_nodes": 247,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 41,
+        "reason": "search",
+        "elapsed": 0.03009159999783151
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.030501799978083,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 274,
+        "cutoffs": 37,
+        "q_nodes": 231,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 41,
+        "reason": "search",
+        "elapsed": 0.03011200000764802
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.0706754999991972,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1576,
+        "cutoffs": 120,
+        "q_nodes": 1416,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 122,
+        "reason": "search",
+        "elapsed": 0.07005569999455474
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.07063199998810887,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1324,
+        "cutoffs": 113,
+        "q_nodes": 1178,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 115,
+        "reason": "search",
+        "elapsed": 0.07003649999387562
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.07063989999005571,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1304,
+        "cutoffs": 113,
+        "q_nodes": 1158,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 115,
+        "reason": "search",
+        "elapsed": 0.07004540000343695
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.07043270001304336,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1076,
+        "cutoffs": 101,
+        "q_nodes": 950,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 106,
+        "reason": "search",
+        "elapsed": 0.07002479999209754
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.0705798999988474,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1320,
+        "cutoffs": 104,
+        "q_nodes": 1185,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 111,
+        "reason": "search",
+        "elapsed": 0.07005389998084866
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.07049159999587573,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1209,
+        "cutoffs": 101,
+        "q_nodes": 1080,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 108,
+        "reason": "search",
+        "elapsed": 0.07005290000233799
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.030700800009071827,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 177,
+        "cutoffs": 36,
+        "q_nodes": 164,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 38,
+        "reason": "search",
+        "elapsed": 0.03015959999174811
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.030582699982915074,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 204,
+        "cutoffs": 37,
+        "q_nodes": 189,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 39,
+        "reason": "search",
+        "elapsed": 0.03007800001068972
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.030764299997827038,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 215,
+        "cutoffs": 37,
+        "q_nodes": 200,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 39,
+        "reason": "search",
+        "elapsed": 0.03007189999334514
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        3,
+        9
+      ],
+      "elapsed_s": 0.030638600001111627,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 267,
+        "cutoffs": 42,
+        "q_nodes": 220,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 46,
+        "reason": "search",
+        "elapsed": 0.030123300006380305
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        3,
+        9
+      ],
+      "elapsed_s": 0.030727400007890537,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 191,
+        "cutoffs": 33,
+        "q_nodes": 154,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.03006160000222735
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        10,
+        4
+      ],
+      "elapsed_s": 0.030594100011512637,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 170,
+        "cutoffs": 28,
+        "q_nodes": 139,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 30,
+        "reason": "search",
+        "elapsed": 0.030081500008236617
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.030711300001712516,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 212,
+        "cutoffs": 53,
+        "q_nodes": 155,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 55,
+        "reason": "search",
+        "elapsed": 0.03011640001204796
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.030649199994513765,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 187,
+        "cutoffs": 41,
+        "q_nodes": 143,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 43,
+        "reason": "search",
+        "elapsed": 0.03011809999588877
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.03053570000338368,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 198,
+        "cutoffs": 46,
+        "q_nodes": 148,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 48,
+        "reason": "search",
+        "elapsed": 0.030126600002404302
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.030668900028103963,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 340,
+        "cutoffs": 51,
+        "q_nodes": 280,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 55,
+        "reason": "search",
+        "elapsed": 0.030080600001383573
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.03067939999164082,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 404,
+        "cutoffs": 52,
+        "q_nodes": 340,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 57,
+        "reason": "search",
+        "elapsed": 0.030053700000280514
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.030484000017168,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 449,
+        "cutoffs": 56,
+        "q_nodes": 379,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 60,
+        "reason": "search",
+        "elapsed": 0.03006350001669489
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        1,
+        1
+      ],
+      "elapsed_s": 0.030594900017604232,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 225,
+        "cutoffs": 43,
+        "q_nodes": 328,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 46,
+        "reason": "search",
+        "elapsed": 0.03011190000688657
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        1,
+        1
+      ],
+      "elapsed_s": 0.030468300014035776,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 217,
+        "cutoffs": 41,
+        "q_nodes": 318,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 44,
+        "reason": "search",
+        "elapsed": 0.030049599998164922
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        1,
+        1
+      ],
+      "elapsed_s": 0.03061149999848567,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 238,
+        "cutoffs": 48,
+        "q_nodes": 401,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 50,
+        "reason": "search",
+        "elapsed": 0.030113000015262514
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.03081440000096336,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 213,
+        "cutoffs": 30,
+        "q_nodes": 380,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 33,
+        "reason": "search",
+        "elapsed": 0.03012829998624511
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.03048549999948591,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 212,
+        "cutoffs": 30,
+        "q_nodes": 375,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 33,
+        "reason": "search",
+        "elapsed": 0.03006039999308996
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.030507199990097433,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 213,
+        "cutoffs": 30,
+        "q_nodes": 379,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 33,
+        "reason": "search",
+        "elapsed": 0.030084900005022064
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.03053750001708977,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 186,
+        "cutoffs": 36,
+        "q_nodes": 182,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 39,
+        "reason": "search",
+        "elapsed": 0.030073300004005432
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.03069020001566969,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 181,
+        "cutoffs": 41,
+        "q_nodes": 186,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 43,
+        "reason": "search",
+        "elapsed": 0.030091699998592958
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        6,
+        8
+      ],
+      "elapsed_s": 0.030577900004573166,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 211,
+        "cutoffs": 43,
+        "q_nodes": 231,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 46,
+        "reason": "search",
+        "elapsed": 0.03011659998446703
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.030456700013019145,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 264,
+        "cutoffs": 44,
+        "q_nodes": 216,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 47,
+        "reason": "search",
+        "elapsed": 0.030055299983359873
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.030561799998395145,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 277,
+        "cutoffs": 44,
+        "q_nodes": 228,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 47,
+        "reason": "search",
+        "elapsed": 0.030106899997917935
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.030604999978095293,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 253,
+        "cutoffs": 42,
+        "q_nodes": 206,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 45,
+        "reason": "search",
+        "elapsed": 0.030106699996395037
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.07077910000225529,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 590,
+        "cutoffs": 69,
+        "q_nodes": 507,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 75,
+        "reason": "search",
+        "elapsed": 0.07011250001960434
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.07082130000344478,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 623,
+        "cutoffs": 69,
+        "q_nodes": 540,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 75,
+        "reason": "search",
+        "elapsed": 0.07017979997908697
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        2,
+        6
+      ],
+      "elapsed_s": 0.07047289999900386,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 675,
+        "cutoffs": 70,
+        "q_nodes": 589,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 77,
+        "reason": "search",
+        "elapsed": 0.07005900001968257
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.03054769997834228,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 244,
+        "cutoffs": 38,
+        "q_nodes": 201,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 42,
+        "reason": "search",
+        "elapsed": 0.03006340001593344
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.03062760000466369,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 181,
+        "cutoffs": 33,
+        "q_nodes": 144,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.03006039999308996
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.030622899997979403,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 231,
+        "cutoffs": 39,
+        "q_nodes": 187,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 43,
+        "reason": "search",
+        "elapsed": 0.03006340001593344
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.07053210001322441,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 574,
+        "cutoffs": 84,
+        "q_nodes": 473,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 93,
+        "reason": "search",
+        "elapsed": 0.07009260001359507
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.07053500000620261,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 614,
+        "cutoffs": 83,
+        "q_nodes": 512,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.07010209999862127
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.07105439997394569,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 519,
+        "cutoffs": 79,
+        "q_nodes": 425,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 86,
+        "reason": "search",
+        "elapsed": 0.07032969998545013
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.07075729998177849,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 954,
+        "cutoffs": 141,
+        "q_nodes": 851,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 153,
+        "reason": "search",
+        "elapsed": 0.07011130001046695
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        4,
+        3
+      ],
+      "elapsed_s": 0.07049889999325387,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 873,
+        "cutoffs": 115,
+        "q_nodes": 755,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 132,
+        "reason": "search",
+        "elapsed": 0.07006080000428483
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.0706071000022348,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1059,
+        "cutoffs": 147,
+        "q_nodes": 944,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 159,
+        "reason": "search",
+        "elapsed": 0.0700764000066556
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        5,
+        7
+      ],
+      "elapsed_s": 0.030620700010331348,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 122,
+        "cutoffs": 18,
+        "q_nodes": 136,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 21,
+        "reason": "search",
+        "elapsed": 0.030054900009417906
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        5,
+        8
+      ],
+      "elapsed_s": 0.030567199981305748,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 171,
+        "cutoffs": 31,
+        "q_nodes": 241,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.030129200022201985
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        5,
+        8
+      ],
+      "elapsed_s": 0.031003099982626736,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 173,
+        "cutoffs": 31,
+        "q_nodes": 247,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.03037269998458214
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.030815100006293505,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 373,
+        "cutoffs": 85,
+        "q_nodes": 281,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 89,
+        "reason": "search",
+        "elapsed": 0.030058200005441904
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.030508700001519173,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 364,
+        "cutoffs": 84,
+        "q_nodes": 273,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 88,
+        "reason": "search",
+        "elapsed": 0.030114699999103323
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        6,
+        13
+      ],
+      "elapsed_s": 0.03052969998680055,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 371,
+        "cutoffs": 83,
+        "q_nodes": 281,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 87,
+        "reason": "search",
+        "elapsed": 0.03006029999232851
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.03064270000322722,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 204,
+        "cutoffs": 52,
+        "q_nodes": 148,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 54,
+        "reason": "search",
+        "elapsed": 0.030119200004264712
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.030603399995015934,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 243,
+        "cutoffs": 68,
+        "q_nodes": 170,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 70,
+        "reason": "search",
+        "elapsed": 0.03012830001534894
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.03057740000076592,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 237,
+        "cutoffs": 68,
+        "q_nodes": 164,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 70,
+        "reason": "search",
+        "elapsed": 0.03003359999274835
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        2,
+        8
+      ],
+      "elapsed_s": 0.030620000005001202,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 369,
+        "cutoffs": 21,
+        "q_nodes": 343,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 25,
+        "reason": "search",
+        "elapsed": 0.030049099994357675
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        2,
+        8
+      ],
+      "elapsed_s": 0.03060860000550747,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 368,
+        "cutoffs": 21,
+        "q_nodes": 342,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 25,
+        "reason": "search",
+        "elapsed": 0.030093299981672317
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        2,
+        8
+      ],
+      "elapsed_s": 0.030461499991361052,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 364,
+        "cutoffs": 21,
+        "q_nodes": 338,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 25,
+        "reason": "search",
+        "elapsed": 0.030043600010685623
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.030525099980877712,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 351,
+        "cutoffs": 48,
+        "q_nodes": 293,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 56,
+        "reason": "search",
+        "elapsed": 0.030105700017884374
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.03052530001150444,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 354,
+        "cutoffs": 47,
+        "q_nodes": 296,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 56,
+        "reason": "search",
+        "elapsed": 0.030085999984294176
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.030503900023177266,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 362,
+        "cutoffs": 48,
+        "q_nodes": 304,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 56,
+        "reason": "search",
+        "elapsed": 0.030071299988776445
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.07056749999173917,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 512,
+        "cutoffs": 64,
+        "q_nodes": 431,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 68,
+        "reason": "search",
+        "elapsed": 0.0700914999761153
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.0706184999726247,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 639,
+        "cutoffs": 69,
+        "q_nodes": 547,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 74,
+        "reason": "search",
+        "elapsed": 0.07012999997823499
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        8,
+        6
+      ],
+      "elapsed_s": 0.07070999999996275,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 538,
+        "cutoffs": 65,
+        "q_nodes": 455,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 69,
+        "reason": "search",
+        "elapsed": 0.07017749999067746
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.07068509998498484,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 607,
+        "cutoffs": 68,
+        "q_nodes": 518,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 73,
+        "reason": "search",
+        "elapsed": 0.07009729999117553
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.07054349998361431,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 743,
+        "cutoffs": 72,
+        "q_nodes": 644,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 79,
+        "reason": "search",
+        "elapsed": 0.07008039997890592
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        0,
+        6
+      ],
+      "elapsed_s": 0.07066510000731796,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 506,
+        "cutoffs": 64,
+        "q_nodes": 425,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 69,
+        "reason": "search",
+        "elapsed": 0.0701161999895703
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.07044939999468625,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1364,
+        "cutoffs": 110,
+        "q_nodes": 1224,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 112,
+        "reason": "search",
+        "elapsed": 0.07004089999827556
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.07047259999671951,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1770,
+        "cutoffs": 122,
+        "q_nodes": 1607,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 124,
+        "reason": "search",
+        "elapsed": 0.07004620000952855
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.0705454999988433,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1539,
+        "cutoffs": 115,
+        "q_nodes": 1389,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 117,
+        "reason": "search",
+        "elapsed": 0.07005869998829439
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.03071669998462312,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 222,
+        "cutoffs": 36,
+        "q_nodes": 182,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 39,
+        "reason": "search",
+        "elapsed": 0.030080199998337775
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.03078040000400506,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 228,
+        "cutoffs": 43,
+        "q_nodes": 180,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 46,
+        "reason": "search",
+        "elapsed": 0.030031000002054498
+      }
+    },
+    {
+      "case": "validation/15_7_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        9,
+        5
+      ],
+      "elapsed_s": 0.030685000005178154,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 184,
+        "cutoffs": 34,
+        "q_nodes": 147,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 35,
+        "reason": "search",
+        "elapsed": 0.030072900000959635
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.07071990001713857,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 679,
+        "cutoffs": 99,
+        "q_nodes": 962,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 112,
+        "reason": "search",
+        "elapsed": 0.07017359999008477
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.07048299998859875,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 662,
+        "cutoffs": 96,
+        "q_nodes": 946,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 109,
+        "reason": "search",
+        "elapsed": 0.07008289999794215
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        7,
+        4
+      ],
+      "elapsed_s": 0.07049400001415052,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 621,
+        "cutoffs": 92,
+        "q_nodes": 886,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 103,
+        "reason": "search",
+        "elapsed": 0.07008750000386499
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.07055939998826943,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 517,
+        "cutoffs": 99,
+        "q_nodes": 406,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 103,
+        "reason": "search",
+        "elapsed": 0.07007329998305067
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.0705129999842029,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 622,
+        "cutoffs": 103,
+        "q_nodes": 503,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 107,
+        "reason": "search",
+        "elapsed": 0.07008140001562424
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        6
+      ],
+      "elapsed_s": 0.0707440999976825,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 659,
+        "cutoffs": 104,
+        "q_nodes": 538,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 108,
+        "reason": "search",
+        "elapsed": 0.07009649998508394
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.07050349999917671,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1075,
+        "cutoffs": 95,
+        "q_nodes": 943,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 106,
+        "reason": "search",
+        "elapsed": 0.07006329999421723
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.07058270002016798,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1008,
+        "cutoffs": 92,
+        "q_nodes": 882,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 103,
+        "reason": "search",
+        "elapsed": 0.07004140000208281
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        2,
+        1
+      ],
+      "elapsed_s": 0.07045840000500903,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1089,
+        "cutoffs": 110,
+        "q_nodes": 942,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 123,
+        "reason": "search",
+        "elapsed": 0.07004669998423196
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.07056300001568161,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 864,
+        "cutoffs": 120,
+        "q_nodes": 1047,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 123,
+        "reason": "search",
+        "elapsed": 0.07007839999278076
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.07059380001737736,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 697,
+        "cutoffs": 60,
+        "q_nodes": 862,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 62,
+        "reason": "search",
+        "elapsed": 0.07004379999125376
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        4,
+        2
+      ],
+      "elapsed_s": 0.07054950000019744,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 787,
+        "cutoffs": 82,
+        "q_nodes": 1007,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 87,
+        "reason": "search",
+        "elapsed": 0.07005360000766814
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        3
+      ],
+      "elapsed_s": 0.030523599998559803,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 388,
+        "cutoffs": 59,
+        "q_nodes": 317,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 65,
+        "reason": "search",
+        "elapsed": 0.030068899999605492
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.030494700011331588,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 362,
+        "cutoffs": 63,
+        "q_nodes": 330,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 66,
+        "reason": "search",
+        "elapsed": 0.030104099976597354
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        3,
+        5
+      ],
+      "elapsed_s": 0.030683099990710616,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 352,
+        "cutoffs": 59,
+        "q_nodes": 323,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 62,
+        "reason": "search",
+        "elapsed": 0.030077300005359575
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        8,
+        13
+      ],
+      "elapsed_s": 0.07057079998776317,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 783,
+        "cutoffs": 97,
+        "q_nodes": 663,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 106,
+        "reason": "search",
+        "elapsed": 0.07007869999506511
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        8,
+        13
+      ],
+      "elapsed_s": 0.07067080002161674,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 680,
+        "cutoffs": 94,
+        "q_nodes": 566,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 103,
+        "reason": "search",
+        "elapsed": 0.07013099998584948
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        8,
+        13
+      ],
+      "elapsed_s": 0.07045929998275824,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 765,
+        "cutoffs": 97,
+        "q_nodes": 647,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 106,
+        "reason": "search",
+        "elapsed": 0.07004120000055991
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.07045169998309575,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 788,
+        "cutoffs": 96,
+        "q_nodes": 679,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 103,
+        "reason": "search",
+        "elapsed": 0.07005179999396205
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.0705712000199128,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 626,
+        "cutoffs": 72,
+        "q_nodes": 543,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 79,
+        "reason": "search",
+        "elapsed": 0.07004539997433312
+      }
+    },
+    {
+      "case": "development/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        4,
+        8
+      ],
+      "elapsed_s": 0.07057879999047145,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 670,
+        "cutoffs": 80,
+        "q_nodes": 579,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 87,
+        "reason": "search",
+        "elapsed": 0.0701235999877099
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.07048759999452159,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 904,
+        "cutoffs": 84,
+        "q_nodes": 874,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.0700827999971807
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.07067479999386705,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 1051,
+        "cutoffs": 114,
+        "q_nodes": 986,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 123,
+        "reason": "search",
+        "elapsed": 0.07005350000690669
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.07053279998945072,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 855,
+        "cutoffs": 80,
+        "q_nodes": 820,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 83,
+        "reason": "search",
+        "elapsed": 0.07003409997560084
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.0706376000016462,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 490,
+        "cutoffs": 49,
+        "q_nodes": 482,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 51,
+        "reason": "search",
+        "elapsed": 0.07009600001038052
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 1,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.07052820001263171,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 547,
+        "cutoffs": 52,
+        "q_nodes": 537,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 54,
+        "reason": "search",
+        "elapsed": 0.07004699998651631
+      }
+    },
+    {
+      "case": "validation/15_7_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        9,
+        9
+      ],
+      "elapsed_s": 0.07059740001568571,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 599,
+        "cutoffs": 54,
+        "q_nodes": 589,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 56,
+        "reason": "search",
+        "elapsed": 0.07018740000785328
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        2,
+        5
+      ],
+      "elapsed_s": 0.030424199998378754,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 491,
+        "cutoffs": 76,
+        "q_nodes": 522,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 80,
+        "reason": "search",
+        "elapsed": 0.03004549999604933
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        2,
+        5
+      ],
+      "elapsed_s": 0.030327900021802634,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 386,
+        "cutoffs": 57,
+        "q_nodes": 384,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 61,
+        "reason": "search",
+        "elapsed": 0.030041399993933737
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        2,
+        5
+      ],
+      "elapsed_s": 0.03054350000456907,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 394,
+        "cutoffs": 59,
+        "q_nodes": 392,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 64,
+        "reason": "search",
+        "elapsed": 0.030081400007475168
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.07072219997644424,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 608,
+        "cutoffs": 81,
+        "q_nodes": 509,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 83,
+        "reason": "search",
+        "elapsed": 0.07013869998627342
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.07058579998556525,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 575,
+        "cutoffs": 80,
+        "q_nodes": 478,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 82,
+        "reason": "search",
+        "elapsed": 0.07006570001249202
+      }
+    },
+    {
+      "case": "validation/15_10_uniform_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        6,
+        9
+      ],
+      "elapsed_s": 0.07059459999436513,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 739,
+        "cutoffs": 86,
+        "q_nodes": 632,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 88,
+        "reason": "search",
+        "elapsed": 0.0700244999898132
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.07061190000968054,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 771,
+        "cutoffs": 70,
+        "q_nodes": 685,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 76,
+        "reason": "search",
+        "elapsed": 0.07013690000167117
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.07050199998775497,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 911,
+        "cutoffs": 74,
+        "q_nodes": 816,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 84,
+        "reason": "search",
+        "elapsed": 0.07003569998778403
+      }
+    },
+    {
+      "case": "development/15_10_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.07046899999841116,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 781,
+        "cutoffs": 70,
+        "q_nodes": 695,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 76,
+        "reason": "search",
+        "elapsed": 0.07005110001773573
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        3,
+        9
+      ],
+      "elapsed_s": 0.07048850000137463,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 474,
+        "cutoffs": 59,
+        "q_nodes": 401,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 65,
+        "reason": "search",
+        "elapsed": 0.07005619999836199
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        3,
+        9
+      ],
+      "elapsed_s": 0.07074070000089705,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 541,
+        "cutoffs": 79,
+        "q_nodes": 448,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 86,
+        "reason": "search",
+        "elapsed": 0.07014529997832142
+      }
+    },
+    {
+      "case": "development/15_7_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        3,
+        9
+      ],
+      "elapsed_s": 0.07059069999377243,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 598,
+        "cutoffs": 81,
+        "q_nodes": 501,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 89,
+        "reason": "search",
+        "elapsed": 0.07013780000852421
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.030498500011162832,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 517,
+        "cutoffs": 84,
+        "q_nodes": 423,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.030028100009076297
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.03070619999198243,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 466,
+        "cutoffs": 78,
+        "q_nodes": 380,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 84,
+        "reason": "search",
+        "elapsed": 0.030028299981495366
+      }
+    },
+    {
+      "case": "validation/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        4,
+        12
+      ],
+      "elapsed_s": 0.030530499992892146,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 403,
+        "cutoffs": 68,
+        "q_nodes": 328,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 73,
+        "reason": "search",
+        "elapsed": 0.03013300002203323
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.07186450000153854,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 568,
+        "cutoffs": 95,
+        "q_nodes": 614,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 100,
+        "reason": "search",
+        "elapsed": 0.07009550000657327
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.07063589998870157,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 576,
+        "cutoffs": 97,
+        "q_nodes": 620,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 101,
+        "reason": "search",
+        "elapsed": 0.07014120000530966
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.07072689998312853,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 585,
+        "cutoffs": 97,
+        "q_nodes": 629,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 101,
+        "reason": "search",
+        "elapsed": 0.07008530001621693
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        3,
+        0
+      ],
+      "elapsed_s": 0.07059730001492426,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 1204,
+        "cutoffs": 129,
+        "q_nodes": 1167,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 139,
+        "reason": "search",
+        "elapsed": 0.07013830001233146
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        3,
+        0
+      ],
+      "elapsed_s": 0.07045970001490787,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 980,
+        "cutoffs": 122,
+        "q_nodes": 944,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 128,
+        "reason": "search",
+        "elapsed": 0.07005629999912344
+      }
+    },
+    {
+      "case": "validation/9_6_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        3,
+        0
+      ],
+      "elapsed_s": 0.07078270000056364,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 983,
+        "cutoffs": 123,
+        "q_nodes": 959,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 129,
+        "reason": "search",
+        "elapsed": 0.07010450001689605
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.030498100008117035,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 249,
+        "cutoffs": 49,
+        "q_nodes": 243,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 53,
+        "reason": "search",
+        "elapsed": 0.030098199989879504
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.030625299987150356,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 226,
+        "cutoffs": 45,
+        "q_nodes": 204,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 48,
+        "reason": "search",
+        "elapsed": 0.030105499987257645
+      }
+    },
+    {
+      "case": "validation/15_10_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        10,
+        8
+      ],
+      "elapsed_s": 0.030504099995596334,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 249,
+        "cutoffs": 51,
+        "q_nodes": 243,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 54,
+        "reason": "search",
+        "elapsed": 0.030070099979639053
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        6,
+        13
+      ],
+      "elapsed_s": 0.07049240000196733,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1484,
+        "cutoffs": 123,
+        "q_nodes": 1323,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 128,
+        "reason": "search",
+        "elapsed": 0.07003160001477227
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.070574100012891,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1099,
+        "cutoffs": 145,
+        "q_nodes": 929,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 151,
+        "reason": "search",
+        "elapsed": 0.07005720000597648
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 2,
+      "move": [
+        14,
+        13
+      ],
+      "elapsed_s": 0.07052579999435693,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1252,
+        "cutoffs": 150,
+        "q_nodes": 1072,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 156,
+        "reason": "search",
+        "elapsed": 0.07005779998144135
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.03063059999840334,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 590,
+        "cutoffs": 89,
+        "q_nodes": 492,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 91,
+        "reason": "search",
+        "elapsed": 0.03004819998750463
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.03044689999660477,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 510,
+        "cutoffs": 87,
+        "q_nodes": 417,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 89,
+        "reason": "search",
+        "elapsed": 0.03001999997650273
+      }
+    },
+    {
+      "case": "validation/15_15_policy_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        11
+      ],
+      "elapsed_s": 0.03245309999329038,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 445,
+        "cutoffs": 85,
+        "q_nodes": 355,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 87,
+        "reason": "search",
+        "elapsed": 0.03005439997650683
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        1,
+        1
+      ],
+      "elapsed_s": 0.07057159999385476,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 742,
+        "cutoffs": 71,
+        "q_nodes": 954,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 75,
+        "reason": "search",
+        "elapsed": 0.0700580999837257
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        1,
+        1
+      ],
+      "elapsed_s": 0.0705057000159286,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 760,
+        "cutoffs": 72,
+        "q_nodes": 972,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 76,
+        "reason": "search",
+        "elapsed": 0.0700465000118129
+      }
+    },
+    {
+      "case": "development/9_6_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        1
+      ],
+      "elapsed_s": 0.07059300001128577,
+      "error": null,
+      "search": {
+        "depth": 3,
+        "nodes": 879,
+        "cutoffs": 78,
+        "q_nodes": 1088,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 83,
+        "reason": "search",
+        "elapsed": 0.07011070000589825
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.07051890000002459,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1555,
+        "cutoffs": 120,
+        "q_nodes": 1396,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 122,
+        "reason": "search",
+        "elapsed": 0.07002169999759644
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.07055740000214428,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1303,
+        "cutoffs": 113,
+        "q_nodes": 1158,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 115,
+        "reason": "search",
+        "elapsed": 0.07003549998626113
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.07055560001754202,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1303,
+        "cutoffs": 113,
+        "q_nodes": 1158,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 115,
+        "reason": "search",
+        "elapsed": 0.07006699999328703
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 0,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.030638600001111627,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 433,
+        "cutoffs": 88,
+        "q_nodes": 337,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 90,
+        "reason": "search",
+        "elapsed": 0.03005129998200573
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.03064099999028258,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 518,
+        "cutoffs": 91,
+        "q_nodes": 416,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 93,
+        "reason": "search",
+        "elapsed": 0.030040400015423074
+      }
+    },
+    {
+      "case": "development/15_15_policy_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 2,
+      "move": [
+        7,
+        7
+      ],
+      "elapsed_s": 0.03057870001066476,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 457,
+        "cutoffs": 89,
+        "q_nodes": 359,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 91,
+        "reason": "search",
+        "elapsed": 0.030060000019147992
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.030537999991793185,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 355,
+        "cutoffs": 55,
+        "q_nodes": 368,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 59,
+        "reason": "search",
+        "elapsed": 0.03006029999232851
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.03049450000980869,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 412,
+        "cutoffs": 58,
+        "q_nodes": 419,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 62,
+        "reason": "search",
+        "elapsed": 0.030044699989957735
+      }
+    },
+    {
+      "case": "validation/9_6_uniform_mid_p1",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        3,
+        3
+      ],
+      "elapsed_s": 0.03060690002166666,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 362,
+        "cutoffs": 57,
+        "q_nodes": 373,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 60,
+        "reason": "search",
+        "elapsed": 0.03003670001635328
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.03058019999298267,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 377,
+        "cutoffs": 79,
+        "q_nodes": 293,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 82,
+        "reason": "search",
+        "elapsed": 0.03008560001035221
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.03058610000880435,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 456,
+        "cutoffs": 87,
+        "q_nodes": 362,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 91,
+        "reason": "search",
+        "elapsed": 0.03008979998412542
+      }
+    },
+    {
+      "case": "development/15_15_uniform_mid_p2",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        4,
+        13
+      ],
+      "elapsed_s": 0.030613899987656623,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 455,
+        "cutoffs": 87,
+        "q_nodes": 361,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 91,
+        "reason": "search",
+        "elapsed": 0.030056700023123994
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 0,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.07089100001030602,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 917,
+        "cutoffs": 106,
+        "q_nodes": 786,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 118,
+        "reason": "search",
+        "elapsed": 0.0703040000225883
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 1,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.07058870000764728,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 1062,
+        "cutoffs": 113,
+        "q_nodes": 917,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 125,
+        "reason": "search",
+        "elapsed": 0.07003840000834316
+      }
+    },
+    {
+      "case": "development/9_6_uniform_mid_p2",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        5,
+        6
+      ],
+      "elapsed_s": 0.07061560000875033,
+      "error": null,
+      "search": {
+        "depth": 2,
+        "nodes": 928,
+        "cutoffs": 110,
+        "q_nodes": 798,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 124,
+        "reason": "search",
+        "elapsed": 0.07008060000953265
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "order": 0,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.002427900006296113,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0018904000171460211
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "order": 1,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.002219200017862022,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.0017732999986037612
+      }
+    },
+    {
+      "case": "development/15_7_policy_mid_p1",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "order": 2,
+      "move": [
+        7,
+        9
+      ],
+      "elapsed_s": 0.002508100005798042,
+      "error": null,
+      "search": {
+        "depth": 1,
+        "nodes": 2,
+        "cutoffs": 0,
+        "q_nodes": 0,
+        "tt_hits": 0,
+        "tt_cutoffs": 0,
+        "tt_entries": 0,
+        "reason": "search",
+        "elapsed": 0.002140800002962351
+      }
+    }
+  ],
+  "summary": [
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.5242000031285,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.603000006522052,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.512800003634766,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2.5,
+      "mean_step_ms": 70.5605499970261,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2.5,
+      "mean_step_ms": 70.5343500158051,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2.5,
+      "mean_step_ms": 70.59340001433156,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.493950020172633,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.597000004490837,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.60235000157263,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.736850015237,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.546100003412,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.53700000687968,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1,
+      "mean_step_ms": 16.493250004714355,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 16.600649993051775,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 16.849849984282628,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.444600016693585,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.42430000763852,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.57290000410285,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.545849993359298,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 30.549750008503906,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.677899994770996,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.7029000041075,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.63789998937864,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.51599999249447,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1,
+      "mean_step_ms": 16.14430001063738,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1,
+      "mean_step_ms": 16.310499995597638,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 1,
+      "mean_step_ms": 16.103399990242906,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.325299995951355,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.18379999534227,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 36.19540001091082,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.605499996454455,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.658149989903904,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.496200008201413,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.54589998733718,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.56530000409111,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.59789999038912,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.574849995900877,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.696900008479133,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.58414999395609,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.5415999982506,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.54650000645779,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.52400000975467,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.55645000131335,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.517349994624965,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.5563500005519,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.64764999086037,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.59254997875541,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "development",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.61594999686349,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.678950002766214,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.406700010644272,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.465699994238093,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 3,
+      "mean_step_ms": 70.65860001603141,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 3,
+      "mean_step_ms": 70.47685001452919,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 3,
+      "mean_step_ms": 70.63284999458119,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.49460001057014,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.6105499912519,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.565250010113232,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2.5,
+      "mean_step_ms": 70.5473499983782,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2.5,
+      "mean_step_ms": 70.71604998782277,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 9,
+      "K": 6,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.5158499913523,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.650900007458404,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.58029999374412,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.695500012370758,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.56715000362601,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.5881500034593,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.45749999815598,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.616349991760217,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.672149994643405,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.70165000099223,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.88219998695422,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.55124999897089,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 7,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.57529999292456,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 30.643999998574145,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 30.574049989809282,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 30.522200002451427,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.64884998544585,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.5475999857299,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 71.26765001157764,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 1.5,
+      "mean_step_ms": 30.5724000063492,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.552599986549467,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.571750001399778,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.52934999228455,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.70794999890495,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 10,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.75064998934977,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.543050001142547,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.61225000419654,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 31.484199993428774,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.54464999237098,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.58874999347609,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "policy_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.57404999795835,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.595450007240288,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.700749994139187,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.05,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 30.53719998570159,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "baseline",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.53754999651574,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "no_cliff",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.49699999333825,
+      "protocol_failures": 0
+    },
+    {
+      "cohort": "validation",
+      "N": 15,
+      "K": 15,
+      "family": "uniform_mid",
+      "budget_s": 0.1,
+      "variant": "smooth",
+      "calls": 2,
+      "mean_completed_depth": 2,
+      "mean_step_ms": 70.48150000628084,
+      "protocol_failures": 0
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\accept_release.py", line 266, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\accept_release.py", line 259, in main
+    acceptance(args.output.resolve())
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\accept_release.py", line 124, in acceptance
+    row, result = run("unit_tests", ["-c", code, json.dumps(plan["test_modules"])])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\accept_release.py", line 98, in run
+    require_success(result)
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\study_v2.py", line 217, in require_success
+    raise RuntimeError(f"subprocess failed: {result['stderr'][-1000:]}")
+RuntimeError: subprocess failed: ke_assertion_rejects_losses_empty_or_early_stopped_runs) ... ok
+
+======================================================================
+FAIL: test_public_search_source_differs_only_in_position_constructor (research.test_snapshot_undo.SnapshotTests.test_public_search_source_differs_only_in_position_constructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\skd\zhe\work\audit-tmp\assignment1-v2-release-hisut5cb\assignment1\research\test_snapshot_undo.py", line 54, in test_public_search_source_differs_only_in_position_constructor
+    self.assertEqual(*trees)
+AssertionError: "Modu[1989 chars]id='_SnapshotPosition', ctx=Load()), args=[Nam[4564 chars]=[])" != "Modu[1989 chars]id='_Position', ctx=Load()), args=[Name(id='se[4556 chars]=[])"
+Diff is 15222 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 222 tests in 116.209s
+
+FAILED (failures=1)
+

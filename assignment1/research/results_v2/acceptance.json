@@ -1,0 +1,151 @@
+{
+  "clean_manifest_matches": true,
+  "checks": [
+    {
+      "name": "isolated_candidate",
+      "returncode": 0,
+      "elapsed_s": 0.14215500000864267,
+      "stdout": "{\"name\": \"WindowSearchV2\", \"move\": [6, 7], \"only_file\": true}\n",
+      "stderr": ""
+    },
+    {
+      "name": "CLI_external_black",
+      "argv": [
+        "main.py",
+        "--mode",
+        "ava",
+        "--board",
+        "5",
+        "--win",
+        "3",
+        "--time",
+        ".05",
+        "--ai-black",
+        "gomoku_ai_v2.py",
+        "--ai-white",
+        "random_ai.py",
+        "--quiet",
+        "--save-record",
+        "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-v2-clean-v8d2gx15\\assignment1\\cli_v2_black.json"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.11205470000277273,
+      "stdout": "Gomoku 5x5, connect 3, mode ava（机机对战）\n黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒\nWinner: Black X (WindowSearchV2) after 5 moves.\n已保存棋谱：C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-v2-clean-v8d2gx15\\assignment1\\cli_v2_black.json\n",
+      "stderr": "",
+      "record": {
+        "version": 1,
+        "board_size": 5,
+        "win_length": 3,
+        "moves": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "CLI_external_white",
+      "argv": [
+        "main.py",
+        "--mode",
+        "ava",
+        "--board",
+        "5",
+        "--win",
+        "3",
+        "--time",
+        ".05",
+        "--ai-black",
+        "random_ai.py",
+        "--ai-white",
+        "gomoku_ai_v2.py",
+        "--quiet",
+        "--save-record",
+        "C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-v2-clean-v8d2gx15\\assignment1\\cli_v2_white.json"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.11894570000004023,
+      "stdout": "Gomoku 5x5, connect 3, mode ava（机机对战）\n黑棋 X 先行 · 白棋 O 后行 · 每步时限 0.05 秒\nWinner: White O (WindowSearchV2) after 6 moves.\n已保存棋谱：C:\\Users\\31089\\AppData\\Local\\Temp\\gomoku-v2-clean-v8d2gx15\\assignment1\\cli_v2_white.json\n",
+      "stderr": "",
+      "record": {
+        "version": 1,
+        "board_size": 5,
+        "win_length": 3,
+        "moves": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "v1_audit",
+      "returncode": 0,
+      "elapsed_s": 0.9690419999824371,
+      "log": "v1_audit.txt"
+    },
+    {
+      "name": "pilot_audit",
+      "returncode": 0,
+      "elapsed_s": 3.9360964000225067,
+      "log": "pilot_audit.txt"
+    },
+    {
+      "name": "balanced_audit",
+      "returncode": 0,
+      "elapsed_s": 21.067755600000964,
+      "log": "balanced_audit.txt"
+    },
+    {
+      "name": "extension_audit",
+      "returncode": 0,
+      "elapsed_s": 42.87848579999991,
+      "log": "extension_audit.txt"
+    }
+  ],
+  "unit_tests": {
+    "returncode": 0,
+    "log": "unit_tests.txt",
+    "tests": 163,
+    "elapsed_s": 116.124
+  },
+  "complete": true
+}

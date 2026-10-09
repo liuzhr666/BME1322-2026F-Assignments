@@ -1,0 +1,30 @@
+test_actual_v2_human_games_both_colors_save_and_replay (test_records.RecordGUITests.test_actual_v2_human_games_both_colors_save_and_replay) ... ok
+test_cancelled_and_failed_save_preserve_game (test_records.RecordGUITests.test_cancelled_and_failed_save_preserve_game) ... ok
+test_empty_record_has_disabled_replay_controls (test_records.RecordGUITests.test_empty_record_has_disabled_replay_controls) ... ok
+test_every_prefix_forward_and_backward_matches_board_history_and_winner (test_records.RecordGUITests.test_every_prefix_forward_and_backward_matches_board_history_and_winner) ... ok
+test_forfeit_record_contains_legal_moves_not_forfeit_metadata (test_records.RecordGUITests.test_forfeit_record_contains_legal_moves_not_forfeit_metadata) ... ok
+test_import_discards_result_from_a_real_in_flight_ai_worker (test_records.RecordGUITests.test_import_discards_result_from_a_real_in_flight_ai_worker) ... ok
+test_invalid_import_preserves_current_game_or_replay (test_records.RecordGUITests.test_invalid_import_preserves_current_game_or_replay) ... ok
+test_loading_another_record_clears_previous_history (test_records.RecordGUITests.test_loading_another_record_clears_previous_history) ... ok
+test_missing_file_and_cancelled_open_preserve_game (test_records.RecordGUITests.test_missing_file_and_cancelled_open_preserve_game) ... ok
+test_new_game_exits_replay_without_carrying_old_moves (test_records.RecordGUITests.test_new_game_exits_replay_without_carrying_old_moves) ... ok
+test_open_button_loads_rules_and_starts_from_empty_board (test_records.RecordGUITests.test_open_button_loads_rules_and_starts_from_empty_board) ... ok
+test_replay_clamps_boundaries_and_buttons_follow_position (test_records.RecordGUITests.test_replay_clamps_boundaries_and_buttons_follow_position) ... ok
+test_replay_is_read_only_and_does_not_start_ai (test_records.RecordGUITests.test_replay_is_read_only_and_does_not_start_ai) ... ok
+test_replay_save_exports_the_displayed_prefix_not_future_moves (test_records.RecordGUITests.test_replay_save_exports_the_displayed_prefix_not_future_moves) ... ok
+test_save_button_empty_and_in_progress_game (test_records.RecordGUITests.test_save_button_empty_and_in_progress_game) ... ok
+test_shortcut_handlers_save_open_and_jump_to_selected_history (test_records.RecordGUITests.test_shortcut_handlers_save_open_and_jump_to_selected_history) ... ok
+test_bad_json_and_non_utf8_are_rejected (test_records.RecordStorageTests.test_bad_json_and_non_utf8_are_rejected) ... ok
+test_empty_partial_and_finished_roundtrips_with_chinese_paths (test_records.RecordStorageTests.test_empty_partial_and_finished_roundtrips_with_chinese_paths) ... ok
+test_illegal_coordinates_and_post_win_moves_are_rejected (test_records.RecordStorageTests.test_illegal_coordinates_and_post_win_moves_are_rejected) ... ok
+test_invalid_schema_and_rule_types_are_rejected (test_records.RecordStorageTests.test_invalid_schema_and_rule_types_are_rejected) ... ok
+test_missing_parent_raises_a_file_error (test_records.RecordStorageTests.test_missing_parent_raises_a_file_error) ... ok
+test_repository_example_records_are_loadable (test_records.RecordStorageTests.test_repository_example_records_are_loadable) ... ok
+test_roundtrip_all_88_course_rule_configurations (test_records.RecordStorageTests.test_roundtrip_all_88_course_rule_configurations) ... ok
+test_validation_failure_does_not_overwrite_an_existing_file (test_records.RecordStorageTests.test_validation_failure_does_not_overwrite_an_existing_file) ... ok
+test_validation_normalizes_tuples_without_mutating_input (test_records.RecordStorageTests.test_validation_normalizes_tuples_without_mutating_input) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.568s
+
+OK

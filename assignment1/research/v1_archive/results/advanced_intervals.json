@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-09-29T09:25:11.267677+00:00",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "command": [
+      "benchmark_advanced.py"
+    ],
+    "seed": 1322001,
+    "time_limit_s": 0.1,
+    "file_sha256": {
+      "gomoku_ai.py": "d716e6e5b07fec65b1857a78dbfae992c49df3a58d2ec0af2cd13b2def1852ca",
+      "arena.py": "b719af6343b037da60f044ec1cf100133fbbc850175eac837d01ac7600130bf3",
+      "benchmark.py": "3f55555e7d22a91a8dac8ab1e2948be478cdca0597fef29e435fa237c5105aed",
+      "benchmark_optimizations.py": "7a417ab9491ad8c1c5e15a63dc153d460ef94f77351e0ee96c9483a894799ad2",
+      "benchmark_quality.py": "e57a03f5366a2a7fe122bfab8c952021e3824939c2c1c4aef639fa381a7644c0",
+      "benchmark_advanced.py": "f2db675469f053b737150c3b60f9b39e84b4fa26a2b6a780775b409b7ef389cb"
+    },
+    "notes": "Self-play uses a different two-stone board in every game, alternating A's color. Each single-switch match uses the same opening twice, swapping A's color. All variants share the same opening set within each N/K configuration."
+  },
+  "summary": [
+    {
+      "kind": "full_vs_coordinate_order",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.5,
+      "paired_bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "full_vs_coordinate_order",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.8,
+      "paired_bootstrap_95": [
+        0.65,
+        0.95
+      ]
+    },
+    {
+      "kind": "full_vs_no_fork_defense",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.5,
+      "paired_bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "full_vs_no_fork_defense",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.35,
+      "paired_bootstrap_95": [
+        0.1,
+        0.6
+      ]
+    },
+    {
+      "kind": "full_vs_window_only",
+      "N": 9,
+      "K": 4,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.5,
+      "paired_bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "kind": "full_vs_window_only",
+      "N": 15,
+      "K": 5,
+      "time_limit_s": 0.1,
+      "opening_pairs": 10,
+      "score_rate": 0.6,
+      "paired_bootstrap_95": [
+        0.4,
+        0.8
+      ]
+    }
+  ]
+}

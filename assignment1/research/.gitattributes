@@ -1,0 +1,3 @@
+# Preserve the preregistered inputs and research evidence byte-for-byte.
+*.json -text whitespace=cr-at-eol
+*.txt -text whitespace=cr-at-eol,-blank-at-eof

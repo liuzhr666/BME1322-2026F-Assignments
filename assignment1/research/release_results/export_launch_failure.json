@@ -1,0 +1,7 @@
+{
+  "decision_date": "2026-10-05",
+  "stage": "PowerShell launch before tests",
+  "acceptance_output_exists": false,
+  "error": "Redirection used a property expression followed by /acceptance_run.txt and resolved to a directory; corrected using Join-Path.",
+  "assignment_code_failure": false
+}

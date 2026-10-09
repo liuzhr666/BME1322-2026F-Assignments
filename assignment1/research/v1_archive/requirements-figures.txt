@@ -1,0 +1,2 @@
+# Optional offline report figures only; AI/game/tests/benchmarks need no packages.
+matplotlib>=3.8,<4
