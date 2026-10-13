@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | Assignment 0 | 用 AI 学 AI——个人「与 AI 协作」工作流 | [`assignment-0/`](assignment-0/) | `assignment-zero` |
 | Assignment 1 | 广义五子棋、对抗搜索与 Alpha-Beta 剪枝 | [`assignment1/`](assignment1/) | 拟发布 `assignment-one-v2`（旧版 `assignment-one` 保留） |
+| Assignment 2 | 手写数字识别、朴素贝叶斯与小型贝叶斯网络 | [`assignment2/`](assignment2/) | `main` 分支（以最后一次 push 为准） |
 
 ## AI 辅助与人工核验
 

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+作业原始文件/
+# Keep the supplied MNIST archive and raw dataset outside the submission.
+assignment2-data/
+mnist/
+*.gz
+*.zip
