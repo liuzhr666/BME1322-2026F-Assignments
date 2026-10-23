@@ -1,0 +1,19 @@
+{
+  "nb_log10_joint_probability": {
+    "median_best_class": -72.5147383225281,
+    "minimum_any_class": -462.1640101503192,
+    "double_precision_min_normal": -307.6526555685888
+  },
+  "confidence_on_errors": {
+    "naive_bayes": {
+      "errors": 1567,
+      "errors_above_0.99": 0.6668793873643906,
+      "median_confidence_on_errors": 0.9996585773392843
+    },
+    "bayes_net": {
+      "errors": 2187,
+      "errors_above_0.99": 0.01600365797896662,
+      "median_confidence_on_errors": 0.6286568568423369
+    }
+  }
+}

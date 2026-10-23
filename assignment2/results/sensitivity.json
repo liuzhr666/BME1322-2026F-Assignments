@@ -1,0 +1,122 @@
+{
+  "split": {
+    "fit_size": 50000,
+    "validation_size": 10000
+  },
+  "metric": "validation macro F1",
+  "alpha": [
+    {
+      "alpha": 0.001,
+      "naive_bayes": 0.8322742899912106,
+      "bayes_net": 0.7665185484827878
+    },
+    {
+      "alpha": 0.01,
+      "naive_bayes": 0.8318861548352195,
+      "bayes_net": 0.7665185484827878
+    },
+    {
+      "alpha": 0.1,
+      "naive_bayes": 0.8318924104418631,
+      "bayes_net": 0.7668055884097572
+    },
+    {
+      "alpha": 0.5,
+      "naive_bayes": 0.831382329312037,
+      "bayes_net": 0.7670610997876018
+    },
+    {
+      "alpha": 1.0,
+      "naive_bayes": 0.8311074247130433,
+      "bayes_net": 0.7666581716762219
+    },
+    {
+      "alpha": 5.0,
+      "naive_bayes": 0.8290036306465721,
+      "bayes_net": 0.7619126358406965
+    },
+    {
+      "alpha": 20.0,
+      "naive_bayes": 0.8256397056372519,
+      "bayes_net": 0.7537662651909669
+    },
+    {
+      "alpha": 100.0,
+      "naive_bayes": 0.8139665006673692,
+      "bayes_net": 0.7190024217503377
+    },
+    {
+      "alpha": 1000.0,
+      "naive_bayes": 0.7181541506150937,
+      "bayes_net": 0.6114473371510519
+    }
+  ],
+  "naive_bayes_threshold": [
+    {
+      "threshold": 0,
+      "naive_bayes": 0.8291515552396879
+    },
+    {
+      "threshold": 32,
+      "naive_bayes": 0.8328944070156302
+    },
+    {
+      "threshold": 64,
+      "naive_bayes": 0.8324149018138216
+    },
+    {
+      "threshold": 96,
+      "naive_bayes": 0.8325194005740582
+    },
+    {
+      "threshold": 128,
+      "naive_bayes": 0.8311074247130433
+    },
+    {
+      "threshold": 160,
+      "naive_bayes": 0.8288082396885994
+    },
+    {
+      "threshold": 192,
+      "naive_bayes": 0.8230665567182861
+    }
+  ],
+  "structure_by_split": [
+    {
+      "seed": 20261013,
+      "horizontal": 0.7337020341783064,
+      "mixed": 0.7666581716762219,
+      "difference": 0.03295613749791548
+    },
+    {
+      "seed": 1,
+      "horizontal": 0.7307574279271816,
+      "mixed": 0.757461856239333,
+      "difference": 0.026704428312151474
+    },
+    {
+      "seed": 2,
+      "horizontal": 0.7425951256841182,
+      "mixed": 0.7709398065671086,
+      "difference": 0.02834468088299036
+    },
+    {
+      "seed": 3,
+      "horizontal": 0.7348823352619601,
+      "mixed": 0.7639972254312198,
+      "difference": 0.02911489016925972
+    },
+    {
+      "seed": 4,
+      "horizontal": 0.7297414554321036,
+      "mixed": 0.7593647084350597,
+      "difference": 0.029623253002956096
+    },
+    {
+      "seed": 5,
+      "horizontal": 0.7372750703154112,
+      "mixed": 0.7686017896702827,
+      "difference": 0.031326719354871524
+    }
+  ]
+}
