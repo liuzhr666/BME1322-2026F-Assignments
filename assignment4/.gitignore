@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+assignment4-data/
+# Original downloads are retained locally, but are not submission source files.
+*.zip
+*.pdf

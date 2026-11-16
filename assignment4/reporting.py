@@ -1,0 +1,481 @@
+"""Build all report tables from saved experiment records, never copied reference numbers."""
+
+import numpy as np
+
+from common import CLS_METRICS, FEATURES, REG_METRICS, ROOT, write_md
+
+
+def f(value):
+    return f'{value:.4f}' if isinstance(value, (float, np.floating)) else str(value)
+
+
+def table(headers, rows):
+    def row(values):
+        return '| ' + ' | '.join(f(v).replace('|', '/') for v in values) + ' |'
+    return '\n'.join([row(headers), row(['---']*len(headers))] + [row(r) for r in rows])
+
+
+def scan_table(records, parameter, metrics):
+    return table([parameter]+metrics, [[k]+[v['mean'][m] for m in metrics] for k, v in records.items()])
+
+
+def render_report(s, tree_pipe):
+    c, r, a = s['classification'], s['regression'], s['ablations']
+    required_baseline = [x for x in s['baseline'] if x['model'] != 'cleveland/reg/Lasso (alpha=0.01)']
+    lin, rbf = c['linear'][c['best_linear']], c['rbf'][c['best_rbf']]
+    ridge, depth, post = r['ridge'][r['best_ridge']], r['depths'][r['best_depth']], r['pruned'][r['best_pruned']]
+    lm, km, rm = lin['mean'], rbf['mean'], ridge['mean']
+    sections = {}
+    sections['baseline'] = table(['方法', '指标', '官方基线', '本实现', '差值'],
+        [[x['model'].replace('cleveland/', ''), x['metric'], x['reference'], x['mine'], f"{x['difference']:+.8f}"]
+         for x in s['baseline']])
+    cls_rows = []
+    for name, bp, op, base, selected in [
+        ('SVM linear', 'C=1', 'C='+c['best_linear'], c['linear']['1'], lin),
+        ('SVM RBF', 'C=1; gamma=scale', 'C/gamma='+c['best_rbf'], c['rbf']['1/scale'], rbf),
+        ('多数类', '训练折多数类', '不调参', c['naive'], c['naive']),
+    ]:
+        cls_rows.append([name, bp, op]+[f"{base['mean'][m]:.4f} → {selected['mean'][m]:.4f}" for m in CLS_METRICS])
+    sections['classification'] = table(['模型', '基线（固定超参）', '我的最优（扫描后）']+CLS_METRICS, cls_rows)
+    reg_rows = []
+    for name, bp, op, base, selected in [
+        ('Ridge', 'alpha=1', 'alpha='+r['best_ridge'], r['ridge']['1'], ridge),
+        ('Tree 预剪枝', 'depth=3', 'depth='+r['best_depth'], r['depths']['3'], depth),
+        ('Tree 后剪枝', '完整树 alpha=0', '路径分位 q='+r['best_pruned'], r['pruned']['0'], post),
+        ('训练均值', '训练折均值', '不调参', r['naive'], r['naive']),
+    ]:
+        reg_rows.append([name, bp, op]+[f"{base['mean'][m]:.4f} → {selected['mean'][m]:.4f}" for m in REG_METRICS])
+    sections['regression'] = table(['模型', '基线（固定超参）', '我的最优（扫描后）']+REG_METRICS, reg_rows)
+    sections['linear_scan'] = scan_table(c['linear'], 'C', CLS_METRICS+['train_auc'])
+    sections['rbf_scan'] = scan_table(c['rbf'], 'C/gamma', CLS_METRICS+['train_auc'])
+    class_rows = []
+    for name, result in [('linear 最优',lin), ('RBF 最优',rbf), ('多数类',c['naive'])]:
+        m = result['mean']
+        for label, prefix in [('正例', ''), ('负例','negative_')]:
+            class_rows.append([name, label, m['accuracy']]+[m[prefix+k] for k in ['precision','recall','f1','auc']])
+    sections['per_class'] = table(['模型','类别','accuracy（共同）','precision','recall','F1','AUC'], class_rows)
+    sections['clinical'] = table(['模型','sensitivity','specificity','AUC 折间 SD','F1 折间 SD'],
+        [[name,v['mean']['sensitivity'],v['mean']['specificity'],v['sd']['auc'],v['sd']['f1']]
+         for name,v in [('linear 最优',lin), ('RBF 最优',rbf)]])
+    sections['depth_scan'] = scan_table(r['depths'], 'max_depth', REG_METRICS+
+                                      ['train_r2','depth','leaves','leaf_samples_mean','leaf_samples_min','singleton_fraction'])
+    sections['pruning'] = table(['路径分位 q','alpha 最小–最大','R²','MAE','RMSE','训练 R²','平均深度','平均叶数'],
+        [[q,f"{min(z['ccp_alpha'] for z in v['folds']):.5f}–{max(z['ccp_alpha'] for z in v['folds']):.5f}"]+
+         [v['mean'][m] for m in ['r2','mae','rmse','train_r2','depth','leaves']] for q,v in r['pruned'].items()])
+    sections['ridge_scan'] = scan_table(r['ridge'], 'alpha', REG_METRICS+['train_r2'])
+    coeff = np.asarray(ridge['fold_coefficients'])
+    lasso_coeff = np.asarray(r['lasso']['0.1']['fold_coefficients'])
+    lin_coeff = np.asarray(lin['fold_coefficients'])
+    sections['coefficients'] = table(['特征','alpha=0 全表系数','最优 alpha 全表系数','岭折间 SD','Lasso(0.1) 非零折数/5','线性 SVM 平均绝对系数'],
+        [[name,r['full_ols_coefficients'][i],r['full_coefficients'][i],float(coeff[:,i].std()),
+          int((lasso_coeff[:,i] != 0).sum()),float(np.abs(lin_coeff[:,i]).mean())] for i,name in enumerate(FEATURES)])
+    sections['lasso'] = table(['alpha','R²','MAE','RMSE','每折非零系数个数'],
+        [[k]+[v['mean'][m] for m in REG_METRICS]+[str(np.count_nonzero(v['fold_coefficients'],axis=1).tolist())]
+         for k,v in r['lasso'].items()])
+    full = dict(linear_fixed=c['linear']['1'], rbf_fixed=c['rbf']['1/scale'], tree_fixed=r['depths']['3'],
+                ridge_fixed=r['ridge']['1'], linear_selected=lin, rbf_selected=rbf, tree_selected=depth, ridge_selected=ridge)
+    sections['features'] = table(['模型/设置','主指标','完整 13 列','去除 ca、thal','差值（去除−完整）'],
+        [[name, 'AUC' if name.startswith(('linear','rbf')) else 'R²',
+          full[name]['mean'][m],v['mean'][m],v['mean'][m]-full[name]['mean'][m]]
+         for name,v in a['removed'].items() for m in ['auc' if name.startswith(('linear','rbf')) else 'r2']])
+    scale_rows = []
+    for kernel in ['linear','rbf']:
+        for key,v in a['raw'][kernel].items():
+            scaled = c['linear'][key] if kernel=='linear' else c['rbf'][key+'/scale']
+            scale_rows.append([kernel,key,scaled['mean']['auc'],v['mean']['auc'],
+                               scaled['mean']['train_auc'],v['mean']['train_auc']])
+    sections['scaling'] = table(['核','C','标准化验证 AUC','未标准化验证 AUC','标准化训练 AUC','未标准化训练 AUC'],scale_rows)
+    sections['splits'] = table(['80/20 随机种子','分层 R²','分层 MAE','分层 RMSE','不分层 R²','不分层 MAE','不分层 RMSE'],
+        [[v['seed']]+[v[k] for k in REG_METRICS]+[p[k] for k in REG_METRICS]
+         for v,p in zip(a['random_splits'],a['plain_splits'])])
+    split_r2 = np.array([v['r2'] for v in a['random_splits']])
+    plain_r2 = np.array([v['r2'] for v in a['plain_splits']])
+    sections['split_summary'] = table(['评估协议','最小 R²','最大 R²','R² 标准差（ddof=0）','平均 R²'],[
+        ['10 次分层 80/20',float(split_r2.min()),float(split_r2.max()),float(split_r2.std()),float(split_r2.mean())],
+        ['10 次不分层 80/20',float(plain_r2.min()),float(plain_r2.max()),float(plain_r2.std()),float(plain_r2.mean())],
+        ['课程固定五折',min(z['r2'] for z in r['depths']['3']['folds']),max(z['r2'] for z in r['depths']['3']['folds']),
+         r['depths']['3']['sd']['r2'],r['depths']['3']['mean']['r2']]])
+    seed_depths = sorted({v['depth'] for v in a['tree_seeds']})
+    by_seed = {}
+    for v in a['tree_seeds']:
+        by_seed.setdefault(v['seed'], {})[v['depth']] = v
+    seed_best = {seed: max(seed_depths, key=lambda d: rows[d]['r2']) for seed, rows in by_seed.items()}
+    sections['tree_seeds'] = table(['树种子']+[f'深度 {d} R²' for d in seed_depths]+[f'深度 {d} MAE' for d in seed_depths]+['R² 最高的深度'],
+        [[seed]+[rows[d]['r2'] for d in seed_depths]+[rows[d]['mae'] for d in seed_depths]+[seed_best[seed]]
+         for seed, rows in by_seed.items()])
+    seed_r2 = {d: np.array([rows[d]['r2'] for rows in by_seed.values()]) for d in seed_depths}
+    sections['handout'] = table(['对象 / 指标','树种子','讲义示例','拼全表口径','折均值口径','拼全表 − 讲义'],
+        [[x['item'], '—' if x['tree_seed'] is None else x['tree_seed'], f"{x['handout']:.3f}", x['pooled'], x['fold_mean'],
+          f"{x['pooled']-x['handout']:+.4f}"] for x in a['handout']])
+    handout_match = [x for x in a['handout'] if x['tree_seed'] in (None, 0)]
+    handout_gap = max(abs(x['pooled']-x['handout']) for x in handout_match)
+    handout_rounded_matches = sum(f"{x['pooled']:.3f}" == f"{x['handout']:.3f}" for x in handout_match)
+    handout_auc = [x for x in handout_match if x['item'].endswith('/ AUC')]
+    handout_fold_gap = max(abs(x['fold_mean']-x['handout']) for x in a['handout'] if x['tree_seed'] in (None, 42))
+    sections['capacity'] = scan_table(a['polynomial'],'二次特征岭 alpha',REG_METRICS+['train_r2'])
+    sections['transfer'] = table(['模型','阈值（预测值 > t）','连续分数 AUC','accuracy','F1','sensitivity','specificity'],
+        [[name,t]+[v[m] for m in ['auc','accuracy','f1','sensitivity','specificity']]
+         for name,values in a['transfer'].items() for t,v in values.items()]+
+        [[name,'SVM 默认 0']+[v['mean'][m] for m in ['auc','accuracy','f1','sensitivity','specificity']]
+         for name,v in [('linear 最优',lin),('RBF 最优',rbf)]])
+    ranked = {f'Tree depth={k}':v for k,v in r['depths'].items()}
+    ranked.update({f'Ridge alpha={k}':v for k,v in r['ridge'].items()})
+    ranked.update({f'Post q={k}':v for k,v in r['pruned'].items()})
+    by_r2 = sorted(ranked,key=lambda k:-ranked[k]['mean']['r2'])
+    by_mae = sorted(ranked,key=lambda k:ranked[k]['mean']['mae'])
+    sections['rankings'] = table(['排序','按 R² 递减','R²','按 MAE 递增','MAE'],
+        [[i+1,k,ranked[k]['mean']['r2'],by_mae[i],ranked[by_mae[i]]['mean']['mae']] for i,k in enumerate(by_r2)])
+    sections['errors'] = table(['树深','R²','MAE','误差 > 1 的人数','平方误差占比','绝对误差占比','最坏行号（0 起）','最大误差'],
+        [[k,r['depths'][k]['mean']['r2'],r['depths'][k]['mean']['mae']]+
+         [r['depths'][k]['large_errors'][m] for m in ['count','squared_share','absolute_share','worst_row','max_error']]
+         for k in ['3','4','5','None']])
+    units = ['岁','0/1','1–4 类别','mm Hg','mg/dl','0/1','0–2 类别','bpm','0/1','ST 压低幅度','1–3 类别','支数','3/6/7 类别']
+    sections['data'] = table(['特征','单位/编码','观测最小值','观测最大值','缺失单元格'],
+        [[name,unit]+s['data']['ranges'][name]+[s['data']['missing'][name]] for name,unit in zip(FEATURES,units)])
+    sections['folds'] = table(['折（0 起）','测试样本','正例数','正例比例'],
+        [[x['fold'],x['n'],x['positives'],x['positives']/x['n']] for x in s['data']['folds']])
+    top = s['data']['correlations'][:5]
+    sections['correlation_pairs'] = table(['特征 1','特征 2','Pearson r'],[[x['a'],x['b'],x['r']] for x in top])
+    tree = tree_pipe.named_steps['model'].tree_
+    nodes = [(0, '根节点'),(int(tree.children_left[0]),'根节点左支'),(int(tree.children_right[0]),'根节点右支')]
+    sections['tree_nodes'] = table(['位置','分裂条件（左支）','节点人数','节点平均等级'],
+        [[label, f'{FEATURES[tree.feature[i]]} <= {tree.threshold[i]:.4f}' if tree.feature[i]>=0 else '叶节点',
+          int(tree.n_node_samples[i]),float(tree.value[i].ravel()[0])] for i,label in nodes if i>=0])
+    sections['fold_metrics'] = table(['模型','折','样本量','主指标','MAE 或 F1'],
+        [[name,z['fold'],z['n_test'],z[m],z[secondary]]
+         for name,v,m,secondary in [('SVM linear',lin,'auc','f1'),('SVM RBF',rbf,'auc','f1'),
+                                     ('Ridge',ridge,'r2','mae'),('Tree pre',depth,'r2','mae'),('Tree post',post,'r2','mae')]
+         for z in v['folds']])
+    for key,text in sections.items():
+        write_md(ROOT/f'results/{key}.md',text)
+    write_md(ROOT/'results/tables.md', '# 全部实验表\n\n'+'\n\n'.join('## '+key+'\n\n'+text for key,text in sections.items()))
+
+    def t(name):
+        return sections[name]
+
+    d3, d4, unlimited = r['depths']['3'],r['depths']['4'],r['depths']['None']
+    huge = c['rbf']['1/10']['mean']
+    poly = a['polynomial'][a['best_polynomial']]['mean']
+    transferred = a['transfer']['ridge']
+    lin_span = max(v['mean']['auc'] for v in c['linear'].values())-min(v['mean']['auc'] for v in c['linear'].values())
+    rbf_span = max(v['mean']['auc'] for k,v in c['rbf'].items() if k.endswith('/scale'))-min(v['mean']['auc'] for k,v in c['rbf'].items() if k.endswith('/scale'))
+    c_keys = list(c['linear'])
+    scaled_rbf_c = max(c_keys, key=lambda k: c['rbf'][k+'/scale']['mean']['auc'])
+    raw_rbf = a['raw']['rbf']
+    raw_rbf_edge = ('后者落在网格上边界，未标准化 RBF 的验证 AUC 随 C 单调上升，需要比标准化时大得多的 C'
+                    if a['raw_best']['rbf'] == c_keys[-1] else '后者位于网格内部')
+    fold_rates = [x['positives']/x['n'] for x in s['data']['folds']]
+    ridge_flat = [r['ridge'][k]['mean']['r2'] for k in r['ridge'] if float(k) <= 100]
+    root_gap = float(tree.value[tree.children_right[0]].ravel()[0]-tree.value[tree.children_left[0]].ravel()[0])
+    d3_wins = sum(1 for d in seed_best.values() if d == 3)
+    d5_r2 = r['depths']['5']['mean']['r2']
+    lin_train = [v['mean']['train_auc'] for v in c['linear'].values()]
+    lasso_nonzero = (lasso_coeff != 0).sum(axis=0)
+    lasso_unstable = '、'.join(f'`{FEATURES[i]}`' for i in range(len(FEATURES)) if 0 < lasso_nonzero[i] < 5)
+    tree_transfer_auc = a['transfer']['tree']['0.5']['auc']
+    discussions = [
+        f"线性核在 C={c['best_linear']} 时的 AUC 为 {lm['auc']:.4f}、F1 为 {lm['f1']:.4f}，RBF 在 C/gamma={c['best_rbf']} 时分别为 {km['auc']:.4f} 和 {km['f1']:.4f}，按 AUC 应选线性核。"
+        f"两者 AUC 只差 {lm['auc']-km['auc']:.4f}，非线性核没有带来提升，说明这 13 个特征与是否患病的关系大体可以用线性边界描述。"
+        f"RBF 在 C=1、gamma=10 时训练 AUC 为 {huge['train_auc']:.4f}、验证 AUC 为 {huge['auc']:.4f}，两者相差 {huge['train_auc']-huge['auc']:.4f}。"
+        r"这是因为 $K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2)$ 在较大 $\gamma$ 下仅保留极近点间的相似性，局部支持难以覆盖新样本。"
+        f"该设置下硬标签 AUC 只有 {huge['hard_auc']:.4f}，默认阈值把所有样本判成了同一类。"
+        f"从默认 RBF 调到扫描最优，AUC 提高 {km['auc']-c['rbf']['1/scale']['mean']['auc']:.4f}；把默认线性核直接换成默认 RBF 则变化 {c['rbf']['1/scale']['mean']['auc']-c['linear']['1']['mean']['auc']:+.4f}，此次调参比换成更复杂的核有效。"
+        "这些比较都在同一固定五折上完成，没有独立测试集，数值略偏乐观。",
+        f"两条任务线在本次实验中大体一致：线性 SVM 的 AUC {lm['auc']:.4f} 略高于 RBF 的 {km['auc']:.4f}，岭回归的 R² {rm['r2']:.4f} 也高于最优预剪枝树的 {depth['mean']['r2']:.4f}。"
+        f"二次特征将岭回归验证 R² 降到 {poly['r2']:.4f}，而该模型训练 R² 为 {poly['train_r2']:.4f}，增加容量没有带来收益。"
+        f"这说明在 {s['data']['n']} 例的小样本上，主要的预测信息可以由简单的加性关系捕捉。"
+        f"两条线也有对不上的地方：去掉 ca、thal 后，固定岭回归从 {r['ridge']['1']['mean']['r2']:.4f} 降到 {a['removed']['ridge_fixed']['mean']['r2']:.4f}，固定深度 3 的树从 {d3['mean']['r2']:.4f} 升到 {a['removed']['tree_fixed']['mean']['r2']:.4f}。"
+        "分类只判断零与非零，回归还要区分非零等级之间的差别，所以两条线偏好的模型和系数可以不同。"
+        "accuracy 与 R² 衡量的对象不同，数值大小不能用来比较两个任务的难度。"
+        f"若改为五分类，四级只有 {s['data']['labels']['4']} 例，而且损失不再区分错一级和错三级；回归保留了等级距离。",
+        f"最优岭回归的折外预测作为连续分数时 AUC 为 {transferred['0.5']['auc']:.4f}，接近线性 SVM 的 {lm['auc']:.4f}，也高于 RBF 的 {km['auc']:.4f}。"
+        f"若以 0.5 为阈值，岭回归 accuracy/F1 只有 {transferred['0.5']['accuracy']:.4f}/{transferred['0.5']['f1']:.4f}，而线性 SVM 为 {lm['accuracy']:.4f}/{lm['f1']:.4f}，所以固定该阈值时回归模型的离散决策较差。"
+        f"阈值升到 1.0 后，岭回归 accuracy/F1 变为 {transferred['1.0']['accuracy']:.4f}/{transferred['1.0']['f1']:.4f}，结论与 0.5 时不同，而连续 AUC 不变。"
+        f"阈值从 0.3 升至 1.0 时，召回率由 {transferred['0.3']['sensitivity']:.4f} 降到 {transferred['1.0']['sensitivity']:.4f}，特异性由 {transferred['0.3']['specificity']:.4f} 升到 {transferred['1.0']['specificity']:.4f}，阈值越高漏诊越多、多余的检查越少。"
+        "所以按排序能力回归不逊于分类器，按固定阈值的表现则取决于阈值选在哪里。"
+        "回归训练时没有用二值标签，但目标 num 本身包含了是否大于零的信息。"
+        "它的局限是输出没有概率含义，合适的阈值要另外找，这里的阈值是在同一批折外预测上试出来的。",
+    ]
+    analysis = '# Assignment 4：三题讨论\n\n数字来自 `results/summary.json`。\n\n'+'\n\n'.join(
+        f'## {i+1}. {name}\n\n{text}' for i,(name,text) in enumerate(zip(
+            ['线性核与 RBF 核，哪个更好？','两条任务线的结论是否一致？','回归模型能否用作分类器？'],discussions)))
+    write_md(ROOT/'analysis.md',analysis)
+
+    report = rf'''# 医学数据的分类与回归：同一张表上的两种提问
+
+BME1322 · Assignment 4 · 实验日期：2026-11-11；2026-11-15 补充 C=100、不分层划分、树种子和讲义口径四项对照
+
+## 1. 主要结果
+
+在课程规定的固定五折上，线性 SVM 的扫描最优 AUC 为 {lm['auc']:.4f}，RBF 为 {km['auc']:.4f}；岭回归的最优 R² 为 {rm['r2']:.4f}，预剪枝回归树为 {depth['mean']['r2']:.4f}。在这份小样本数据上，线性模型比 RBF 核和回归树都好。去掉 `ca`、`thal` 两列后，SVM 和岭回归变差，深度 3 的回归树变好，同一组特征对不同模型的作用方向不一样。
+
+这里的“最优”指给定网格、同一五折上的验证均值最优。课程要求使用固定划分，所以没有另设测试集；在同一五折上选参数和比较模型会带来选择偏差，差距很小的两个模型我视为持平。
+
+分类主指标是连续分数 AUC，回归主指标是 R²，同分时取扫描顺序中的第一个参数。回归直接预测 0–4 等级，不截断也不取整，与基线脚本一致；这相当于假设相邻等级等距。
+
+## 2. 数据与流程
+
+使用课程提供的 Cleveland 子集，共 {s['data']['n']} 人、13 个特征，0–4 级分别为 {'、'.join(str(s['data']['labels'][str(i)]) for i in range(5))} 例，正例 139 人，占 {139/303:.4f}。分类目标为 $y_A=\mathbb{{1}}(\mathrm{{num}}\gt 0)$，回归目标为 $y_B=\mathrm{{num}}$。`num` 是造影分级，`ca` 是显影血管支数，两者是不同的量；`thal` 是灌注检查结果。[1,2]
+
+按课程设定，分类对应是否进一步检查的二值决策，需要权衡漏诊与额外检查的代价；回归则保留 0–4 的等级信息，评价时看预测等级离真实等级有多远。13 个特征里包含 `ca`、`thal` 这类额外检查的结果，第 6.1 节单独考察去掉它们的影响。[1,2]
+
+若改成普通五分类，四级仅有 {s['data']['labels']['4']} 例，稀有类别难以稳定训练和评估；普通多分类损失也不区分“相邻等级判错”与“跨多个等级判错”。回归把等级差当作数值距离，保留了顺序信息。
+
+{t('data')}
+
+![标签分布和最大心率关系](figures/data.png)
+
+我从这组数据中读出的是：零级占多数，四级仅 13 人，这些重症样本一旦预测偏差大，对平方损失的影响很大。各等级的最大心率分布重叠很多，单靠这一个特征分不开等级。
+
+缺失仅见于 `ca` 的 4 个单元格和 `thal` 的 2 个单元格。为与课程基线一致，保留原始数值编码，这些列用训练折中位数填补，SVM 和岭回归随后标准化，树不标准化。`cp`、`thal` 等类别型特征因此被当作数值处理。所有需要拟合的预处理都放在 `Pipeline` 内，只在训练折上拟合。
+
+{t('folds')}
+
+我从这张表里读出的是：各折正例比例在 {min(fold_rates):.4f}–{max(fold_rates):.4f} 之间，与全表的 {139/303:.4f} 接近，各折的类别构成基本相同。五个测试折合起来覆盖全部 303 行且无重复。随机种子统一为 42，只有随机划分消融和第 6.5 节的树种子对照使用 0–9。分类 AUC 用 `decision_function` 的连续分数逐折计算再平均。混淆矩阵汇总五折的预测，由它算出的比率与五折均值略有差异。
+
+与参考脚本一致，accuracy、precision、recall、F1、AUC、R²、MAE 均为折均值；RMSE 使用 $\sqrt{{\frac15\sum_k\mathrm{{MSE}}_k}}$，即先平均各折 MSE 再开方。完整逐折预测、系数及指标在 [`results/summary.json`](results/summary.json)，逐折核心指标见 [`results/fold_metrics.md`](results/fold_metrics.md)。
+
+## 3. 复现核对
+
+`common.py` 自己实现了按折训练与评估。`main.py` 把固定参数的结果保存为 `results/mine.json`，再调用官方 `baselines.py --verify` 比对。四个必做模型共 {len(required_baseline)} 项差值均不超过 0.01，最大绝对差值为 {max(abs(x['difference']) for x in required_baseline):.8f}，在官方 JSON 六位小数的舍入范围内。
+
+第 5.3 节的 Lasso 对照（alpha=0.01）也纳入核对，合计 {len(s['baseline'])} 项指标全部在容差内，最大绝对差值为 {max(abs(x['difference']) for x in s['baseline']):.8f}。Lasso 我用了 `tol=1e-8, max_iter=20000`，官方脚本用默认求解设置，所以它的差值比其他模型略大。
+
+{t('baseline')}
+
+我从这张表里读出的是：固定超参数下我的流程与课程脚本一致，后面的变化可以归因于扫描或消融。讲义正文的示例数字与脚本输出不同，例如线性核 AUC 讲义写约 0.905，脚本和我的实现都是 {c['linear']['1']['mean']['auc']:.4f}。第 6.5 节检验了一种解释：把五折预测拼成全表后只算一次指标，树种子取 0；这样 {handout_rounded_matches} 个回归示例按三位小数吻合，两项分类 AUC 接近讲义值。按讲义第 2.4 节，对齐以脚本输出为准，本报告用脚本的折均值口径。
+
+## 4. 分类实验
+
+### 4.1 分类总表
+
+下表每个指标单元格均为“基线 → 扫描最优”，超参数分别列明。
+
+{t('classification')}
+
+我从这张表里读出的是：RBF 调参有改善，但按 AUC 仍略低于线性核；多数类参考的 AUC 是 0.5。最优线性与 RBF 的 AUC 折间标准差分别为 {lin['sd']['auc']:.4f}、{rbf['sd']['auc']:.4f}，远大于两者的均值差 {lm['auc']-km['auc']:.4f}。
+
+### 4.2 扫描与过拟合
+
+线性核扫描 {len(c_keys)} 个 C（{'、'.join(c_keys)}），RBF 扫描同样的 C 与 {len(c['rbf'])//len(c_keys)} 个 gamma，包括 `scale`，共 {len(c['rbf'])} 组。
+
+{t('linear_scan')}
+
+{t('rbf_scan')}
+
+![RBF 验证与训练 AUC 网格](figures/rbf_grid.png)
+
+我从扫描表里读出的是：RBF 我选 C/gamma={c['best_rbf']}，它的验证 AUC {km['auc']:.4f} 在 {len(c['rbf'])} 组里最高，训练 AUC {km['train_auc']:.4f} 与验证只差 {km['train_auc']-km['auc']:.4f}；线性核选 C={c['best_linear']}，同样是验证 AUC 最高的一个。gamma 取 1 和 10 时训练 AUC 都到了 1.0000，C=1 下的验证 AUC 掉到 {c['rbf']['1/1']['mean']['auc']:.4f} 和 {huge['auc']:.4f}，与课件第 15 页描述的过拟合一致。[3]
+
+两个核对 C 的敏感程度不同。线性核 {len(c_keys)} 个 C 的验证 AUC 极差只有 {lin_span:.4f}，RBF 在 gamma=`scale` 下的极差是 {rbf_span:.4f}。线性核无论 C 取多少，边界都是 13 维空间里的一个超平面，训练 AUC 在 {min(lin_train):.4f}–{max(lin_train):.4f} 之间，与验证 AUC 的差距一直很小，模型没有多余的容量可供 C 调节，所以指标对 C 不敏感。RBF 的容量随 C 增大：固定 gamma=`scale`，C 从 10 增到 100，训练 AUC 从 {c['rbf']['10/scale']['mean']['train_auc']:.4f} 升至 {c['rbf']['100/scale']['mean']['train_auc']:.4f}，验证 AUC 从 {c['rbf']['10/scale']['mean']['auc']:.4f} 降至 {c['rbf']['100/scale']['mean']['auc']:.4f}，C 越大过拟合越重。[4]
+
+SVM 原始目标包含 $\frac12\lVert w\rVert^2+C\sum_i\xi_i$。增大 $C$ 会提高松弛损失的代价，并放宽对偶约束 $0\leq\alpha_i\leq C$ 的上界，让个别样本对边界产生更强影响；C 越小，对越界样本越宽容。讲义第 8 页“C 越小，越不能容忍样本越界”与这个方向相反，我按目标函数的方向解释扫描结果。线性核的 C 从 0.01 增到 100，验证 AUC 没有提高，为个别样本让步更多并没有换来更好的泛化。[1,3,4]
+
+RBF 的 $K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2)$ 随 gamma 增大变得更局部：训练点能被很好地区分，但新点与所有训练点的相似度都很小。C=1、gamma=10 时硬标签 AUC 为 {huge['hard_auc']:.4f}，默认阈值下所有样本被判为同一类。
+
+### 4.3 逐类指标与医学含义
+
+{t('per_class')}
+
+我从这张表里读出的是：两个最优 SVM 的负类召回率（{lm['negative_recall']:.4f}、{km['negative_recall']:.4f}）都高于正类召回率（{lm['recall']:.4f}、{km['recall']:.4f}），默认阈值下漏掉病人比误报健康人更常见。二分类的 accuracy 对两类相同，所以两行列出同一个值；负类 AUC 用反号分数计算，与正类相同。
+
+{t('clinical')}
+
+我从这张表里读出的是：两核敏感性相同，特异性只差 {abs(km['specificity']-lm['specificity']):.4f}；F1 的折间标准差（{lin['sd']['f1']:.4f}、{rbf['sd']['f1']:.4f}）是 AUC（{lin['sd']['auc']:.4f}、{rbf['sd']['auc']:.4f}）的两倍多，依赖阈值的指标在各折之间波动更大。
+
+![两个最优 SVM 的折外混淆矩阵](figures/confusion.png)
+
+图中以真实类别为行、预测类别为列，类别顺序均为 0、1。线性核的真阴性、假阳性、假阴性、真阳性分别为 {lin['confusion'][0][0]}、{lin['confusion'][0][1]}、{lin['confusion'][1][0]}、{lin['confusion'][1][1]} 例，RBF 分别为 {rbf['confusion'][0][0]}、{rbf['confusion'][0][1]}、{rbf['confusion'][1][0]}、{rbf['confusion'][1][1]} 例。敏感性是正类召回率 $TP/(TP+FN)$，特异性是负类召回率 $TN/(TN+FP)$，精确率则是预测阳性中的真阳性比例 $TP/(TP+FP)$。
+
+默认 C=1 时，线性核硬标签/连续分数 AUC 为 {c['linear']['1']['mean']['hard_auc']:.4f}/{c['linear']['1']['mean']['auc']:.4f}，RBF 为 {c['rbf']['1/scale']['mean']['hard_auc']:.4f}/{c['rbf']['1/scale']['mean']['auc']:.4f}。硬标签口径下两核的排序反了过来；硬标签 AUC 等于该阈值下敏感性与特异性的平均，丢掉了阈值以外的排序信息。
+
+## 5. 回归实验
+
+### 5.1 回归总表与均值基线
+
+{t('regression')}
+
+我从这张表里读出的是：岭回归优于这两种树的复杂度控制，最优岭相对训练均值基线的 R² 提高 {rm['r2']-r['naive']['mean']['r2']:.4f}，MAE 减少 {r['naive']['mean']['mae']-rm['mae']:.4f}。深度 3 在深度网格里已是最优，所以预剪枝一行的基线与最优相同。
+
+训练均值模型的测试 R² 为 {r['naive']['mean']['r2']:.4f}，略低于零。 $R^2=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y_{{test}})^2$ 的分母以测试折均值为中心，训练折均值与它有出入，常数预测的误差平方和就比分母大一点。讲义和官方脚本的参考行写的是零；我按折训练 `DummyRegressor` 得到实际值。
+
+### 5.2 预剪枝与后剪枝
+
+{t('depth_scan')}
+
+我从这张表里读出的是：验证 R² 在深度 {r['best_depth']} 最高，之后下降；训练 R² 随深度一直升到 {unlimited['mean']['train_r2']:.4f}。表中深度、叶数和叶内样本量均为五折训练树的平均，`singleton_fraction` 是单样本叶占叶节点总数的比例。树在每个深度的验证 R² 都低于岭回归的 {rm['r2']:.4f}，深度超过 4 以后差得更多。原因在叶内样本数：深度 3 时每个叶平均有 {d3['mean']['leaf_samples_mean']:.2f} 个训练样本，不限深度时只有 {unlimited['mean']['leaf_samples_mean']:.2f} 个，{unlimited['mean']['singleton_fraction']:.0%} 的叶只有 1 个样本。回归树用叶内均值作预测，叶里只有两三个病例时，这个均值基本是在记个别病例的标签，换到测试折就不准，验证 R² 降到 {unlimited['mean']['r2']:.4f}。
+
+{t('pruning')}
+
+剪枝候选来自 `cost_complexity_pruning_path`，每折只用自己的训练行和标签生成路径。预先给定路径位置 $q$，用 `round(q*(路径长度−1))` 取该折的 `ccp_alpha`；上表给出五折实际 alpha 的范围，同一个 q 在各折对应的 alpha 数值不同。如果先用全表标签生成路径，候选本身就用到了测试标签。
+
+![树的预剪枝与后剪枝扫描](figures/tree_scan.png)
+
+我从这张表里读出的是：后剪枝 q={r['best_pruned']} 的 R² 为 {post['mean']['r2']:.4f}，比完整树的 {unlimited['mean']['r2']:.4f} 高得多，平均叶数从 {unlimited['mean']['leaves']:.1f} 降到 {post['mean']['leaves']:.1f}，但低于预剪枝深度 {r['best_depth']} 的 {depth['mean']['r2']:.4f}。两种做法的区别是：预剪枝在生长时就限制深度，后剪枝先长成完整的树，再按代价复杂度自下而上裁掉子树。课件第 20 页说预剪枝可能剪得太早、错过后面才出现的增益；我的结果里预剪枝更好，这份数据不支持这个说法。[3]
+
+![后剪枝树的全表描述性拟合](figures/pruned_tree.png)
+
+{t('tree_nodes')}
+
+我从这张表里读出的是：前两层只用到 `thal`、`ca`、`oldpeak` 三个特征，根节点两侧的平均等级相差 {root_gap:.4f}。图是用选定的 q 在全表上重新拟合的，实际 alpha={tree_pipe.named_steps['model'].ccp_alpha:.6f}，只用来看结构，性能数值都来自折外预测。分裂条件的左支表示该特征不高于阈值，`value` 是节点内的平均 num。
+
+前两层里，根节点 `thal <= 4.5` 将正常灌注编码 3 与异常编码 6/7 分开，两侧平均等级分别为 {float(tree.value[tree.children_left[0]].ravel()[0]):.4f} 与 {float(tree.value[tree.children_right[0]].ravel()[0]):.4f}。正常灌注分支随后以 `ca <= 0.5` 区分 0 与至少 1 条显影血管；异常灌注分支以 `oldpeak <= 0.7` 区分较低与较高的运动后 ST 压低。树在根部就用到了额外检查的结果。
+
+### 5.3 岭回归、系数与稀疏性
+
+{t('ridge_scan')}
+
+{t('coefficients')}
+
+我从这两张表里读出的是：alpha 从 0 到 100 时验证 R² 只在 {min(ridge_flat):.4f}–{max(ridge_flat):.4f} 之间变化，到 1000 才降到 {r['ridge']['1000']['mean']['r2']:.4f}；13 个系数中绝对值最大的是 `{FEATURES[int(np.argmax(np.abs(r['full_coefficients'])))]}`。全表系数在标准化后的特征空间比较，折间 SD 来自五次训练。最优 alpha={r['best_ridge']} 相对 alpha=0 的 R² 只提高 {rm['r2']-r['ridge']['0']['mean']['r2']:.4f}。每折约 240 个训练样本、只有 13 个特征，正则化在这个规模上作用很小。
+
+`ca`、`thal`、`oldpeak`、`cp` 的正系数较大，`thalach` 为负：灌注越差、ST 改变越明显、运动心率越低，预测等级越高。年龄的系数为负，这是控制了其他特征之后的结果。线性 SVM 的标准化权重也集中在 `thal`、`ca`、`cp` 等列，两条任务线用到的是同一批特征。
+
+课件将正则强度记为 $\lambda$，代码使用 `alpha`。对 Ridge 的平方误差和目标二者可直接对应；scikit-learn 的 Lasso 则在平方损失前带有 $1/(2n)$，因此同一个 alpha 数值在两种模型里的惩罚强度不同。
+
+![岭回归扫描和系数](figures/ridge.png)
+
+为检验课件第 27–28 页关于系数的论断，另做 Lasso 对照。[3]
+
+{t('lasso')}
+
+我从这张表里读出的是：在这组 alpha 上，岭回归没有产生精确为零的系数，Lasso 则会。课件说“岭系数永不为零”，更准确的说法是 $L_2$ 惩罚通常不会主动产生稀疏解，而 $L_1$ 的非光滑几何可以导致精确零。Lasso alpha=1 时五折全部系数为零，R² 为 {r['lasso']['1']['mean']['r2']:.4f}，与训练均值模型相同。
+
+{t('correlation_pairs')}
+
+![特征相关矩阵](figures/correlations.png)
+
+我从这张表里读出的是：最强的一组 Pearson 相关为 {top[0]['a']} 与 {top[0]['b']}，r={top[0]['r']:.4f}，属于中等相关，没有几乎重复的特征。课件说岭回归适合特征高度相关的情形，这份数据用不上这个优势，与 alpha 扫描几乎是平的相符。Lasso 在 alpha=0.1 时各折选中的特征略有不同，只在部分折里非零的是 {lasso_unstable}，它的岭系数本来就小；课件说的“相关特征中随机留下一个”在这份相关性不强的数据上没有出现。
+
+### 5.4 指标逆序与大误差
+
+{t('errors')}
+
+我从这张表里读出的是：深度 3 与 4 给出一处逆序：R² 分别为 {d3['mean']['r2']:.4f}/{d4['mean']['r2']:.4f}，MAE 为 {d3['mean']['mae']:.4f}/{d4['mean']['mae']:.4f}。深度 3 的平方误差更小，深度 4 的平均绝对误差更小。对深度 3，误差大于 1 的 {d3['large_errors']['count']} 个病例贡献了 {d3['large_errors']['squared_share']:.2%} 的平方误差，在绝对误差里只占 {d3['large_errors']['absolute_share']:.2%}，这解释了少数大偏差为何能改变排序。讲义举的例子是深度 3 和 5；在种子 42 和折均值口径下这两个深度没有逆序，第 6.5 节用拼全表、树种子 0 的口径复现了讲义这组数字。
+
+我以 R² 为主指标，理由是把 4 级病人估成 0 级比估错一级严重得多，平方误差对这种大偏差罚得更重。只看深度网格，按 MAE 最优的树变为深度 {min(r['depths'], key=lambda k:r['depths'][k]['mean']['mae'])}；在全部候选里，按 R² 最优为 {by_r2[0]}，按 MAE 最优为 {by_mae[0]}。指标逆序改变了树之间的排序，没有改变全部候选中的最优模型。完整两套排序见 [`results/rankings.md`](results/rankings.md)。
+
+## 6. 四项消融与对照
+
+### 6.1 去除检查后才能获得的特征
+
+{t('features')}
+
+我从这张表里读出的是：去掉 `ca`、`thal` 后，固定 RBF 的 AUC 从 {c['rbf']['1/scale']['mean']['auc']:.4f} 降到 {a['removed']['rbf_fixed']['mean']['auc']:.4f}，固定岭的 R² 从 {r['ridge']['1']['mean']['r2']:.4f} 降到 {a['removed']['ridge_fixed']['mean']['r2']:.4f}，而深度 3 的树从 {d3['mean']['r2']:.4f} 升到 {a['removed']['tree_fixed']['mean']['r2']:.4f}。消融时各模型超参数保持不变，固定基线和扫描最优各做一组。
+
+三类模型的变化方向不一致：SVM 和岭回归变差，树变好。我的解释是这两列信息量大，线性模型能稳定利用；树在这两列上做贪心分裂后叶子变小，过拟合的损失超过了信息的收益。这个解释还需要单列消融来验证。
+
+预测任务该不该用这两列，要看模型用在什么时候。`ca` 来自造影，如果模型的用途是决定要不要做造影，就不该用它；`thal` 来自核素灌注检查，做过这项检查的病人才有。全特征成绩适合与课程基线比较，去掉两列后的成绩更接近造影前初筛的情形。
+
+### 6.2 标准化与 C 漂移
+
+{t('scaling')}
+
+![标准化对 C 扫描的影响](figures/scaling.png)
+
+我从这张表里读出的是：线性核的最优 C 从标准化时的 {c['best_linear']} 漂移到未标准化时的 {a['raw_best']['linear']}；RBF 在固定 gamma=`scale` 的 C 扫描中，标准化最优 C 为 {scaled_rbf_c}，未标准化最优为 {a['raw_best']['rbf']}，{raw_rbf_edge}。RBF 未标准化的最高 AUC 为 {raw_rbf[a['raw_best']['rbf']]['mean']['auc']:.4f}，仍低于标准化后的 {c['rbf'][scaled_rbf_c+'/scale']['mean']['auc']:.4f}。
+
+SVM 的内积、欧氏距离与权重惩罚都受各列量纲影响；`gamma=scale` 只调整一个全局尺度，代替不了逐特征标准化。决策树按单列阈值分裂，单调的尺度变换不改变样本排序和可选分割，所以树不需要标准化。
+
+### 6.3 单次划分的不稳定性
+
+采用同一深度 3、同一树种子 42，仅改变 80/20 划分种子 0–9。讲义没有规定是否分层，这里两种都做：一组按二值标签分层，一组完全随机。各次测试集均为 61 人，指标是该次测试集值。
+
+{t('splits')}
+
+{t('split_summary')}
+
+我从这两张表里读出的是：只改变划分，分层时 R² 就在 {split_r2.min():.4f}–{split_r2.max():.4f} 之间变化，标准差为 {split_r2.std():.4f}；不分层时范围扩大到 {plain_r2.min():.4f}–{plain_r2.max():.4f}，标准差为 {plain_r2.std():.4f}，最差的一次还不如常数预测。固定五折均值为 {d3['mean']['r2']:.4f}，其五个单折也在 {min(z['r2'] for z in d3['folds']):.4f}–{max(z['r2'] for z in d3['folds']):.4f} 之间。分层只控制了有无病变的比例，没有控制 0–4 各等级的构成，所以波动减小了但没有消除。单次 80/20 划分的结果波动这么大，不足以给模型排名。
+
+### 6.4 二次特征与容量
+
+`PolynomialFeatures(2, include_bias=False)` 从 13 列生成 104 列，流程为折内填补、原特征标准化、多项式展开、展开列再标准化、岭回归。104 是生成的列数，其中二值变量的平方与原列线性相关，实际独立的列更少。
+
+{t('capacity')}
+
+![划分敏感性与二次特征](figures/controls.png)
+
+我从这张表里读出的是：在更强的正则化网格中，二次模型最优 alpha={a['best_polynomial']}，R² 为 {poly['r2']:.4f}，仍低于一次岭的 {rm['r2']:.4f}，训练 R² 为 {poly['train_r2']:.4f}。在这份数据上增加容量是有害的，和树越深越差是同一类问题：样本只有 {s['data']['n']} 个，多出来的容量拟合的是训练折里的噪声。
+
+### 6.5 补充对照：树种子与讲义示例数字的口径
+
+这一节在四项必做之外，考察两个问题：树的随机种子对结论的影响，以及讲义示例数字的来源。
+
+第一，固定五折不变，只把回归树自身的 `random_state` 从 0 换到 9。scikit-learn 在多个候选分裂的增益相同时按随机顺序取其一，所以同一份数据、同一深度也可能长出不同的树。
+
+{t('tree_seeds')}
+
+我从这张表里读出的是：深度 3 的 R² 在 {seed_r2[3].min():.4f}–{seed_r2[3].max():.4f} 之间，深度 5 在 {seed_r2[5].min():.4f}–{seed_r2[5].max():.4f} 之间，越深的树对种子越敏感。10 个种子中有 {d3_wins} 个在这三个深度里以深度 3 的 R² 最高，所以第 5 节“深度 3 最优”不依赖种子 42。种子影响的主要是具体数值：深度 5 的 R² 可以相差 {seed_r2[5].max()-seed_r2[5].min():.4f}，第 5.4 节的逆序发生在哪两个深度之间也随种子改变。树不如岭回归的结论不变，表中最高的 R² 只有 {max(v.max() for v in seed_r2.values()):.4f}，远低于岭回归的 {rm['r2']:.4f}。
+
+第二，讲义正文的示例数字与课程脚本的输出不一致。讲义第 2.2 节提到可以用 `cross_val_predict` 拼出全表预测，于是检验这样一个口径：把五折的折外预测拼成 303 行后只算一次指标，树种子取 0。
+
+{t('handout')}
+
+我从这张表里读出的是：在这个口径下（树种子为 0 或不涉及树的各行），{len(handout_match)} 个数字与讲义示例的差值都不超过 {handout_gap:.4f}，而折均值口径（树种子 42）最多相差 {handout_fold_gap:.4f}。其中 {handout_rounded_matches} 个回归示例按三位小数吻合；两项分类 AUC 分别为 {handout_auc[0]['pooled']:.7f}、{handout_auc[1]['pooled']:.7f}，按三位小数是 {handout_auc[0]['pooled']:.3f}、{handout_auc[1]['pooled']:.3f}，与讲义的 {handout_auc[0]['handout']:.3f}、{handout_auc[1]['handout']:.3f} 差在末位。汇总方式和树种子能解释大部分差异；这是由数字吻合作出的推断，没有向课程方确认。拼全表计算 AUC 时会把不同折模型的分数放在一起排序，折均值只在各折内排序；按讲义第 2.4 节，对齐以脚本输出为准，主结果用折均值。
+
+## 7. 讨论题
+
+### 7.1 线性核与 RBF 核
+
+{discussions[0]}
+
+### 7.2 两条任务线的一致性
+
+{discussions[1]}
+
+### 7.3 回归作为分类器
+
+{t('transfer')}
+
+我从这张表里读出的是：岭回归作为连续分数的 AUC 与两种 SVM 接近，而它的 accuracy 和 F1 随阈值从 0.3 到 1.0 变化很大；树的 AUC 为 {tree_transfer_auc:.4f}，比岭回归低 {transferred['0.5']['auc']-tree_transfer_auc:.4f}。
+
+{discussions[2]}
+
+三题另存于 [`analysis.md`](analysis.md)，内容与本节相同。
+
+## 8. 实验日志
+
+1. **RBF 核没有比线性核好**。我原以为非线性核至少不会更差。默认线性/RBF 的连续 AUC 为 {c['linear']['1']['mean']['auc']:.4f}/{c['rbf']['1/scale']['mean']['auc']:.4f}，按硬标签算则是 {c['linear']['1']['mean']['hard_auc']:.4f}/{c['rbf']['1/scale']['mean']['hard_auc']:.4f}，排序相反。假设是硬标签把排序指标变成了阈值指标。验证：在同一批预测上分别计算两种 AUC，并用正负样本成对比较的公式另算了一遍连续 AUC，两者一致。
+2. **去掉两列特征后回归树变好**。固定树 R² 从 {d3['mean']['r2']:.4f} 升到 {a['removed']['tree_fixed']['mean']['r2']:.4f}，固定岭从 {r['ridge']['1']['mean']['r2']:.4f} 降到 {a['removed']['ridge_fixed']['mean']['r2']:.4f}。假设是这两列让贪心分裂在小叶上过拟合，抵消了它们带来的信息。验证：冻结超参数的删列实验确认了变化方向，深度扫描显示叶内样本变少时验证 R² 下降；具体是哪一列、哪次分裂起作用，还需要单列消融。
+3. **R² 高的树 MAE 更差**。深度 3/4 的 R² 为 {d3['mean']['r2']:.4f}/{d4['mean']['r2']:.4f}，MAE 为 {d3['mean']['mae']:.4f}/{d4['mean']['mae']:.4f}。假设是平方损失对少数大误差赋予更高权重。验证：从保存的折外预测统计误差大于 1 的人数及其在平方误差、绝对误差中的份额，见第 5.4 节。
+4. **常数参考线的测试 R² 为负**。实际值 {r['naive']['mean']['r2']:.4f} 与讲义的零不同。假设是测试折与训练折的均值不一致。验证：逐折用训练均值预测并重算测试 R²；系数全为零的 Lasso 得到同一结果。
+5. **只换树的随机种子，结果就变了**。固定五折下，深度 5 的 R² 在种子 42 时为 {d5_r2:.4f}，种子 0 时为 {by_seed[0][5]['r2']:.4f}；深度 3 最优在 10 个种子中出现 {d3_wins} 次。我原本以为数据和划分确定后树是唯一的。假设是增益相同的候选分裂被随机取其一，浅层的不同选择会改变整棵子树。验证：第 6.5 节的种子扫描确认了波动；要确认原因是并列分裂，还需逐节点比较分裂增益。
+6. **讲义示例数字与课程脚本对不上**。线性核 AUC 讲义写 0.905，脚本和我的实现都是 {c['linear']['1']['mean']['auc']:.4f}。假设是汇总口径不同。验证：把折外预测拼成全表再算一次指标，得到 {a['handout'][0]['pooled']:.4f}；配合树种子 0，{handout_rounded_matches} 个回归示例按三位小数吻合，见第 6.5 节。
+
+## 9. 复现方式与局限
+
+推荐 Python {s['environment']['python']}，精确依赖版本见 `requirements.txt`。在 `assignment4/` 目录下执行：
+
+```text
+python -m pip install -r requirements.txt
+python main.py --data-dir ../../assignment4-data
+python -m unittest -v test_experiments.py
+```
+
+`classify.py`、`regress.py`、`ablations.py` 分别实现分类、回归、消融，`common.py` 负责协议，`figures.py` 与 `reporting.py` 生成所有表、图、报告和三题简答。不传 `--data-dir` 时，程序会在仓库旁和作业目录旁查找 `assignment4-data/`。`--render-only` 只从已保存的结果重建文档，不重新训练。
+
+原始 CSV、固定划分和官方脚本放在仓库外的 `assignment4-data/`，它们的 SHA-256 记录在 `results/summary.json`。所有表和图都由 `main.py` 生成；图中用英文标签，避免不同系统的中文字体差异。
+
+最容易出错的两步是 AUC 的口径和预处理的位置：用 `predict` 的硬标签算 AUC，或者先在全表上标准化再分折，程序都不会报错。这两处我用测试来查，一项测试用正负样本成对比较的公式重算连续分数 AUC，另一项检查填补和标准化的统计量只来自训练折。
+
+局限：没有独立的外部验证集；数据来自单中心的历史队列，高等级样本少；类别特征按数值处理，回归假设等级等距。如果再做一个实验，我会在新的独立数据上固定参数与阈值，检验去掉造影信息后筛查性能还剩多少。
+
+## 10. AI 使用声明
+
+使用的工具：OpenAI Codex、Claude Code、Antigravity。
+
+用于哪些环节：Codex 用于阅读作业要求和参考脚本、编写实验代码、运行与调试、生成图表和报告初稿、核对指标。Claude Code 用于 2026-11-15 的独立复跑审查，并补充了 C=100、不分层划分、树种子和讲义口径四项对照及相应的文字和测试。Antigravity 用于 2026-11-16 的核验：执行复现命令、解释报告和图表的核对点、整理我的核验记录。代码和报告初稿由 AI 生成，实验数字全部来自本机运行。
+
+AI 出错的例子：初版代码保存结果时没有处理 NumPy `int64`，训练结束后报 `TypeError: Object of type int64 is not JSON serializable`，改为显式转换 NumPy 标量后重跑通过。另一处是 AI 把第 6.5 节的结论写成该口径下讲义数字“都能得到”，复核时发现两项分类 AUC 按三位小数是 {handout_auc[0]['pooled']:.3f}、{handout_auc[1]['pooled']:.3f}，与讲义的 {handout_auc[0]['handout']:.3f}、{handout_auc[1]['handout']:.3f} 差在末位，于是改成现在的说法，并补了逐项重算指标的测试。这两处都是在调试和工具复核中发现的，我没有先于工具发现 AI 的错误，所以下面说明我是如何验证代码和数字的。
+
+我的验证：运行 `test_experiments.py`，12 项测试通过；对照 `results/baseline-verify.txt`、`results/baseline.json`、`results/mine.json`，确认 {len(s['baseline'])} 项基线差值都在 0.01 以内，最大为 {max(abs(row['difference']) for row in s['baseline']):.2e}；对照 `results/summary.json` 和生成表核对了报告里的关键数字；看了 `common.py` 中只在训练折上拟合的调用位置；逐张检查了 9 张图的坐标方向、参数范围和趋势与正文一致。测试覆盖折的覆盖与隔离、按折预处理、连续分数 AUC 的独立计算、由保存的预测重算指标，以及分层与不分层各 10 次划分和 30 组树种子组合的重新拟合。
+
+## 参考资料
+
+1. 课程作业说明：《医学数据的分类与回归：同一张表上的两种提问（Assignment 4）》，2026-11-11，重点为 §2.4、§4.2–4.6、§7–8。
+2. 课程提供的 `assignment4-data/README.md`、`splits.json`、`baselines.py`；数据来源为 [UCI Heart Disease, dataset 45](https://archive.ics.uci.edu/dataset/45/heart+disease)，Detrano 等，1988，课程注明 CC BY 4.0。我的实现沿用其固定划分、参数、预处理和指标口径。
+3. 第 12 章课件 `ch-12.pdf`，第 10、15、20、27、28 页。
+4. scikit-learn {s['environment']['packages']['scikit-learn']}：[SVC 文档](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html)、[Ridge 文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html)、[Lasso 文档](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Lasso.html)、[树剪枝文档](https://scikit-learn.org/stable/auto_examples/tree/plot_cost_complexity_pruning.html)。
+5. 与 OpenAI Codex、Claude Code、Antigravity 的对话，用途见第 10 节。
+'''
+    write_md(ROOT/'report.md', report)
