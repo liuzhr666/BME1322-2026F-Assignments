@@ -353,7 +353,7 @@ RBF 的 $K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2)$ 随 gamma 增大变得更局�
 
 我从这张表里读出的是：深度 3 与 4 给出一处逆序：R² 分别为 {d3['mean']['r2']:.4f}/{d4['mean']['r2']:.4f}，MAE 为 {d3['mean']['mae']:.4f}/{d4['mean']['mae']:.4f}。深度 3 的平方误差更小，深度 4 的平均绝对误差更小。对深度 3，误差大于 1 的 {d3['large_errors']['count']} 个病例贡献了 {d3['large_errors']['squared_share']:.2%} 的平方误差，在绝对误差里只占 {d3['large_errors']['absolute_share']:.2%}，这解释了少数大偏差为何能改变排序。讲义举的例子是深度 3 和 5；在种子 42 和折均值口径下这两个深度没有逆序，第 6.5 节用拼全表、树种子 0 的口径复现了讲义这组数字。
 
-我以 R² 为主指标，理由是把 4 级病人估成 0 级比估错一级严重得多，平方误差对这种大偏差罚得更重。只看深度网格，按 MAE 最优的树变为深度 {min(r['depths'], key=lambda k:r['depths'][k]['mean']['mae'])}；在全部候选里，按 R² 最优为 {by_r2[0]}，按 MAE 最优为 {by_mae[0]}。指标逆序改变了树之间的排序，没有改变全部候选中的最优模型。完整两套排序见 [`results/rankings.md`](results/rankings.md)。
+我以 R² 为主指标，理由是把 4 级病人估成 0 级比估错一级严重得多，平方误差对这种大偏差罚得更重。只看深度网格，按 MAE 最优的树变为深度 {min(r['depths'], key=lambda k:r['depths'][k]['mean']['mae'])}；在主实验的岭回归与回归树候选里，按 R² 最优为 {by_r2[0]}，按 MAE 最优为 {by_mae[0]}。指标逆序改变了树之间的排序，没有改变这组候选中的最优模型。完整两套排序见 [`results/rankings.md`](results/rankings.md)。第 5.3 节的 Lasso 对照不在这套排序里，它在 alpha=0.01 时 R² 为 {r['lasso']['0.01']['mean']['r2']:.4f}、MAE 为 {r['lasso']['0.01']['mean']['mae']:.4f}，比最优岭回归的 R² 高 {round(r['lasso']['0.01']['mean']['r2'],4)-round(ranked[by_r2[0]]['mean']['r2'],4):.4f}、MAE 低 {round(ranked[by_mae[0]]['mean']['mae'],4)-round(r['lasso']['0.01']['mean']['mae'],4):.4f}，差距很小，我视为持平。
 
 ## 6. 四项消融与对照
 
