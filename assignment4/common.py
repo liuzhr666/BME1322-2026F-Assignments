@@ -128,7 +128,12 @@ def evaluate(X, y, cv, estimator, task, factory=None):
     else:
         errors = np.abs(pred-y)
         large = errors > 1
+        # Split each fold's 1-R2 = SSE/SST by error size, then average over folds like R2 itself.
+        parts = [(np.sum(errors[test][large[test]]**2)/np.sum((y[test]-y[test].mean())**2),
+                  np.sum(errors[test][~large[test]]**2)/np.sum((y[test]-y[test].mean())**2)) for _, test in cv]
         result['large_errors'] = dict(count=int(large.sum()),
+                                     large_part=float(np.mean([p[0] for p in parts])),
+                                     small_part=float(np.mean([p[1] for p in parts])),
                                      squared_share=float(np.sum(errors[large]**2)/np.sum(errors**2)),
                                      absolute_share=float(errors[large].sum()/errors.sum()),
                                      worst_row=int(errors.argmax()), max_error=float(errors.max()))

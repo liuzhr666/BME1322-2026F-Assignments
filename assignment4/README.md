@@ -26,7 +26,7 @@ python -m unittest -v test_experiments.py
 | --- | --- |
 | `classify.py` | Task A：线性核与 RBF 核 SVM 的扫描 |
 | `regress.py` | Task B：回归树的预剪枝与后剪枝、岭回归、Lasso 对照 |
-| `ablations.py` | 四项消融，以及树种子和讲义口径两项补充对照 |
+| `ablations.py` | 四项消融（含 `ca`、`thal` 的单列消融），以及树种子和讲义口径两项补充对照 |
 | `common.py` | 数据读取、固定五折、折内预处理和指标计算 |
 | `figures.py`、`reporting.py` | 生成图、表、报告和三题简答 |
 | `test_experiments.py` | 12 项测试 |

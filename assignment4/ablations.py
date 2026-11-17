@@ -6,7 +6,7 @@ from sklearn.metrics import mean_absolute_error, r2_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 
 from classify import C_VALUES, svm
-from common import SEED, best, classification_metrics, evaluate, pipeline, regression_metrics
+from common import FEATURES, SEED, best, classification_metrics, evaluate, pipeline, regression_metrics
 from regress import tree
 
 
@@ -63,6 +63,10 @@ def run(X, y, cv, cls, reg):
     }
     removed = {name: evaluate(X[:, :-2], binary if task == 'cls' else y, cv, pipe, task)
                for name, (pipe, task) in configs.items()}
+    # Which of the two columns moves the tree? Same folds and frozen hyperparameters, one column out at a time.
+    removed_single = {FEATURES[col]: dict(tree=evaluate(np.delete(X, col, axis=1), y, cv, tree(3), 'reg'),
+                                          ridge=evaluate(np.delete(X, col, axis=1), y, cv, pipeline(Ridge(alpha=1)), 'reg'))
+                      for col in [len(FEATURES)-2, len(FEATURES)-1]}
     raw = {}
     for kernel in ['linear', 'rbf']:
         print(f'  unscaled {kernel} C scan', flush=True)
@@ -94,7 +98,7 @@ def run(X, y, cv, cls, reg):
             rows = [classification_metrics(binary[test], (scores[test] > threshold).astype(int), scores[test])
                     for _, test in cv]
             transfer[name][str(threshold)] = {k: float(np.mean([row[k] for row in rows])) for k in rows[0]}
-    return dict(removed=removed, raw=raw,
+    return dict(removed=removed, removed_single=removed_single, raw=raw,
                 raw_best={k: best(v, 'auc') for k, v in raw.items()},
                 random_splits=random_splits, plain_splits=plain_splits, tree_seeds=tree_seeds,
                 handout=handout, polynomial=poly, best_polynomial=best(poly, 'r2'), transfer=transfer)
