@@ -7,6 +7,7 @@ All outputs go beside this script, independent of the current working directory.
 import argparse
 import importlib.metadata
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -20,8 +21,9 @@ from common import CLS_METRICS, FEATURES, REG_METRICS, ROOT, find_data, hash_fil
 
 
 def verify_baselines(data_dir, cls, reg):
+    child_env = {**os.environ, 'PYTHONIOENCODING': 'utf-8'}
     proc = subprocess.run([sys.executable, str(data_dir/'baselines.py'), '--json'],
-                          cwd=data_dir, capture_output=True, text=True, encoding='utf-8', check=True)
+                          cwd=data_dir, env=child_env, capture_output=True, text=True, encoding='utf-8', check=True)
     start = proc.stdout.rfind('\n{\n')
     if start < 0:
         raise ValueError('Cannot locate JSON object in baseline stdout')
@@ -40,7 +42,7 @@ def verify_baselines(data_dir, cls, reg):
     write_json(ROOT/'results/mine.json', mine)
     write_json(ROOT/'results/baseline.json', reference)
     check = subprocess.run([sys.executable, str(data_dir/'baselines.py'), '--verify', str(ROOT/'results/mine.json')],
-                           cwd=data_dir, capture_output=True, text=True, encoding='utf-8', check=True)
+                           cwd=data_dir, env=child_env, capture_output=True, text=True, encoding='utf-8', check=True)
     (ROOT/'results/baseline-verify.txt').write_text(check.stdout, encoding='utf-8')
     return rows
 

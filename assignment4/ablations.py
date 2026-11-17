@@ -63,6 +63,11 @@ def run(X, y, cv, cls, reg):
     }
     removed = {name: evaluate(X[:, :-2], binary if task == 'cls' else y, cv, pipe, task)
                for name, (pipe, task) in configs.items()}
+    # On these standardized, nonconstant features, full-data gamma='scale' is 1/p in every training fold.
+    full_gamma = 1 / X.shape[1]
+    fixed_gamma = dict(gamma=full_gamma,
+                       full=evaluate(X, binary, cv, svm('rbf', C=1, gamma=full_gamma), 'cls'),
+                       removed=evaluate(X[:, :-2], binary, cv, svm('rbf', C=1, gamma=full_gamma), 'cls'))
     # Which of the two columns moves the tree? Same folds and frozen hyperparameters, one column out at a time.
     removed_single = {FEATURES[col]: dict(tree=evaluate(np.delete(X, col, axis=1), y, cv, tree(3), 'reg'),
                                           ridge=evaluate(np.delete(X, col, axis=1), y, cv, pipeline(Ridge(alpha=1)), 'reg'))
@@ -98,7 +103,7 @@ def run(X, y, cv, cls, reg):
             rows = [classification_metrics(binary[test], (scores[test] > threshold).astype(int), scores[test])
                     for _, test in cv]
             transfer[name][str(threshold)] = {k: float(np.mean([row[k] for row in rows])) for k in rows[0]}
-    return dict(removed=removed, removed_single=removed_single, raw=raw,
+    return dict(removed=removed, removed_single=removed_single, fixed_gamma=fixed_gamma, raw=raw,
                 raw_best={k: best(v, 'auc') for k, v in raw.items()},
                 random_splits=random_splits, plain_splits=plain_splits, tree_seeds=tree_seeds,
                 handout=handout, polynomial=poly, best_polynomial=best(poly, 'r2'), transfer=transfer)

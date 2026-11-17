@@ -1,7 +1,10 @@
 """Protocol checks independent of the experimental table-building code."""
 
 import json
+import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
@@ -10,8 +13,11 @@ from markdown_it import MarkdownIt
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import confusion_matrix, mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeRegressor
 
+from main import verify_baselines
 from common import CLS_METRICS, REG_METRICS, ROOT, evaluate, find_data, load_data, pipeline
 from regress import pruning_factory
 
@@ -72,6 +78,29 @@ class ExperimentTests(unittest.TestCase):
             self.assertEqual(row['reference'], reference[model][metric])
             self.assertAlmostEqual(row['difference'], row['mine']-row['reference'], places=12)
             self.assertLessEqual(abs(row['difference']), 0.01)
+
+    def test_official_baseline_under_non_utf8_parent(self):
+        with TemporaryDirectory() as tmp, patch('main.ROOT', Path(tmp)), patch.dict(os.environ, PYTHONIOENCODING='gbk'):
+            rows = verify_baselines(find_data(), self.summary['classification'], self.summary['regression'])
+            self.assertEqual(rows, self.summary['baseline'])
+            log = (Path(tmp)/'results/baseline-verify.txt').read_text(encoding='utf-8')
+            self.assertIn('全部在容差内', log)
+
+    def test_feature_ablation_keeps_numeric_gamma_on_both_feature_sets(self):
+        fixed = self.summary['ablations']['fixed_gamma']
+        X = self.df.drop(columns='num')
+        gamma = 1 / X.shape[1]
+        self.assertEqual(fixed['gamma'], gamma)
+        for train, test in self.cv:
+            for key, columns in [('full', X), ('removed', X.drop(columns=['ca', 'thal']))]:
+                imputer, scaler = SimpleImputer(strategy='median'), StandardScaler()
+                train_x = scaler.fit_transform(imputer.fit_transform(columns.iloc[train]))
+                test_x = scaler.transform(imputer.transform(columns.iloc[test]))
+                if key == 'full':
+                    self.assertAlmostEqual(1 / (train_x.shape[1] * train_x.var()), gamma)
+                model = SVC(C=1, kernel='rbf', gamma=gamma).fit(train_x, self.binary[train])
+                np.testing.assert_allclose(np.asarray(fixed[key]['score'])[test], model.decision_function(test_x),
+                                           rtol=0, atol=1e-12)
 
     def test_saved_predictions_recompute_all_fold_metrics(self):
         count = 0
