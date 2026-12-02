@@ -1,0 +1,9 @@
+# Section 2.5: separate Linux x86_64 / Python 3.12 CPU environment.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.9.1+cpu
+torchvision==0.24.1+cpu
+numpy==2.5.4
+scikit-learn==1.9.1
+Pillow==13.0.0
+scipy==1.18.1
+psutil==7.2.2

@@ -1,0 +1,7 @@
+*.npz
+*.pdf
+*.zip
+runs/
+log.csv
+__pycache__/
+*.pyc
