@@ -207,7 +207,7 @@
   ],
   "split": "test",
   "inference_device": "CPU float64",
-  "images_per_second": 437.5490812553435,
+  "images_per_second": 450.71650989054575,
   "val_nll_raw": 0.6381354686830109,
   "val_nll_scaled": 0.6002362087251198
 }

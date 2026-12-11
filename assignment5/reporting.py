@@ -9,11 +9,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
+from scipy.special import softmax
+from sklearn.metrics import f1_score, roc_auc_score
 
 from ablations import experiments
-from data import ROOT, CLASSES, split_arrays
+from data import ROOT, CLASSES, split_arrays, tensors
 from explain import MODEL_LABELS, figures as explain_figures
-from infer import risk, measure
+from infer import ece, logits, measure, restore, risk
 
 NAMES = ("mlp","cnn","vit")
 
@@ -133,7 +135,8 @@ def generate(data):
          "## 数据、模型与训练",
          "我使用 DermaMNIST 官方划分，在训练集上做随机缩放裁剪、水平和垂直翻转及 ColorJitter；验证和测试只按训练集给定的 RGB 均值与标准差归一化。三种模型均从随机权重开始，使用 AdamW（学习率 0.001，权重衰减 0.05），批大小 128，训练 40 轮；前三轮按步预热，此后余弦衰减，标签平滑为 0.1。我固定 Python、NumPy、PyTorch 种子和四个数据加载进程，开启确定性 cuDNN，在 GPU 上使用自动混合精度。每轮结束后只在验证集计算 macro-F1，取首次达到最高值的检查点。",
          "MLP 将输入展平，接两层 256 单元的全连接、BN 和 ReLU。CNN 用 48、96、192 个通道的三段卷积，每段两个 3×3 卷积，前两段下采样，最后对 7×7 特征图做全局平均池化。ViT 用 4×4 patch、128 维嵌入、4 层 4 头注意力、两倍宽的前馈层，以 CLS 做分类。三组使用同一学习率。吞吐以独立推理进程中的 CPU 双精度前向计时。",
-         "将发布包中的 assignment5-data 放在仓库根目录，在 assignment5 目录运行 `python main.py --stage all`。脚本也会查找仓库旁的同名数据目录。已有完整检查点时，`python main.py --stage infer` 重建预测，`python main.py --stage report` 重建图表和正文。",
+         "将发布包中的 `assignment5-data` 放在仓库根目录或仓库旁。以下命令均在 `assignment5` 目录运行：",
+         "- **主实验和消融**：按 `requirements.txt` 配置环境，运行 `python main.py --stage all`，生成预测、图表和报告。已有完整检查点时，`python main.py --stage infer` 重建预测，`python main.py --stage report` 重建图表和正文。\n- **讲义 §2.5 的 CPU 复现**：在独立的 Linux x86_64 / Python 3.12 环境运行 `python -m pip install -r requirements-reference.txt`，再运行 `python check_reference.py`，重跑三个模型的三个种子，生成 `reference_cpu.json`。`--stage all` 读取这份结果，不会重跑 CPU 对照。",
          table(["模型","参数量","每轮秒数（三种子均值）","总秒数（三种子均值）","训练内存峰值（三种子最大，MiB）"],[
              [MODEL_LABELS[model],meta[model+"_s0"]["params"],f"{np.mean([logs[f'{model}_s{s}']['seconds'].mean() for s in range(3)]):.2f}",
               f"{np.mean([meta[f'{model}_s{s}']['seconds'] for s in range(3)]):.1f}",
@@ -148,7 +151,7 @@ def generate(data):
         cpu=read(ref_file)
         e=cpu["environment"]; pkg=e["packages"]
         out.extend(["### 发布包版本下的 CPU 复现",
-                    f'我用自己的训练和推理代码在同一环境跑齐九组。Python {e["python"]}，PyTorch {pkg["torch"]}，torchvision {pkg["torchvision"]}，NumPy {pkg["numpy"]}，scikit-learn {pkg["scikit-learn"]}，Pillow {pkg["pillow"]}。每次训练用 {e["cpu_threads"]} 个计算线程和 {e["workers"]} 个数据加载进程，按验证集选检查点。在独立的 Python 3.12 环境运行 `python -m pip install -r requirements-reference.txt`，再运行 `python check_reference.py` 可重建 [复现结果](reference_cpu.json)。'])
+                    f'我用自己的训练和推理代码在 CPU 上跑齐九组，用于讲义 §2.5 的核对。Python {e["python"]}，PyTorch {pkg["torch"]}，torchvision {pkg["torchvision"]}，NumPy {pkg["numpy"]}，scikit-learn {pkg["scikit-learn"]}，Pillow {pkg["pillow"]}。每次训练用 {e["cpu_threads"]} 个计算线程和 {e["workers"]} 个数据加载进程，按验证集选检查点。[逐种子结果](reference_cpu.json)单独保存。'])
         outside=[]
         for model in NAMES:
             rr=[]
@@ -173,9 +176,26 @@ def generate(data):
             if not ok:failures.append(n)
             rr.append([s,nums(a),nums(b),nums(a-b),"通过" if ok else "超差"])
         out.extend([f"**{MODEL_LABELS[model]}**",table(["种子","实测","参考","差值","判定"],rr)])
-    out.append("9 组均通过逐种子核对。" if not failures else "超差组："+ "、".join(failures)+"。表中保留按验证集选取的检查点在测试集上的原始结果。")
+    out.append(f"主实验有 {9-len(failures)}/9 组同时满足两项容差。"+("超差组："+"、".join(failures)+"。表中保留按验证集选取的检查点在测试集上的原始结果。" if failures else ""))
     if gpu_main and failures and ref_file.exists():
-        out.append(f'主实验使用 PyTorch {meta["cnn_s0"]["torch"]} 和 GPU 自动混合精度，CPU 对照使用发布包指定的软件版本。两组同时改变了设备、计算精度和软件环境，现有记录无法区分哪一项造成了超差。')
+        out.append(f'主实验使用 PyTorch {meta["cnn_s0"]["torch"]} 和 GPU 自动混合精度，CPU 对照使用发布包指定的软件版本。')
+    main_label="GPU 主实验" if gpu_main else "主实验"
+    reproduction=(f"用自己的训练代码对照讲义 §2.5，CPU 上有 {9-len(outside)}/9 组同时满足 accuracy 和 macro-F1 的容差；" if ref_file.exists() else "")
+    reproduction+=f"{main_label}有 {9-len(failures)}/9 组通过。"
+    control_names=("mlp_s2","vit_s0")
+    if failures==list(control_names) and meta["cnn_s0"]["device"]=="NVIDIA GeForce RTX 3090":
+        folder=ROOT/"reference_gpu"
+        original=[read(folder/(n+"_original.json")) for n in control_names]
+        noamp=[read(folder/(n+"_noamp.json")) for n in control_names]
+        if all(r["confusion"]==m[n]["confusion"] for n,r in zip(control_names,original)):
+            reproduction+="同机运行课程原版脚本，两组超差种子的测试混淆矩阵都与我的结果一致。"
+            out.extend(["为排查这两组超差，我在同一台 RTX 3090 上直接运行发布包的 baselines.py，再用副本只将训练函数中的 AMP 开关置为 False。两次都用 4 个数据加载进程训练 40 轮，按验证集选检查点。下表为测试集 macro-F1。",
+                        table(["模型 / 种子","讲义发布值","我的 GPU 主实验","参考脚本（AMP）","参考脚本（关 AMP）"],
+                              [[n,f'{baseline[n[:-3]]["seeds"][n[-1]]["macro_f1"]:.4f}',f'{m[n]["macro_f1"]:.4f}',f'{r["macro_f1"]:.4f}',f'{v["macro_f1"]:.4f}'] for n,r,v in zip(control_names,original,noamp)]),
+                        "开启 AMP 时，两组参考脚本的测试混淆矩阵都与我的实现完全相同。关闭 AMP 后，MLP 回到容差内，ViT 与发布值的差距反而变大。精度设置确实会改变这两个种子的训练结果，但无法单独解释两项偏差。发布包没有提供生成参考值时的逐轮日志或检查点。下文仍用按讲义开启 AMP 的主实验。[参考脚本对照结果与复现方法](reference_gpu/README.md)。"])
+    coverage="、".join(f'{MODEL_LABELS[n]} {mean(n,"coverage_risk_lt_10"):.1%}' for n in ("vit","cnn","mlp"))
+    out[1:1]=[reproduction,
+              f'按三个种子的均值，CNN 的七分类 macro-F1 为 {mean("cnn","macro_f1"):.4f}，ViT 为 {mean("vit","macro_f1"):.4f}。如果只保留最有把握的预测，要求测试错误率低于 10%，各模型能保留的最大比例平均为：{coverage}。']
     keys=["acc","bacc","macro_f1","auc_ovr","auc_mel","ece"]
     out.extend(["## 七分类与黑色素瘤检出",
                 "下表为三个种子的均值 ± 总体标准差（ddof=0）；多数类对照始终以概率 1 预测 nv。",
@@ -220,7 +240,7 @@ def generate(data):
         loc=("外圈" if i in (1,7) or j in (1,7) else "内区")
         note=observed[r["model"]][1].get(r["index"],"") if same_pair else ""
         out.extend([link(r["file"]),f'测试 #{r["index"]}，{MODEL_LABELS[r["model"]]}，{r["kind"]}：真值 {r["truth"]}，预测 {r["pred"]}（{r["confidence"]:.3f}）。7×7 网格的最高响应在第 {i} 行、第 {j} 列，属于{loc}。'+note])
-    out.extend([f'Grad-CAM 自检：六例的 ReLU 前加权和及 ReLU 后热图与 GAP 线性头解析结果最大差 {checks["max_cam_error"]:.2e}。归一化全零输入的预测为 {checks["blank_class"]}，未做 min–max 的热图范围为 {nums(checks["blank_range"])}，标准差为 {checks["blank_std"]:.3g}。卷积零填充与 BN 偏置可产生边缘结构；解析梯度单独核对了 hook 的位置。',
+    out.extend([f'Grad-CAM 自检：六例的 ReLU 前加权和及 ReLU 后热图与 GAP 线性头解析结果最大差 {checks["max_cam_error"]:.2e}。归一化全零输入被判为 {checks["blank_class"]}。在逐图缩放前，热图最小值和最大值分别为 {nums(checks["blank_range"])}，标准差为 {checks["blank_std"]:.3g}。我在模型副本上保留同一输入、目标类别、权重和 BN 统计量，只把各卷积层的零填充改为复制边缘值。热图极差由 {np.ptp(checks["blank_range"]):.4f} 变为 {checks["blank_replicate_span"]:.2e}。这个对照检验的是空白输入的边缘响应；真实图像上的亮区仍须结合原图和遮挡实验解读。',
                 "## 消融与讨论",link("data_curve.png"),table(["模型","10%","25%","50%","100%"],[[MODEL_LABELS[model],*[f"{v:.4f}" for v in curves[model]]] for model in NAMES]),
                 table(["种子 0 对照","accuracy","macro-F1"],[[n,f"{m[n]['acc']:.4f}",f"{m[n]['macro_f1']:.4f}"] for n in ["mlp_s0","mlp_wide","vit_s0","vit_nopos","cnn_s0","cnn_border","cnn_center"]]),
                 "冻结零位置编码后的 rollout（与有位置编码图使用同一组输入）：",*[link(r["file"]) for r in at if r["model"]=="no-position"],
@@ -234,11 +254,75 @@ def generate(data):
                 "## AI 使用声明",
                 "我使用 OpenAI Codex 辅助编写训练、检查点推理、归因和制图代码，整理并修订报告，使用 Antigravity 做交叉检验。原报告脚本把 CPU 训练没有记录的显存写成 0.0 MiB。我对照训练日志中的两个内存字段，改为 GPU 报告显存峰值、CPU 报告采样到的进程 RSS 峰值。我还从混淆矩阵重算召回，比较重复推理的 CSV 和不同批大小的概率，并用 GAP 分类头的解析梯度核对 Grad-CAM。"])
     write("report.md",out)
-    discussion(m,meta,curves,at,counts,null,write,values,summary,table,same_pair)
-    (dest/"attribution_checks.json").write_text(json.dumps(dict(checks=checks,examples=at),indent=2))
+    discussion(data,m,meta,curves,at,counts,null,write,values,summary,table,same_pair,probs,y)
+    (dest/"attribution_checks.json").write_bytes((json.dumps(dict(checks=checks,examples=at),indent=2)+"\n").encode("utf-8"))
 
 
-def discussion(m,meta,curves,at,counts,null,write,values,summary,table,same_pair):
+def patch_permutation_check(data, probs, y):
+    x_test, _ = tensors(data, "test")
+    perm = np.random.default_rng(0).permutation(49)
+    n = x_test.shape[0]
+    patches = x_test.unfold(2, 4, 4).unfold(3, 4, 4)
+    patches = patches.reshape(n, 3, 49, 4, 4)[:, :, perm, :, :].reshape(n, 3, 7, 7, 4, 4)
+    x_perm = patches.permute(0, 1, 2, 4, 3, 5).reshape(n, 3, 28, 28).contiguous()
+    out = {}
+    for name in ("vit_nopos", "vit_s0", "cnn_s0"):
+        net, _ = restore(ROOT/"runs"/name/"best.pt")
+        p0 = softmax(logits(net, x_test, 256), axis=1) if name == "vit_nopos" else probs[name]
+        if name == "vit_nopos":
+            assert np.max(np.abs(p0 - probs[name])) < 1e-11
+        p1 = softmax(logits(net, x_perm, 256), axis=1)
+        out[name] = dict(
+            orig_f1=float(f1_score(y, p0.argmax(1), labels=range(7), average="macro", zero_division=0)),
+            perm_f1=float(f1_score(y, p1.argmax(1), labels=range(7), average="macro", zero_division=0)),
+            flip_rate=float((p0.argmax(1) != p1.argmax(1)).mean()),
+            max_diff=float(np.max(np.abs(p0 - p1))),
+        )
+    return out
+
+
+def mel_temp_and_triage(data, m, probs, y, mel_index):
+    x_val, y_val = tensors(data, "val")
+    yv = y_val.numpy()
+    is_mel_v, is_mel_t = yv == mel_index, y == mel_index
+    k_keep = int(np.ceil(.9 * np.count_nonzero(is_mel_v)))
+    temp_stats, triage = {}, {}
+    for model in NAMES:
+        t_rows, g_rows = [], []
+        for seed in range(3):
+            name = f"{model}_s{seed}"
+            p = probs[name]
+            t = m[name]["temperature"]
+            p_sc = softmax(np.log(np.clip(p, 1e-300, 1.0)) / t, axis=1)
+            assert abs(ece(p_sc, y) - m[name]["ece_scaled"]) < 1e-9
+            assert np.array_equal(p_sc.argmax(1), p.argmax(1))
+            flagged = p_sc[:, mel_index] >= .5
+            t_rows.append((float(flagged[is_mel_t].mean()),
+                           float((~flagged[~is_mel_t]).mean()),
+                           float(roc_auc_score(is_mel_t, p_sc[:, mel_index]))))
+            net, _ = restore(ROOT/"runs"/name/"best.pt")
+            pv = softmax(logits(net, x_val, 256), axis=1)[:, mel_index]
+            mel_v = np.sort(pv[is_mel_v])
+            thr = float(mel_v[len(mel_v) - k_keep])
+            assert float((pv[is_mel_v] >= thr).mean()) >= .9
+            refer = p[:, mel_index] >= thr
+            missed = int(np.count_nonzero(is_mel_t & (~refer)))
+            referred_mel = int(np.count_nonzero(is_mel_t & refer))
+            referred_non = int(np.count_nonzero((~is_mel_t) & refer))
+            assert missed + referred_mel == int(np.count_nonzero(is_mel_t))
+            assert referred_mel + referred_non == int(np.count_nonzero(refer))
+            g_rows.append((thr, float(refer.sum()), float(refer.mean()), float(missed), float(referred_non),
+                           float(referred_mel / np.count_nonzero(is_mel_t)),
+                           float((~refer[~is_mel_t]).mean())))
+        tm, gm = np.mean(t_rows, axis=0), np.mean(g_rows, axis=0)
+        thr_std = float(np.std([row[0] for row in g_rows]))
+        temp_stats[model] = dict(sens=float(tm[0]), spec=float(tm[1]), auc_mel=float(tm[2]))
+        triage[model] = dict(thr=float(gm[0]), thr_std=thr_std, refer=float(gm[1]), refer_rate=float(gm[2]),
+                             missed=float(gm[3]), non_mel=float(gm[4]), sens=float(gm[5]), spec=float(gm[6]))
+    return temp_stats, triage
+
+
+def discussion(data,m,meta,curves,at,counts,null,write,values,summary,table,same_pair,probs,y):
     f=lambda n:m[n]["macro_f1"]
     mean=lambda model,key:float(values(model,key).mean())
     switches=[]
@@ -247,27 +331,68 @@ def discussion(m,meta,curves,at,counts,null,write,values,summary,table,same_pair
             if (curves[a][i]-curves[b][i])*(curves[a][i+1]-curves[b][i+1]) < 0:
                 switches.append(f"{MODEL_LABELS[a]}/{MODEL_LABELS[b]} 在 {l}%–{r}% 间换序")
     paired=[r for r in at if r["model"]=="cnn"]
-    mel=np.asarray(m["cnn_s0"]["confusion"])[4]
-    errlabels=sorted([i for i in range(7) if i!=4],key=lambda i:-mel[i])
+    mel_index=CLASSES.index("mel")
+    mel=np.asarray(m["cnn_s0"]["confusion"])[mel_index]
+    errlabels=sorted([i for i in range(len(CLASSES)) if i!=mel_index],key=lambda i:-mel[i])
+    kept=int(np.ceil(.8*len(y)))
+    is_mel=y==mel_index
+    referral_rows,referral_missed=[],{}
+    for model in NAMES:
+        correct_kept,missed,referred,referred_non_mel=[],[],[],[]
+        for seed in range(3):
+            p=probs[f"{model}_s{seed}"]
+            order=np.argsort(-p.max(1),kind="stable")
+            accept,defer=order[:kept],order[kept:]
+            pred_accept=p[accept].argmax(1)
+            ck=np.count_nonzero(is_mel[accept] & (pred_accept==mel_index))
+            ms=np.count_nonzero(is_mel[accept] & (pred_accept!=mel_index))
+            rf=np.count_nonzero(is_mel[defer])
+            rn=np.count_nonzero(~is_mel[defer])
+            assert ck+ms+rf==int(counts[2,mel_index]) and rf+rn==len(y)-kept
+            correct_kept.append(ck); missed.append(ms); referred.append(rf); referred_non_mel.append(rn)
+        referral_missed[model]=float(np.mean(missed))
+        referral_rows.append([MODEL_LABELS[model],f"{np.mean(correct_kept):.1f}",f"{np.mean(missed):.1f}",
+                              f"{np.mean(referred):.1f}",f"{np.mean(referred_non_mel):.1f}"])
+    perm=patch_permutation_check(data,probs,y)
+    temp_stats,triage=mel_temp_and_triage(data,m,probs,y,mel_index)
+    train_n=int(counts[0].sum())
+    data_steps=[(int(train_n*frac)//128)*40 for frac in (.10,.25,.50,1.)]
     cc=lambda r,k:"常数图" if r[k] is None else f'{r[k]:.3f}'
+    same_missed=f'{referral_missed["cnn"]:.1f}'==f'{referral_missed["vit"]:.1f}'
+    conf_missed_txt=(f'平均均漏掉 {referral_missed["cnn"]:.1f} 张 mel' if same_missed
+                     else f'平均分别漏掉 {referral_missed["cnn"]:.1f} 和 {referral_missed["vit"]:.1f} 张 mel')
+    paired_gap=values("cnn","macro_f1")-values("vit","macro_f1")
     analyses=["# 讨论与实验记录","## 结构值多少？",
-        f'三个种子的 CNN−MLP macro-F1 均值差为 {mean("cnn","macro_f1")-mean("mlp","macro_f1"):+.4f}，CNN 与 MLP 各自的种子标准差为 {np.std(values("cnn","macro_f1")):.4f}、{np.std(values("mlp","macro_f1")):.4f}。加宽后参数从 {meta["mlp_s0"]["params"]} 增至 {meta["mlp_wide"]["params"]}，种子 0 的 macro-F1 由 {f("mlp_s0"):.4f} 变为 {f("mlp_wide"):.4f}；与同种子 CNN 的差为 {f("cnn_s0")-f("mlp_wide"):+.4f}。单种子宽度对照不提供总体显著性检验。',
+        f'三个种子的 CNN−MLP macro-F1 均值差为 {mean("cnn","macro_f1")-mean("mlp","macro_f1"):+.4f}，CNN 与 MLP 各自的种子标准差为 {np.std(values("cnn","macro_f1")):.4f}、{np.std(values("mlp","macro_f1")):.4f}。加宽后参数从 {meta["mlp_s0"]["params"]} 增至 {meta["mlp_wide"]["params"]}，种子 0 的 macro-F1 由 {f("mlp_s0"):.4f} 变为 {f("mlp_wide"):.4f}；同种子下 CNN 减去加宽 MLP 的差值为 {f("cnn_s0")-f("mlp_wide"):+.4f}。单种子宽度对照不提供总体显著性检验。',
+        "按相同种子逐对相减，CNN 相对 ViT 的 macro-F1 差值依次为"+"、".join(f"{v:+.4f}" for v in paired_gap)+f'（种子 0、1、2），均值为 {paired_gap.mean():+.4f}。'+("两者的先后随种子改变，不能把均值的差距当作每次训练都有的优势。" if min(paired_gap)<0<max(paired_gap) else "这个对照只涵盖三个种子。"),
         ("；".join(switches) if switches else "三个模型在四个采样比例上的相对次序没有反转")+"。这是四个离散点之间的次序比较；单种子不能定位稳定的交叉点。三个模型从 10% 到全量的净增益依次为 "+ "、".join(f"{MODEL_LABELS[n]} {curves[n][-1]-curves[n][0]:+.4f}" for n in NAMES)+"。",
-        f'种子 0 的 CNN 从 10% 到 25% 增加 {curves["cnn"][1]-curves["cnn"][0]:.4f}，从 50% 到全量只增加 {curves["cnn"][3]-curves["cnn"][2]:.4f}。ViT 在 10% 时从 {curves["vit"][0]:.4f} 起步，在 25%、50% 和全量分别达到 '+"、".join(f"{v:.4f}" for v in curves["vit"][1:])+f'。MLP 的最大增幅出现在 {("10%–25%","25%–50%","50%–100%")[np.argmax(np.diff(curves["mlp"]))]}，全量时为 {curves["mlp"][-1]:.4f}，与同种子 CNN 仍相差 {curves["cnn"][-1]-curves["mlp"][-1]:.4f}。',
+        f'种子 0 的 CNN 从 10% 到 25% 增加 {curves["cnn"][1]-curves["cnn"][0]:.4f}，从 50% 到全量只增加 {curves["cnn"][3]-curves["cnn"][2]:.4f}。ViT 在 10% 时从 {curves["vit"][0]:.4f} 起步，在 25%、50% 和全量分别达到 '+"、".join(f"{v:.4f}" for v in curves["vit"][1:])+f'。MLP 的最大增幅出现在 {("10%–25%","25%–50%","50%–100%")[np.argmax(np.diff(curves["mlp"]))]}，全量时为 {curves["mlp"][-1]:.4f}，与同种子 CNN 仍相差 {curves["cnn"][-1]-curves["mlp"][-1]:.4f}。固定 40 轮和批大小 128 时，10%、25%、50% 和全量的总更新步数依次为 {data_steps[0]}、{data_steps[1]}、{data_steps[2]} 和 {data_steps[3]} 步，小样本处的差距同时混合了数据量减少和优化步数不足。若要区分这两个因素，我会将四个子集都固定到 {data_steps[3]} 步并沿用相同的余弦学习率日程，再比较同种子结果。',
         "如果允许预训练，我预计小数据下的 ViT 会受益：它可以沿用预训练学到的局部纹理和 patch 间关系，减少用少量标注从头学习这些特征的负担。增益取决于预训练图像与皮肤镜图像的差异；本次只测了随机初始化。若按算力预算比较，我会固定同一设备上的训练时间，在相同时间间隔用验证集选检查点。",
         "## 热图能说明什么？",table(["样本","两模型 7×7 热图相关","有/无位置编码 rollout 相关"],[[r["index"],cc(r,"cnn_vit_corr"),cc(r,"position_corr")] for r in paired]),
         *(["以原图可辨认的色斑为参照，12 张叠加图中有 8 张的主亮区清楚覆盖色斑：CNN 有 3 张（#797、#1557、#1780），ViT 有 5 张（同三例，加 #900、#1711）。#132 的两张单列为难判：CNN 亮带与弯曲暗痕部分重合，ViT 亮点靠近暗痕内侧。另 2 张的主亮区偏离色斑：CNN 的 #900 偏向左下角，#1711 偏向右侧浅色皮肤。#900 两模型都判对，#1780 都把 bkl 判成 nv，可见热区与色斑重合和判对类别是两个问题。"] if same_pair else []),
         "原图只有 28×28 像素，两种归因方法各给出 7×7 个响应位置。ViT 每个 patch 为 4×4 像素；CNN 相邻响应中心也相隔 4 像素，但每个响应的感受野更大。放大后的平滑边界来自插值，无法据此逐像素勾出病灶。",
-        f'种子 0 的 CNN 仅留中心重训后，macro-F1 为 {f("cnn_center"):.4f}（完整输入 {f("cnn_s0"):.4f}）；仅留边框仍有 {f("cnn_border"):.4f}（多数类 {null["macro_f1"]:.4f}）。中心区域本身有较强判别力，边框也携带信息，因此不能把偏向外圈的亮点一概忽略。边框可能包含外周病灶、肤色或采集伪影，重训对照无法判断原模型在某张图上用了哪种线索。若能取得独立病灶掩码，我会事先规定高响应区域与医生勾画区域的重叠指标，再与等面积随机区域比较。',
-        f'去掉位置编码，macro-F1 由 {f("vit_s0"):.4f} 变为 {f("vit_nopos"):.4f}。没有位置编码的 CLS 对 patch 排列不敏感，但仍可按 patch 内容产生不均匀权重；不能把“不知道绝对位置”解释为“注意力必然是白噪声”。',
+        f'种子 0 的 CNN 仅留中心重训后，macro-F1 为 {f("cnn_center"):.4f}、accuracy 为 {m["cnn_center"]["acc"]:.4f}（完整输入 {f("cnn_s0"):.4f}、{m["cnn_s0"]["acc"]:.4f}）；仅留边框的 macro-F1 仍有 {f("cnn_border"):.4f}、accuracy 为 {m["cnn_border"]["acc"]:.4f}（多数类 {null["macro_f1"]:.4f}、{null["acc"]:.4f}）。中心区域本身有较强判别力，边框也携带信息，因此不能把偏向外圈的亮点一概忽略。边框可能包含外周病灶、肤色或采集伪影，重训对照无法判断原模型在某张图上用了哪种线索。若能取得独立病灶掩码，我会事先规定高响应区域与医生勾画区域的重叠指标，再与等面积随机区域比较。',
+        f'去掉位置编码，macro-F1 由 {f("vit_s0"):.4f} 变为 {f("vit_nopos"):.4f}。没有位置编码的 CLS 对 patch 排列不敏感，但仍可按 patch 内容产生不均匀权重；不能把“不知道绝对位置”解释为“注意力必然是白噪声”。我用同一组随机 4×4 patch 重排测试了三个种子 0 检查点：',
+        table(["种子 0 检查点","原图 macro-F1","重排后 macro-F1","预测翻转率","最大概率差"],
+              [[f"`{n}`",f'{perm[n]["orig_f1"]:.4f}',f'{perm[n]["perm_f1"]:.4f}',
+                f'{perm[n]["flip_rate"]*100:.2f}%',f'{perm[n]["max_diff"]:.2e}'] for n in ("vit_nopos","vit_s0","cnn_s0")]),
+        f'无位置编码的 ViT 在这组重排后输出基本不变（最大概率差 {perm["vit_nopos"]["max_diff"]:.2e}，预测翻转率 {perm["vit_nopos"]["flip_rate"]*100:.2f}%），符合无位置编码时的置换不变预期。在这组 4×4 patch 重排下，CNN 的 macro-F1 下降 {perm["cnn_s0"]["orig_f1"]-perm["cnn_s0"]["perm_f1"]:.4f}，带位置编码的 ViT 下降 {perm["vit_s0"]["orig_f1"]-perm["vit_s0"]["perm_f1"]:.4f}（重排后仍高于原图 MLP 的 {f("mlp_s0"):.4f}）。结果显示两者对这次空间扰动的敏感度不同；要判断是否稳定依赖局部连续性或全局布局，还需测试多组重排并在多种子上核对。',
         "## 能进社区医院做初筛吗？",
-        f'以种子 0 的 CNN 为例，{counts[2,4]} 张 mel 中有 {mel[4]} 张在七分类中判对，误判最多的类别是 {CLASSES[errlabels[0]]}（{mel[errlabels[0]]} 张）和 {CLASSES[errlabels[1]]}（{mel[errlabels[1]]} 张）。固定二分类阈值 0.5 后，三种子敏感度为 {summary("cnn","mel_sensitivity")}。80% 覆盖时的整体错误率为 {summary("cnn","risk_at_80")}；ECE 从 {summary("cnn","ece")} 变为 {summary("cnn","ece_scaled")}。温度改善与否反映置信度刻度，不能弥补黑色素瘤漏检。当前没有患者分组或外院前瞻验证，我不会根据这组结果作初筛部署判断。',
-        f'最影响我初筛决定的数字是 CNN 在阈值 0.5 时的 mel 漏检率：三种子平均为 {1-mean("cnn","mel_sensitivity"):.1%}。若将弃权病例转诊，必须重新计算仍被放行的 mel 数。我会先定可承受的转诊量，再在独立院区按患者统计未转诊的 mel、转诊中的非 mel 和患者总数。',
+        f'以种子 0 的 CNN 为例，{counts[2,4]} 张 mel 中有 {mel[4]} 张在七分类中判对，误判最多的类别是 {CLASSES[errlabels[0]]}（{mel[errlabels[0]]} 张）和 {CLASSES[errlabels[1]]}（{mel[errlabels[1]]} 张）。固定二分类阈值 0.5 后，三种子敏感度为 {summary("cnn","mel_sensitivity")}。80% 覆盖时的整体错误率为 {summary("cnn","risk_at_80")}；ECE 从 {summary("cnn","ece")} 变为 {summary("cnn","ece_scaled")}。温度缩放（T < 1）不改变七分类 argmax；在本测试集上，固定 0.5 阈值下敏感度上升、特异度下降（CNN 敏感度 {mean("cnn","mel_sensitivity"):.4f} 变为 {temp_stats["cnn"]["sens"]:.4f}、特异度 {mean("cnn","mel_specificity"):.4f} 变为 {temp_stats["cnn"]["spec"]:.4f}；ViT 敏感度 {mean("vit","mel_sensitivity"):.4f} 变为 {temp_stats["vit"]["sens"]:.4f}、特异度 {mean("vit","mel_specificity"):.4f} 变为 {temp_stats["vit"]["spec"]:.4f}），而 mel AUC 变化很小（CNN {mean("cnn","auc_mel"):.4f} 变为 {temp_stats["cnn"]["auc_mel"]:.4f}，ViT {mean("vit","auc_mel"):.4f} 变为 {temp_stats["vit"]["auc_mel"]:.4f}），固定阈值 0.5 下仍漏检近六成 mel。当前没有患者分组或外院前瞻验证，我不会根据这组结果作初筛部署判断。',
+        f'若把弃权样本转诊，我按未校准的七分类置信度从高到低保留 {kept}/{len(y)} 张（80% 覆盖），其余 {len(y)-kept} 张转诊。测试集共有 {counts[2,mel_index]} 张 mel；下表将它们拆为保留且判对、保留但漏判和转诊三部分，并列出转诊样本中的非 mel 张数，均取三个种子的平均。',
+        table(["模型","保留且判对的 mel（张）","保留但漏判的 mel（张）","转诊的 mel（张）","转诊的非 mel（张）"],referral_rows),
+        f'若改为直接按 mel 概率分流，我在每个种子的验证集（{counts[1,mel_index]} 张 mel）上各自选取达到 90% 敏感度的最高 `p_mel` 阈值，并分别应用到对应种子的测试集预测。下表报告各种子验证阈值的均值 ± 标准差（ddof=0），其余列为三种子平均：',
+        table(["模型","各种子验证阈值均值 ± 标准差","转诊总数（占比）","保留但漏判的 mel（张）","转诊的非 mel（张）","测试集 mel 敏感度 / 特异度"],
+              [[MODEL_LABELS[model],f'{triage[model]["thr"]:.4f} ± {triage[model]["thr_std"]:.4f}',
+                f'{triage[model]["refer"]:.1f}（{triage[model]["refer_rate"]*100:.1f}%）',
+                f'{triage[model]["missed"]:.1f}',f'{triage[model]["non_mel"]:.1f}',
+                f'{triage[model]["sens"]*100:.1f}% / {triage[model]["spec"]*100:.1f}%'] for model in NAMES]),
+        f'按七分类置信度转诊 20% 时，CNN 和 ViT 在保留样本里{conf_missed_txt}；改用验证集标定的 `p_mel` 阈值可把漏检压到 {triage["cnn"]["missed"]:.1f} 和 {triage["vit"]["missed"]:.1f} 张，但转诊比例升至 {triage["cnn"]["refer_rate"]*100:.1f}% 和 {triage["vit"]["refer_rate"]*100:.1f}%，其中多数为非 mel。无论采用哪种分流规则，最影响决定的都是保留样本中的 mel 漏检与可承受转诊量之间的权衡。我会先定可承受的转诊量，再在独立院区按患者统计保留漏检、转诊中的非 mel 和患者总数。',
         "## 只再跑一次，会改哪里？",
         "我最担心的是把少数类指标算错后，按错的指标改训练。发布脚本里标作逐类召回的数实际是逐类 F1，两者在少数类上尤其容易混淆。我按真实类别清点判对数与样本总数，再用 balanced accuracy 核对召回均值。这样可以把指标实现错误与模型确实漏判小类区分开。",
         f'我会把这次机会用于检验少数类召回：CNN 的 df 三种子平均召回为 {values("cnn","per_class_recall")[:,3].mean():.4f}，测试集中该类只有 {counts[2,3]} 例，一个样本就能使单种子召回改变 {1/counts[2,3]:.4f}。固定种子 0、网络与训练顺序，只改成交叉熵的训练集逆平方根频数权重。预期小类召回上升，但多数类精度或校准可能变差。若验证集小类召回没有上升，我会先检查样本顺序，再用同一批 logits 手算加权损失，与训练代码比较。两处都吻合时，我会记录这次训练不支持原假设，保留多种子复验的余地。',
         "## 三条实验记录",
         f'1. 容量：加宽 MLP 后 macro-F1 改变 {f("mlp_wide")-f("mlp_s0"):+.4f}。假设容量构成部分瓶颈，检验采用同一种子和协议，仅改变隐藏宽度。',
-        f'2. 位置：冻结零位置嵌入后 macro-F1 改变 {f("vit_nopos")-f("vit_s0"):+.4f}。除分类指标外，成对查看同一测试样本的 rollout，区分预测变化与热区重排。',
+        f'2. 位置：冻结零位置嵌入后 macro-F1 改变 {f("vit_nopos")-f("vit_s0"):+.4f}。除分类指标外，成对查看同一测试样本的 rollout，并用一组 4×4 patch 重排核对置换敏感度，区分预测变化与热区重排。',
         f'3. 背景：仅留边框相对完整输入的 macro-F1 改变 {f("cnn_border")-f("cnn_s0"):+.4f}。在训练与测试上施加同样遮挡并重新训练，使对照回答“边框单独有多少判别信息”。']
     write("analysis.md",analyses)

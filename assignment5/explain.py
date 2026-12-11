@@ -111,8 +111,16 @@ def figures(data, probs, destination):
             rec["cnn_vit_corr"]=corr("cnn","vit")
             rec["position_corr"]=corr("vit","no-position")
     # Test a normalized zero tensor, before min-max scaling can amplify tiny variations.
-    blank=x[:1].double().zero_()
+    blank=torch.zeros_like(x[:1],dtype=torch.float64)
     k=int(nets["cnn"](blank).argmax())
     z,_=gradcam(nets["cnn"],blank,k)
+    # Diagnostic copy: keep weights, BN statistics, input and target class fixed.
+    from copy import deepcopy
+    edge=deepcopy(nets["cnn"])
+    for layer in edge.modules():
+        if isinstance(layer,torch.nn.Conv2d):
+            layer.padding_mode="replicate"
+    edge_z,_=gradcam(edge,blank,k)
     return records,dict(blank_class=CLASSES[k],blank_range=[z.min().item(),z.max().item()],
+                        blank_replicate_span=(edge_z.max()-edge_z.min()).item(),
                         blank_std=z.std().item(),max_cam_error=max(r["cam_error"] for r in records if r["model"]=="cnn"))
