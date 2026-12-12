@@ -1,4 +1,6 @@
 """Attribution on matched test images: last post-ReLU CNN features and CLS rollout."""
+import hashlib
+
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -77,6 +79,8 @@ def figures(data, probs, destination):
     images,_=split_arrays(data,"test")
     nets={n:restore(ROOT/"runs"/d/"best.pt")[0] for n,d in
           [("cnn","cnn_s0"),("vit","vit_s0"),("no-position","vit_nopos")]}
+    # Bind visual observations to the images and displayed heatmaps, not CSV rounding.
+    signatures={name:hashlib.sha256() for name in nets}
     records=[]
     for kind,idx in matched([probs["cnn_s0"],probs["vit_s0"]],y.numpy()):
         maps={}
@@ -91,6 +95,9 @@ def figures(data, probs, destination):
             maps[name]=grid.numpy()
             hot=view(grid)
             i,j=np.unravel_index(int(grid.argmax()),(7,7))
+            signatures[name].update(f"{name}/{kind}/{idx}/{int(y[idx])}/{cls}/{i}/{j}".encode())
+            signatures[name].update(images[idx].tobytes())
+            signatures[name].update(np.rint(255*hot).astype(np.uint8).tobytes())
             fig,axes=plt.subplots(1,3,figsize=(7.2,2.5),layout="constrained")
             axes[0].imshow(images[idx]);axes[0].set_title("Image")
             hm=axes[1].imshow(hot,cmap="inferno",vmin=0,vmax=1)
@@ -121,6 +128,7 @@ def figures(data, probs, destination):
         if isinstance(layer,torch.nn.Conv2d):
             layer.padding_mode="replicate"
     edge_z,_=gradcam(edge,blank,k)
-    return records,dict(blank_class=CLASSES[k],blank_range=[z.min().item(),z.max().item()],
+    return records,dict(overlay_sha256={name:s.hexdigest() for name,s in signatures.items()},
+                        blank_class=CLASSES[k],blank_range=[z.min().item(),z.max().item()],
                         blank_replicate_span=(edge_z.max()-edge_z.min()).item(),
                         blank_std=z.std().item(),max_cam_error=max(r["cam_error"] for r in records if r["model"]=="cnn"))

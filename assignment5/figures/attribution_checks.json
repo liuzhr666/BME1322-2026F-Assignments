@@ -1,5 +1,10 @@
 {
   "checks": {
+    "overlay_sha256": {
+      "cnn": "329992d2a9fd91757256afa3ea7493b817cf7b3cd658dd2f2eb64b7da005d3cf",
+      "vit": "90cec65a4839739f9f2506b5439da7ec20e20a78a57e03c7cdec43ab28ba5196",
+      "no-position": "340679c1c77b7882f920ab021f9263b047950e91c1b4cb534ccac49895e697ae"
+    },
     "blank_class": "nv",
     "blank_range": [
       0.028920215682335715,
